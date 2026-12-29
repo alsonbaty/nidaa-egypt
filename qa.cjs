@@ -1,0 +1,27 @@
+﻿const {chromium}=require('playwright-core')
+;(async()=>{
+const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+const p=await b.newPage({viewport:{width:1366,height:768}})
+p.on('pageerror',e=>console.log(e))
+await p.goto('http://127.0.0.1:5180')
+const snap=async name=>{await p.waitForTimeout(650);await p.screenshot({path:'qa-'+name+'.jpg',quality:78});console.log(name,await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('#home').offsetHeight]))}
+await p.waitForTimeout(1400)
+await snap('desktop')
+await p.click('.sound')
+await p.click('.lang')
+await snap('en')
+await p.evaluate(()=>window.scrollTo({top:innerHeight,behavior:'instant'}))
+await p.waitForTimeout(1200)
+await snap('drop')
+await p.click('[data-play="29"]')
+await p.waitForTimeout(800)
+console.log(await p.locator('video').evaluate(v=>[v.currentTime,v.paused]))
+await p.keyboard.press('Escape')
+await p.setViewportSize({width:390,height:844})
+await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
+await snap('mobileEn')
+await p.click('.lang')
+await snap('mobile')
+}finally{await b.close()}
+})()
