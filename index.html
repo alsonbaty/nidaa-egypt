@@ -1,50 +1,20 @@
 ﻿<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#051516">
-<meta name="description" content="نداء يربط من يحتاج إلى الدم بالمتبرعين. شاهد قصة نداء وتعرّف على رحلة التبرع.">
-<link rel="icon" href="/mark.svg">
-<link rel="preload" as="image" href="/rain.webp">
-<title>نداء | NIDAA</title>
-</head>
-<body>
-<header>
-<a class="brand" href="#home" aria-label="NIDAA"><img width="42" height="52" src="/mark.svg" alt=""><span>نداء<small>NIDAA</small></span></a>
-<nav></nav>
-<button class="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span></span></button>
-<button class="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg></button>
-</header>
-<main>
-<section id="home">
-<div class="scene"><img src="/rain.webp" alt=""><canvas id="rain"></canvas></div>
-<div class="intro">
-<div class="tag"><svg viewBox="0 0 76 28"><path d="M0 14h22l5-6 6 15 6-21 5 17 5-5h27"/></svg><span data-t="tag"></span></div>
-<h1></h1>
-<p data-t="sub"></p>
-<div class="actions">
-<button class="gold" data-play="0"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1z"/></svg><span data-t="watch"></span></button>
-<a href="#journey" data-t="how"></a>
-</div>
-</div>
-<div class="base">
-<a href="#about"><i class="mouse"></i><span data-t="scroll"></span></a>
-<button class="sound" aria-pressed="false"><i></i><span></span></button>
-</div>
-</section>
-<section id="about">
-<div class="visual"><div class="halo"><img src="/mark.svg" alt=""></div></div>
-<div class="steps"></div>
-</section>
-<section id="story">
-<div class="tag" data-t="film"></div>
-<h2 data-t="story"></h2>
-<div class="frames"></div>
-<button class="gold" data-play="0" data-t="full"></button>
-</section>
-</main>
-<footer><a href="#home" class="brand"><img src="/mark.svg" width="34" alt="">نداء</a><button class="share" data-t="share"></button><a href="#home" data-t="top"></a></footer>
-<dialog><button class="close">×</button><video controls playsinline preload="none" src="/nidaa.mp4"></video></dialog>
-<script type="module" src="/main.js"></script>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nidaa — Emergency Blood Donation Network | نداء</title>
+    <meta name="theme-color" content="#090809" />
+    <meta
+      name="description"
+      content="Discover how Nidaa connects hospitals and blood banks with registered donors through targeted emergency blood requests."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/ruby.webp" as="image" />
+    <link rel="preload" href="/field.webp" as="image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
