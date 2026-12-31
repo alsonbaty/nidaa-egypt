@@ -12,7 +12,7 @@
 
 [English](README.en.md) · [مجتمعات نداء](docs/12-communities.md) · [المشكلة والبحث](docs/01-problem-and-research.md) · [إثبات الفكرة](docs/02-proof-of-concept.md) · [الأركتكتشر](docs/03-architecture.md) · [البيانات والموديل](docs/04-data-and-model.md) · [الإحصائيات](docs/05-statistics.md) · [رحلة N إلى N](docs/06-end-to-end.md) · [تنسيق الحملات](docs/08-coordinated-campaigns.md) · [المنتج ونموذج العمل](docs/09-product-and-business.md) · [الأمان والصلاحيات](docs/10-security-and-access.md) · [ربط الجامعات](docs/11-institution-api.md) · [المراجع](docs/references.md)
 
-![تطبيق المتبرع: الخريطة والحملات والأبطال](docs/screenshots/app/donor-map.png)
+![تطبيق المتبرع: الخريطة والبحث والطريق](docs/screenshots/app/donor-map.png)
 
 > **كل المتبرعين والمخزون في العرض بيانات تجريبية.** لا يقدم نداء نصيحة طبية، والقرار النهائي لطبيب بنك الدم.
 
@@ -39,7 +39,9 @@
 
 ![إنشاء مجتمع الجامعة والفريق والألقاب](docs/screenshots/app/community.png)
 
-*الصور من وضع التجربة في تطبيق المنظمين، والأسماء أمثلة.*
+![مجتمعات الجامعات في تطبيق المتبرع](docs/screenshots/app/donor-community.png)
+
+*الصور من وضع التجربة، والأسماء أمثلة.*
 
 **فرصة للمتطوع:** لقب تطوعي وشهادة بحملاته الفعلية. في تجربة ميدانية في بلجيكا حصلت طلبات التوظيف التي ذُكر فيها التطوع على دعوات مقابلة أكثر بنحو الثلث (Baert & Vujić, 2018).
 
@@ -91,9 +93,9 @@
 
 ![وصول الكيس والعد والتذكير](docs/screenshots/app/call-3.png)
 
-**4. كود المتبرع والحضور والسفير والنقاط**
+**4. أول مرة تتبرع وأنت أمام الحملة: كود واسم فقط**
 
-![كود المتبرع والنقاط](docs/screenshots/app/donor-2.png)
+![تسجيل سريع](docs/screenshots/app/donor-quick.png)
 
 **5. منظم الحملة ينشر موقعه ويسجل الحضور بلا ورق**
 
@@ -159,7 +161,7 @@
 | --- | --- |
 | البروتوتايب | نزّل المستودع وافتح `prototype/index.html` في المتصفح |
 | بوستات الحملات | افتح `campaign-posts/index.html` في المتصفح |
-| تطبيق المتبرع | [`nidaa-2.2.0.apk`](android-app/dist/nidaa-2.2.0.apk)، أندرويد 7 أو أحدث |
+| تطبيق المتبرع | [`nidaa-2.3.1.apk`](android-app/dist/nidaa-2.3.1.apk)، أندرويد 7 أو أحدث |
 | تطبيق المنظمين | [`nidaa-organizer-1.3.1.apk`](organizer-app/dist/nidaa-organizer-1.3.1.apk)، ثم «جرّب من غير كود» |
 | سيرفر واتساب ولوحة البنك | الأوامر التالية، ثم `http://localhost:3000/admin` |
 | الموديل | `cd model && node --test test.mjs` |

@@ -19,6 +19,7 @@
 | تطبيق المتبرع | Java وWebView، من أندرويد 7 | واجهة واحدة للتطبيق والمتصفح | [`android-app/`](../android-app/README.md) |
 | تطبيق المنظمين | Java وWebView، وjsQR للكاميرا | مستقل، حتى لا تختلط صلاحيات المنظم بتطبيق المتبرع | [`organizer-app/`](../organizer-app/README.md) |
 | الخريطة | MapLibre GL JS وOpenFreeMap وبيانات OpenStreetMap | شوارع وقرى بالعربي بلا مفتاح API، مع خريطة بسيطة عند انقطاع الإنترنت | `android-app/web/map.js` |
+| الطريق ووقت الوصول | خوارزمية A* على الهاتف، من شوارع قطع الخريطة | لا يُرسل مكان المستخدم إلى سيرفر طرق. الوقت تقديري، بلا زحام أو ممنوعات اللف | `android-app/web/route.js` |
 | سيرفر واتساب | Node.js 22 بلا مكتبات خارجية | سهل المراجعة، وأقل اعتمادًا على أطراف خارجية | [`whatsapp-bot/`](../whatsapp-bot/README.md) |
 | قاعدة سيرفر واتساب | SQLite | كافية لبنك دم واحد في التجربة | `whatsapp-bot/src/store.js` |
 | بيانات التطبيقين | Supabase (PostgreSQL) خلف n8n | مشتركة بين الهواتف، وجداولها لا تُقرأ مباشرة من الإنترنت | [`n8n/supabase/`](../n8n/supabase/001_nidaa.sql) |

@@ -17,17 +17,17 @@ const M=['أحمد','محمود','كريم','يوسف','عمر','مصطفى','إ
 // نسب فصائل 8,938 متبرع في الفيوم (Eid et al., 2022)، بترتيب TYPES. مش نسب مصر كلها
 const SHARE=[24.87,36.17,22.5,8.35,2.65,2.99,1.96,.51];
 const DONORS=Array.from({length:180},(_,i)=>{const r=k=>rnd(i*31+k*977),sex=r(1)<.62?'m':'f';
- return{id:'d'+i,name:(sex=='m'?M:F)[r(2)*10|0]+' '+L[r(3)*L.length|0]+'.',sex,type:TYPES[pickW(r(4),SHARE)],gov:r(5)<.72?REGIONS[0][pickW(r(6),[5,3,2])]:GOVS[3+(r(7)*(GOVS.length-3)|0)],ago:20+(r(8)*300|0),rate:.25+r(9)*.65,cont:r(10)*40|0,calls:1+(r(11)*8|0),prev:1+(r(12)*4|0)+(r(13)<.16?3+(r(14)*8|0):0),dx:r(15)-.5,dy:r(16)-.5}}).map(d=>({...d,accepts:Math.round(d.calls*d.rate*.6)}));
+ return{id:'d'+i,name:(sex=='m'?M:F)[r(2)*10|0]+' '+L[r(3)*L.length|0]+'.',sex,type:TYPES[pickW(r(4),SHARE)],gov:r(5)<.42?REGIONS[0][pickW(r(6),[5,3,2])]:r(5)<.76?['الدقهلية','دمياط','الشرقية','الغربية'][pickW(r(6),[6,2,1,1])]:GOVS[3+(r(7)*(GOVS.length-3)|0)],ago:20+(r(8)*300|0),rate:.25+r(9)*.65,cont:r(10)*40|0,calls:1+(r(11)*8|0),prev:1+(r(12)*4|0)+(r(13)<.16?3+(r(14)*8|0):0),dx:r(15)-.5,dy:r(16)-.5}}).map(d=>({...d,accepts:Math.round(d.calls*d.rate*.6)}));
 // حجم الطلب افتراضي (25 كيس في اليوم)، متوزع بنفس النسب
 const MEAN=Object.fromEntries(TYPES.map((t,i)=>[t,SHARE[i]/4]));
 const STOCK={'O+':12,'A+':76,'B+':46,'AB+':20,'O-':3,'A-':7,'B-':5,'AB-':2};
 // رقم عشوائي مش مربوط باسم ولا موبايل
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'0123456789ABCDEFGHJKMNPQRSTVWXYZ'[b%32]).join('');
-const fresh=()=>({v:1,auth:false,off:0,ptl:[['أهلاً بيك في نداء',20]],rem:{},cop:[],amb:'',inv:rid(8),uid:rid(16),role:'donor',dt:'home',bt:'stock',sel:'O+',read:0,steps:[0,0,0,0,0],
- me:{name:'محمد عبد الحميد',photo:NIDAA_ME,phone:'01000000000',type:'O+',gov:'القاهرة',sex:'m',last:iso(Date.now()-120*DAY),avail:true,consent:true,org:'u1',hist:[120,232]
+const fresh=()=>({v:1,auth:false,off:0,ptl:[['أهلاً بيك في نداء',20]],rem:{},cop:[],amb:'',com:{},myc:[],sec:'',net:null,inv:rid(8),uid:rid(16),role:'donor',dt:'home',bt:'stock',sel:'O+',read:0,steps:[0,0,0,0,0],
+ me:{name:'محمد عبد الحميد',photo:NIDAA_ME,phone:'01000000000',type:'O+',gov:'الدقهلية',loc:[31.0409,31.3785],sex:'m',last:iso(Date.now()-120*DAY),avail:true,consent:true,org:'u1',hist:[120,232]
    .map(d=>({d:iso(Date.now()-d*DAY),s:'reached'}))},
  stock:{...STOCK},ds:2,
- form:{type:'O+',units:4,urg:'24',gov:'القاهرة',scope:'region'},reqs:[],camps:[],live:[],org:null,guest:false,ct:'',given:{},reg:null,sheet:null,
+ form:{type:'O+',units:4,urg:'24',gov:'الدقهلية',scope:'region'},reqs:[],camps:[],live:[],org:null,guest:false,ct:'',given:{},reg:null,sheet:null,
  msgs:[{t:'أهلاً محمد، تسجيلك في نداء تم. هنكلمك بس لما فصيلتك تكون مطلوبة قريب منك.',ts:Date.now()-120*DAY}]});
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
@@ -37,7 +37,7 @@ let S=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const now=()=>Date.now()+S.off*DAY;
 const daysSince=d=>Math.round((new Date(iso(now())+'T12:00')-new Date(d+'T12:00'))/DAY);
-const left=()=>S.me.last?Math.max(0,GAP[S.me.sex]-daysSince(S.me.last)):0;
+const left=()=>S.me.last?Math.max(0,(GAP[S.me.sex]||GAP.f)-daysSince(S.me.last)):0;
 const nextDate=()=>now()+left()*DAY;
 
 /* ---------- نصوص ---------- */

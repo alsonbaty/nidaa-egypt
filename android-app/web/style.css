@@ -216,3 +216,36 @@ button.stat{width:100%;text-align:start}
 .cam{position:relative;border-radius:32px;overflow:hidden;background:#0a1220;aspect-ratio:3/4;max-height:62vh}.cam video{width:100%;height:100%;object-fit:cover}.cam i{position:absolute;inset:18% 14% auto;aspect-ratio:1;border:4px solid #fff;border-radius:36px;box-shadow:0 0 0 999px rgb(0 0 0/.35)}.cam p{position:absolute;inset:auto 0 18px;text-align:center;color:#fff;font-weight:600}
 label.btn{cursor:pointer}iframe.post{width:100%;height:calc(100vh - 110px);border:0;border-radius:24px;background:#fff}
 .btn:disabled{opacity:.45}
+
+/* 2.3: الخريطة ورا، واللوحة بتطلع فوقيها */
+.mapscr{display:block}.mapscr .mapw{position:sticky;top:-68px;height:100vh;z-index:0}
+.mapscr .mpan{z-index:1;margin-top:calc(-46vh - 4px);padding-top:0;min-height:50vh;transition:transform .42s var(--spring);box-shadow:0 -10px 34px rgb(10 25 50/.14);gap:14px}
+.peek .mapscr .mpan{transform:translateY(26vh)}
+.mg{width:100%;height:26px;margin-bottom:-14px;display:grid;place-items:center}.mg::before{content:"";width:42px;height:5px;border-radius:3px;background:#c3c3ca}
+.mapscr{animation:none!important}.glon .mapscr .pin.d{display:none}
+.mapscr .cred{bottom:calc(46vh + 16px);left:auto;right:12px}.peek .mapscr .cred{bottom:calc(20vh + 16px)}.mapscr .mctl{top:72px}
+#top:has(.me)::before{opacity:0}
+.mctl .tl{font:700 15px Inter;color:var(--ink);text-align:center}.mctl .on{background:var(--blue);color:#fff}
+.srch{display:flex;gap:12px;align-items:center;width:100%;min-height:54px;border-radius:27px;background:#fff;padding:0 18px;font-size:18px;font-weight:600;box-shadow:0 0 0 .5px var(--line),0 4px 14px rgb(10 25 50/.07)}.srch svg{color:var(--blue)}.srch.in2{font-weight:400;font-size:17px}
+.dest{box-shadow:0 0 0 2px var(--blue),0 14px 34px rgb(11 87 164/.16);padding:4px 0 14px}.dest>.seg,.dest>.row,.dest>.btn{margin:12px 16px 0}.dest>.btn{width:calc(100% - 32px)}.dest .foot{padding:10px 16px 0}
+.eta{padding:0 16px;display:flex;align-items:baseline;gap:10px;min-height:44px;flex-wrap:wrap}.eta b{font-size:32px;font-weight:700;line-height:1.3;color:var(--blue)}.eta span{color:var(--mut)}
+.sk{width:60%;height:26px;border-radius:13px;background:linear-gradient(90deg,#e9e9ef,#f7f7fa,#e9e9ef);background-size:200% 100%;animation:sk 1.1s linear infinite;align-self:center}@keyframes sk{to{background-position:-200% 0}}
+.x2{width:44px;height:44px;border-radius:50%;background:var(--fill);display:grid;place-items:center;flex:none}.md button{display:flex;gap:6px;align-items:center;justify-content:center}.md svg{width:20px;height:20px}
+.dest .btn,.dest p.btn{display:flex;gap:8px;align-items:center;justify-content:center}
+.kmb{display:flex;gap:5px;align-items:center;min-height:44px}.kmb svg{width:19px;height:19px}
+.pin.lv,.pin.nx,.pin.ps{pointer-events:auto;cursor:pointer}.pin.lv::after,.pin.nx::after,.pin.ps::after{content:"";position:absolute;width:44px;height:44px;left:-22px;top:-22px;border-radius:50%}
+.pin.dst{z-index:4;color:var(--blue)}.pin.dst svg{position:absolute;width:46px;height:46px;left:-23px;top:-42px;filter:drop-shadow(0 4px 6px rgb(0 0 0/.35));stroke:#fff;stroke-width:14}
+.pin.me u{display:none}.pin.me.hd u{display:block;position:absolute;left:0;top:0;width:0;height:0}.pin.me.hd u::before{content:"";position:absolute;left:-11px;top:-41px;border:11px solid transparent;border-bottom:17px solid #0a7cff;border-top:0}
+.pin.pp{z-index:3}.pin.pp::before{width:36px;height:36px;left:-18px;top:-18px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.3)}.pin.pp img,.pin.pp b{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;max-width:none}.pin.pp b{background:linear-gradient(160deg,var(--blue2),var(--blue));color:#fff;font:700 15px/30px "IBM Plex Sans Arabic";text-align:center}
+.foot .act{font-size:13px;min-height:32px}
+/* المجتمعات */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:-8px -16px;padding:2px 16px;scrollbar-width:none}.chips button{flex:none;min-height:44px;border-radius:22px;padding:0 16px;background:#fff;font-size:15px;font-weight:500;display:flex;gap:6px;align-items:center;transition:background .2s,color .2s}.chips svg{width:18px;height:18px}.chips .on{background:var(--blue);color:#fff}
+.tag.ok2{display:flex;gap:4px;align-items:center;background:#e1f5e6;color:#1c6b30}.tag.ok2 svg{width:15px;height:15px}
+.chd{text-align:center;display:grid;justify-items:center;gap:4px}.chd h2{font-size:24px;font-weight:700}.ico.big{width:76px;height:76px;border-radius:24px;margin-bottom:6px}.ico.big svg{width:40px;height:40px}
+.types.two2{grid-template-columns:1fr 1fr;padding:0;gap:10px}.types.two2 button{min-height:84px;border-radius:24px;background:#fff;display:grid;place-items:center;align-content:center;gap:6px;font-size:17px}.types.two2 svg{color:var(--blue);width:28px;height:28px}
+.cv{display:block;font-size:15px;line-height:1.7;-webkit-user-select:text;user-select:text}
+p.btn{display:flex;gap:8px;align-items:center;justify-content:center}
+.up #top:has(.me)::before{opacity:1}#top::before{transition:opacity .2s}
+
+.btn.big{min-height:92px;border-radius:32px;font-size:21px}.btn.big svg{width:32px;height:32px}.lks{display:flex;gap:26px;justify-content:center}.lks .lk2{margin:0}
+.qr2 b svg.okk{display:inline-block;width:24px;height:24px;color:var(--green);vertical-align:-5px}

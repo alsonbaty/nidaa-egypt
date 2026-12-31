@@ -140,6 +140,37 @@ public class MainActivity extends Activity {
             return true;
         }
 
+        /** Hands the destination to the maps app the user has. The app sends only the campaign's place. */
+        @JavascriptInterface
+        public void nav(final double lat, final double lon, final boolean walk) {
+            main.post(new Runnable() {
+                @Override
+                public void run() {
+                    String at = lat + "," + lon;
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("google.navigation:q=" + at + "&mode=" + (walk ? "w" : "d"))));
+                    } catch (android.content.ActivityNotFoundException e) {
+                        try {
+                            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("geo:" + at + "?q=" + at)));
+                        } catch (android.content.ActivityNotFoundException ignored) {
+                        }
+                    }
+                }
+            });
+        }
+
+        /** Moves the dot on the map while the app is on screen. Never asks for permission itself: locate() does. */
+        @JavascriptInterface
+        public void follow(final boolean on) {
+            main.post(new Runnable() {
+                @Override
+                public void run() {
+                    wantFollow = on;
+                    if (on) startFollow(); else stopFollow();
+                }
+            });
+        }
+
         /** Android's own contact picker: the app gets the one number the user taps, with no contacts permission. */
         @JavascriptInterface
         public void invite(final String text) {
@@ -300,7 +331,52 @@ public class MainActivity extends Activity {
         sendLocation(l);
     }
 
+    private boolean wantFollow;
+    private LocationListener follower;
+
+    private void startFollow() {
+        if (follower != null || !wantFollow || !granted()) return;
+        LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+        follower = new LocationListener() {
+            private long gpsAt;
+
+            @Override
+            public void onLocationChanged(Location l) {
+                boolean gps = LocationManager.GPS_PROVIDER.equals(l.getProvider());
+                if (gps) gpsAt = System.currentTimeMillis();
+                else if (System.currentTimeMillis() - gpsAt < 10000) return; // GPS is better while it answers
+                web.evaluateJavascript("self.nidaaMove&&nidaaMove(" + l.getLatitude() + "," + l.getLongitude() + ","
+                        + (l.hasBearing() && l.getSpeed() > 1 ? String.valueOf(l.getBearing()) : "null") + ")", null);
+            }
+
+            @Override
+            public void onStatusChanged(String p, int s, Bundle b) {
+            }
+
+            @Override
+            public void onProviderEnabled(String p) {
+            }
+
+            @Override
+            public void onProviderDisabled(String p) {
+            }
+        };
+        for (String p : new String[] {LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
+            try {
+                if (lm.getAllProviders().contains(p)) lm.requestLocationUpdates(p, 2000, 4, follower, Looper.getMainLooper());
+            } catch (SecurityException ignored) {
+            }
+        }
+    }
+
+    private void stopFollow() {
+        if (follower == null) return;
+        ((LocationManager) getSystemService(Context.LOCATION_SERVICE)).removeUpdates(follower);
+        follower = null;
+    }
+
     private void sendLocation(Location l) {
+        if (l != null) startFollow();
         web.evaluateJavascript(l == null ? "nidaaLoc(null)" : "nidaaLoc(" + l.getLatitude() + "," + l.getLongitude() + ")", null);
     }
 
@@ -317,6 +393,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        stopFollow();
         web.onPause(); // also stops the film's sound
         super.onPause();
     }
@@ -325,6 +402,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
+        startFollow();
     }
 
     @Override

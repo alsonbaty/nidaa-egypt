@@ -1,9 +1,6 @@
 # keep the APK even if the root ignores dist
 !dist/
 !dist/*.apk
-# keep the APK even if the root ignores dist
-!dist/
-!dist/*.apk
 build/
 *.jks
 *.idsig
