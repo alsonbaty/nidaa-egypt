@@ -6,7 +6,7 @@ cp('maplibre-gl/dist/maplibre-gl.js', 'maplibre-gl.js'); cp('maplibre-gl/dist/ma
 cp('jsqr/dist/jsQR.js', 'jsQR.js'); cp('jsqr/LICENSE', 'LICENSE-jsQR.txt');
 const q = ['dist/qrcode.js', 'qrcode.js'].find((f) => fs.existsSync(`${nm}/qrcode-generator/${f}`)); cp('qrcode-generator/' + q, 'qrcode.js');
 const r = ['dist/mapbox-gl-rtl-text.js', 'mapbox-gl-rtl-text.min.js', 'mapbox-gl-rtl-text.js'].find((f) => fs.existsSync(`${nm}/@mapbox/mapbox-gl-rtl-text/${f}`)); cp('@mapbox/mapbox-gl-rtl-text/' + r, 'rtl-text.js');
-const names = 'add remove navigate chevron-back checkmark calendar calendar-outline people people-outline map map-outline person-circle person-circle-outline qr-code scan share-social ribbon flag time school medkit business information-circle-outline flash flash-off close stop-circle person-add key card'.split(' ');
+const names = 'add remove navigate chevron-back checkmark calendar calendar-outline people people-outline map map-outline person-circle person-circle-outline qr-code scan share-social ribbon flag time school medkit business information-circle-outline flash flash-off close stop-circle person-add key card people-circle people-circle-outline scan-outline flask heart construct earth'.split(' ');
 const icons = Object.fromEntries(names.map((n) => [n, fs.readFileSync(`${nm}/ionicons/dist/svg/${n}.svg`, 'utf8').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
   .replace(/class="([^"]*)"/g, (_, c) => (c.includes('fill-none') ? 'fill="none" stroke="currentColor"' : '') + (c.includes('stroke-width') ? ' stroke-width="32"' : ''))]));
 fs.writeFileSync(web + 'icons.js', 'const ICON=' + JSON.stringify(icons) + ';\n');

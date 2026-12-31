@@ -125,7 +125,8 @@ public class MainActivity extends Activity {
 
     private WebResourceResponse asset(String path) {
         String type = path.endsWith(".html") ? "text/html" : path.endsWith(".js") ? "text/javascript"
-                : path.endsWith(".css") ? "text/css" : path.endsWith(".json") ? "application/json" : "text/plain";
+                : path.endsWith(".css") ? "text/css" : path.endsWith(".json") ? "application/json"
+                : path.endsWith(".jpg") ? "image/jpeg" : "text/plain";
         try {
             return new WebResourceResponse(type, "utf-8", getAssets().open(path.substring(1)));
         } catch (IOException e) {

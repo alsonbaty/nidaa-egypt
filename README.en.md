@@ -26,7 +26,7 @@ Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of
 4. **Confirm** the donation at the blood bank.
 5. **Return**: thank the donor, tell them when the unit reaches a patient, and remind them when they are eligible again.
 
-**University communities are the core.** A student-led community in each university organises drives and keeps donors engaged. The ambassador application and a sample certificate exist in the organiser app; creating and joining communities is planned, and no university is a partner yet ([Arabic page](docs/12-communities.md)).
+**University communities are the core.** A student-led community in each university organises drives and keeps donors engaged. Creating a community, team roles, volunteer titles and a sample certificate run in the organiser app as a simulation; their server endpoints are not published, and no university is a partner yet ([Arabic page](docs/12-communities.md)).
 
 **Coordinated campaigns.** Instead of open drives at arbitrary dates, a forecast shortage becomes a plan (which groups, how many donors, when) that a licensed blood bank approves and a university or community hosts. During a drive, the organiser logs in and shares its location with one tap; users are notified with their distance and see it on a live board. Publishing a drive and showing it by distance work as a prototype between the two apps through n8n; forecast-driven planning is designed, not built. No partnership exists yet.
 
@@ -50,7 +50,7 @@ No open record-level Egyptian data was found. The method was tested on real fore
 
 - Prototype: open `prototype/index.html` in a browser.
 - Donor app: install [`nidaa-2.2.0.apk`](android-app/dist/nidaa-2.2.0.apk) (Android 7+).
-- Organiser app: install [`nidaa-organizer-1.1.0.apk`](organizer-app/dist/nidaa-organizer-1.1.0.apk), then choose the option without a code.
+- Organiser app: install [`nidaa-organizer-1.2.0.apk`](organizer-app/dist/nidaa-organizer-1.2.0.apk), then choose the option without a code.
 - WhatsApp bot and blood bank console (Node.js 22.13+): `cd whatsapp-bot`, copy `.env.example` to `.env`, set `ADMIN_TOKEN`, then `npm test` and `npm start`.
 - Models: `cd model && node --test test.mjs`
 
