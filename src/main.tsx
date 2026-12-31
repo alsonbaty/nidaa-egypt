@@ -44,11 +44,11 @@ const sections = [
   "hospitals",
   "download",
 ];
-function Logo() {
+function Logo({ t }: { t: Tr }) {
   return (
     <a className="brand" href="#home" dir="ltr">
       <img src="/mark.svg" alt="" width="34" height="40" />
-      Nidaa
+      {t("Nidaa", "نداء")}
     </a>
   );
 }
@@ -162,9 +162,8 @@ function useEffects(ar: boolean) {
 function App() {
   const [ar, setAr] = useState(
     () =>
-      localStorage.getItem("nidaa-language") === "ar" ||
-      (!localStorage.getItem("nidaa-language") &&
-        navigator.language.startsWith("ar")),
+      // Arabic first: English only for a visitor who chose it here
+      localStorage.getItem("nidaa-language") !== "en",
   );
   const t: Tr = (en, arabic) => (ar ? arabic : en);
   const [menu, setMenu] = useState(false),
@@ -200,6 +199,9 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = ar ? "ar" : "en";
     document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.title = ar
+      ? "نداء | شبكة الطوارئ للتبرع بالدم"
+      : "Nidaa | Emergency Blood Donation Network";
     const update = () => setScrolled(scrollY > 48);
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenu(false);
@@ -281,7 +283,7 @@ function App() {
               if ((e.target as HTMLElement).closest("a")) setMenu(false);
             }}
           >
-            <Logo />
+            <Logo t={t} />
             <nav
               aria-label={t("Navigation", "التنقل")}
               className={menu ? "open" : ""}
@@ -482,7 +484,7 @@ function App() {
                 </article>
               ))}
             </section>
-            <AppPreview group={group} t={t} />
+            <AppPreview t={t} />
             <section className="film" id="story">
               <div className="storyPic" />
               <div className="reveal">
@@ -591,7 +593,7 @@ function App() {
           </main>
           <footer>
             <div className="flex items-center justify-between">
-              <Logo />
+              <Logo t={t} />
               <a
                 className="up"
                 href="#home"
@@ -622,7 +624,7 @@ function App() {
               ))}
             </div>
             <div className="links border-t border-white/15 pt-7 mt-10">
-              <span>© Nidaa</span>
+              <span>© {t("Nidaa", "نداء")}</span>
               <span>{t("Share on", "شارك على")}</span>
               {Object.entries({
                 WhatsApp: "https://wa.me/?text=",
@@ -639,7 +641,12 @@ function App() {
                     encodeURIComponent(name === "WhatsApp" ? shareText : link)
                   }
                 >
-                  {name} ↗
+                  {ar
+                    ? { WhatsApp: "واتساب", LinkedIn: "لينكدإن", X: "إكس" }[
+                        name
+                      ]
+                    : name}{" "}
+                  ↗
                 </a>
               ))}
             </div>

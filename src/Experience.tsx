@@ -7,13 +7,13 @@ import {
   HeartHandshake,
   ArrowUpRight,
   MapPin,
-  MessageCircle,
   UserRound,
-  History,
-  SlidersHorizontal,
+  UserPlus,
+  Megaphone,
+  Trophy,
+  Star,
+  Download,
   Droplet,
-  Plus,
-  Smartphone,
 } from "lucide-react";
 import type { Tr } from "./main";
 
@@ -44,7 +44,7 @@ function Network({ t, stage }: { t: Tr; stage: number }) {
   const [hover, pick] = useState<number | null>(null);
   const names = [
     t("Hospital", "المستشفى"),
-    "Nidaa",
+    t("Nidaa", "نداء"),
     "A+",
     "A+",
     "A+",
@@ -145,7 +145,7 @@ function Network({ t, stage }: { t: Tr; stage: number }) {
             {i === 0 || i === 5 ? (
               <Hospital />
             ) : i === 1 ? (
-              <img src="/mark.svg" alt="Nidaa" />
+              <img src="/mark.svg" alt={t("Nidaa", "نداء")} />
             ) : (
               <bdi>{names[i]}</bdi>
             )}
@@ -356,31 +356,30 @@ export function Explorer({
     </section>
   );
 }
-export function AppPreview({ t, group }: { t: Tr; group: string }) {
-  const [screen, change] = useState(2),
-    [available, toggle] = useState(true);
+export function AppPreview({ t }: { t: Tr }) {
+  const [screen, change] = useState(0);
   const items = [
-    t("Registration", "التسجيل"),
-    t("Blood type profile", "ملف الفصيلة"),
-    t("Emergency alerts", "تنبيهات الطوارئ"),
-    t("Nearby opportunities", "أماكن قريبة"),
-    t("Notification history", "سجل الإشعارات"),
-    t("Availability", "التوفر"),
+    { file: "profile", Icon: UserRound, name: t("My profile", "حسابي") },
+    { file: "register", Icon: UserPlus, name: t("Registration", "التسجيل") },
+    { file: "map", Icon: MapPin, name: t("Donation map", "خريطة التبرع") },
+    { file: "campaigns", Icon: Megaphone, name: t("Campaigns", "الحملات") },
+    { file: "heroes", Icon: Trophy, name: t("Top donors", "الأبطال") },
+    { file: "points", Icon: Star, name: t("My points", "رصيدك") },
   ];
-  const Icons = [
-    UserRound,
-    Droplet,
-    MessageCircle,
-    MapPin,
-    History,
-    SlidersHorizontal,
+  // Stable names: replace the files in public/ when a new version is out
+  const apps = [
+    { file: "nidaa.apk", Icon: Droplet, name: t("Donor app", "تطبيق المتبرعين") },
+    {
+      file: "nidaa-organizer.apk",
+      Icon: Megaphone,
+      name: t("Organiser app", "تطبيق المنظمين"),
+    },
   ];
-  const facility = t("District blood bank", "بنك الدم بالمنطقة");
   return (
     <section id="download" className="pad split">
       <div>
         <div className="kicker">
-          {t("Nidaa mobile · Preview", "تطبيق نداء · معاينة")}
+          {t("Nidaa mobile · Trial version", "تطبيق نداء · نسخة تجريبية")}
         </div>
         <h2>
           {t(
@@ -389,141 +388,54 @@ export function AppPreview({ t, group }: { t: Tr; group: string }) {
           )}
         </h2>
         <div className="tabs">
-          {items.map((item, i) => {
-            const Icon = Icons[i];
-            return (
-              <button
-                key={item}
-                aria-pressed={screen === i}
-                onClick={() => change(i)}
-              >
-                <Icon size={18} />
-                {item}
-              </button>
-            );
-          })}
+          {items.map(({ file, Icon, name }, i) => (
+            <button
+              key={file}
+              aria-pressed={screen === i}
+              onClick={() => change(i)}
+            >
+              <Icon size={18} />
+              {name}
+            </button>
+          ))}
         </div>
         <p>
           {t(
-            "Registration and downloads are not open yet.",
-            "التسجيل والتحميل غير متاحين حاليًا.",
+            "For Android. This is a trial version with made-up donors and campaigns, so it sends no real blood requests. Android may ask you to allow installing from your browser.",
+            "للأندرويد. دي نسخة تجريبية، والمتبرعين والحملات فيها بيانات غير حقيقية، فمش بتبعت طلبات دم فعلية. ممكن الموبايل يطلب منك تسمح بالتثبيت من المتصفح.",
           )}
         </p>
         <div className="stores">
-          {["App Store", "Google Play"].map((name, i) => (
-            <button key={name} disabled>
-              <Smartphone />
+          {apps.map(({ file, Icon, name }) => (
+            <a key={file} href={"/" + file} download>
+              <Icon />
               <span>
-                <small>
-                  {i
-                    ? t("Get it on", "احصل عليه من")
-                    : t("Download on the", "حمّل من")}
-                </small>
+                <small>{t("Download for Android", "حمّل للأندرويد")}</small>
                 {name}
               </span>
-            </button>
+              <Download size={18} />
+            </a>
           ))}
         </div>
       </div>
       <div className="device">
         <div className="phone">
-          <div dir="ltr" className="flex justify-between text-xs font-bold">
-            <span>9:41</span>
-            <span>5G ▰</span>
-          </div>
-          <div className="flex items-center gap-2 font-bold text-xl mt-10">
-            <img width="24" src="/mark.svg" alt="" />
-            Nidaa
-          </div>
-          <motion.div
+          <motion.img
             key={screen}
-            initial={{ y: 8, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-          >
-            <h3>{items[screen]}</h3>
-            <div className="profile">
-              <bdi>{group}</bdi>
-              <span>
-                {available ? t("Available", "متاح") : t("Paused", "متوقف")}
-              </span>
-            </div>
-            {screen === 0 && (
-              <>
-                <div>
-                  {t("Your region", "منطقتك")} · {t("Cairo", "القاهرة")}
-                </div>
-                <div>{t("Review consent preferences", "مراجعة الموافقات")}</div>
-              </>
+            src={"/app/" + items[screen].file + ".webp"}
+            alt={t(
+              "Nidaa app screen: " + items[screen].name,
+              "شاشة من تطبيق نداء: " + items[screen].name,
             )}
-            {screen === 1 && (
-              <>
-                <div>
-                  {t("Reported blood group", "الفصيلة المبلّغ عنها")}{" "}
-                  <bdi>{group}</bdi>
-                </div>
-                <div>
-                  {t("Clinical screening pending", "بانتظار الفحص الطبي")}
-                </div>
-              </>
-            )}
-            {screen === 2 && (
-              <div className="chat">
-                <b>WhatsApp · Nidaa</b>
-                <br />
-                {facility}
-                <br />
-                {t("Blood requested", "الفصيلة المطلوبة")} <bdi>{group}</bdi>
-                <br />
-                {t("Can you respond?", "هل يمكنك الاستجابة؟")}
-              </div>
-            )}
-            {screen === 3 && (
-              <>
-                <div>
-                  <MapPin />
-                  {facility}
-                </div>
-                <div>{t("City hospital", "مستشفى المدينة")}</div>
-              </>
-            )}
-            {screen === 4 && (
-              <>
-                <div>{t("Today · New request", "اليوم · طلب جديد")}</div>
-                <div>
-                  {t("Yesterday · Request closed", "أمس · اكتمل الطلب")}
-                </div>
-              </>
-            )}
-            {screen === 5 && (
-              <button
-                className="pill red"
-                aria-pressed={available}
-                onClick={() => toggle(!available)}
-              >
-                {available
-                  ? t("Pause alerts", "إيقاف التنبيهات")
-                  : t("Resume alerts", "استئناف التنبيهات")}
-              </button>
-            )}
-          </motion.div>
-          <div className="dock">
-            {[Plus, BellRing, UserRound].map((Icon, index) => {
-              const target = [0, 2, 1][index];
-              return (
-                <button
-                  key={target}
-                  aria-label={items[target]}
-                  onClick={() => change(target)}
-                >
-                  <Icon />
-                </button>
-              );
-            })}
-          </div>
+            width="640"
+            height="1385"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          />
         </div>
         <div className="float">
           <BellRing size={18} />
-          {items[screen]}
+          {items[screen].name}
         </div>
       </div>
     </section>

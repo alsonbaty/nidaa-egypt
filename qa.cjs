@@ -28,9 +28,11 @@ const { chromium } = require("playwright-core");
       );
     };
     await p.waitForTimeout(1600);
+    assert.equal(await p.getAttribute("html", "lang"), "ar");
+    await snap("ar");
+    await p.click(".lang");
     await snap("desktop");
     await p.click(".lang");
-    await snap("ar");
     await p.setViewportSize({ width: 390, height: 844 });
     await snap("mobile");
     await p.click(".lang");
@@ -62,9 +64,16 @@ const { chromium } = require("playwright-core");
     await p
       .locator("#download")
       .evaluate((e) => e.scrollIntoView({ block: "center" }));
-    assert.equal(await p.textContent(".profile bdi"), "O-");
+    assert.match(
+      await p.textContent("#types p[aria-live]"),
+      /^O-/,
+    );
     await p.click(".tabs button:last-child");
-    await p.click(".phone button");
+    assert.equal(await p.getAttribute(".phone img", "src"), "/app/points.webp");
+    for (const a of await p.locator(".stores a").all()) {
+      const r = await p.request.get(await a.evaluate((e) => e.href));
+      assert.equal((await r.body()).subarray(0, 2).toString(), "PK");
+    }
     await p
       .locator("#download")
       .evaluate((e) => e.scrollIntoView({ block: "center" }));
