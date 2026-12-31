@@ -249,3 +249,13 @@ p.btn{display:flex;gap:8px;align-items:center;justify-content:center}
 
 .btn.big{min-height:92px;border-radius:32px;font-size:21px}.btn.big svg{width:32px;height:32px}.lks{display:flex;gap:26px;justify-content:center}.lks .lk2{margin:0}
 .qr2 b svg.okk{display:inline-block;width:24px;height:24px;color:var(--green);vertical-align:-5px}
+.callscr{position:absolute;inset:0;z-index:40;color:#fff;background:radial-gradient(120% 70% at 50% 18%,#1a73cf,#0b3f7c 55%,#06223f);display:flex;flex-direction:column;align-items:center;padding:28px 24px 44px;gap:22px;text-align:center;animation:callin .4s var(--spring)}@keyframes callin{from{opacity:0;transform:scale(1.04)}}
+.callscr .sim{font-size:14px;font-weight:600;background:rgb(255 255 255/.18);padding:6px 16px;border-radius:16px}
+.callscr .who{margin-top:5vh;display:grid;justify-items:center;gap:6px}.callscr h1{font-size:34px;font-weight:700;margin-top:18px}.callscr .who p{font-size:18px;opacity:.85}
+.cring{position:relative;width:128px;height:128px;display:grid;place-items:center}.cring b{width:112px;height:112px;border-radius:50%;background:rgb(255 255 255/.16);display:grid;place-items:center}.cring b svg{width:58px;height:58px}
+.cring i{position:absolute;inset:0;border-radius:50%;border:2px solid rgb(255 255 255/.5);animation:cwave 2.4s ease-out infinite}.cring i+i{animation-delay:1.2s}@keyframes cwave{to{transform:scale(1.9);opacity:0}}
+.callscr .need{display:flex;align-items:center;gap:14px;background:rgb(255 255 255/.14);border-radius:26px;padding:14px 20px;text-align:start}.need b{font:700 28px Inter}.need span{font-size:18px;font-weight:600}.need small{display:block;font-size:14px;font-weight:400;opacity:.85}
+.callscr .cap{font-size:22px;line-height:1.6;font-weight:600;max-width:330px}.callscr .lk2{color:#fff}
+.callscr .cb{margin-top:auto;display:flex;justify-content:space-around;width:100%;gap:14px}.cb button{display:grid;justify-items:center;gap:10px;font-size:16px;color:#fff}.cb button svg{width:76px;height:76px;padding:22px;border-radius:50%;background:#34c759}.cb .n svg{background:var(--red);transform:rotate(135deg)}
+.cb button.wide{flex:1;min-height:68px;border-radius:34px;font-size:21px;font-weight:700;place-content:center;background:#248a3d}.cb button.n.wide{background:rgb(255 255 255/.2)}
+@media(prefers-reduced-motion:reduce){.cring i,.callscr{animation:none}}

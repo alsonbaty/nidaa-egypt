@@ -83,7 +83,7 @@ const dMsgs=()=>title('الرسايل','','msgs')+`<div class="chat">${S.msgs.ma
  return(i&&fd(S.msgs[i-1].ts)==day?'':`<p class="day">${day}</p>`)+`<div class="msg ${m.me?'me':''}">${esc(m.t)}<time>${fd(m.ts,{hour:'numeric',minute:'2-digit'})}</time></div>`+(live?`<div class="qr"><button class="btn sm" data-a="accept" data-v="${m.req}">أقدر أتبرع</button><button class="btn sm soft" data-a="decline" data-v="${m.req}">مش دلوقتي</button></div>`:'')}).join('')}</div>`;
 function dMe(){const m=S.me;if(!m.consent)return dHome();
  return title('حسابي')+`<label class="pic">${avatar()}<i>${ic('camera')}</i><input type="file" accept="image/*" data-c="photo" aria-label="غيّر صورتك"></label><div class="pass"><div class="sp"><span class="lg">${drop()}نداء مصر</span><small>بطاقة تجريبية</small></div><div class="sp" style="align-items:flex-end"><div><small>${S.amb=='ok'?'متبرع وسفير':'متبرع'}</small><p class="n">${esc(m.name)}</p><small>${m.gov}</small></div><span class="t">${m.type=='?'?'؟':bt(m.type)}</span></div></div>`
- +roleCard()+history_()+netCard()+sec('بياناتي',`<div class="card">${[['الموبايل',m.phone?`<bdi dir="ltr">•••• ${esc(m.phone.slice(-3))}</bdi>`:'لسه'],['مجتمعي',partner(m.org)?.name||'مش محدد']].map(([a,b])=>`<div class="li"><span class="g">${a}</span><span class="val">${b}</span></div>`).join('')}<button class="li act" data-a="reg">تسجيل متبرع جديد</button><button class="li act r" data-a="ask" data-v="wipe">امسح بياناتي واخرج</button></div>`)}
+ +roleCard()+callCard()+history_()+netCard()+sec('بياناتي',`<div class="card">${[['الموبايل',m.phone?`<bdi dir="ltr">•••• ${esc(m.phone.slice(-3))}</bdi>`:'لسه'],['مجتمعي',partner(m.org)?.name||'مش محدد']].map(([a,b])=>`<div class="li"><span class="g">${a}</span><span class="val">${b}</span></div>`).join('')}<button class="li act" data-a="reg">تسجيل متبرع جديد</button><button class="li act r" data-a="ask" data-v="wipe">امسح بياناتي واخرج</button></div>`)}
 
 /* ---------- بنك الدم ---------- */
 const tube=(t,x)=>{const p=Math.min(1,x.cover/12),y=52-44*p,col=x.low?'#cf1b36':x.warn?'#c98500':'#0b57a4';return`<button class="${t==S.sel?'on':''}" aria-pressed="${t==S.sel}" aria-label="${t}، ${bags(S.stock[t])}" data-a="sel" data-v="${t}"><svg viewBox="0 0 44 58" aria-hidden="true"><defs><clipPath id="dc"><path d="M22 2C27 13 40 23 40 36a18 18 0 0 1-36 0C4 23 17 13 22 2z"/></clipPath></defs><path d="M22 2C27 13 40 23 40 36a18 18 0 0 1-36 0C4 23 17 13 22 2z" fill="#e6e6ec"/><g clip-path="url(#dc)"><path d="M0 ${y.toFixed(1)}q11-5 22 0t22 0V58H0z" fill="${col}"/></g></svg><b>${bt(t)}</b><small>${S.stock[t]}</small></button>`};
@@ -187,7 +187,7 @@ const VIEW={donor:{home:dHome,top:dCom,msgs:dMsgs,me:dMe},org:{login:oLogin,go:o
 const TABS={org:[],donor:[['home','الرئيسية','home'],['top','المجتمعات','people-circle'],['code','كودي','qr-code'],['msgs','الرسايل','chatbubble'],['me','حسابي','person-circle']],bank:[['stock','المخزون','cube'],['new','نداء جديد','megaphone'],['camp','الحملات','calendar'],['reqs','النداءات','list']]};
 let lastKey='';
 function draw(){
- put($('auth'),S.auth?'':welcome());document.body.classList.toggle('in',S.auth);try{NidaaNative.bars(!S.auth)}catch{}
+ put($('auth'),S.auth?'':welcome());document.body.classList.toggle('in',S.auth);try{NidaaNative.bars(!S.auth||!!U.call)}catch{}
  const film=$('film');if(film){if(U.mute&&!film.muted){const t=film.currentTime;film.muted=true;film.addEventListener('loadedmetadata',()=>film.currentTime=t,{once:true});film.load()/* يقفل مشغل الصوت نفسه، مش الصوت بس */}film.muted=U.mute;film.play?.().catch(()=>{})}
  if(S.dt=='don')S.dt='me';if(S.dt=='map')S.dt='home';const d=S.role=='donor',tab=d?S.dt:S.role=='org'?(S.org?'go':'login'):S.bt,reading=d&&tab=='msgs'&&!S.reg,un0=S.msgs.filter(m=>!m.me).length;if(reading&&S.read!=un0){S.read=un0;save()}const un=un0-S.read;
  const done=S.steps.filter(Boolean).length;
@@ -196,18 +196,19 @@ function draw(){
  if(changed){lastKey=key;$('view').scrollTop=0;document.body.classList.toggle('up',key!='donorhome')}if(reading&&(changed||draw.n!=S.msgs.length))$('view').scrollTop=$('view').scrollHeight;draw.n=S.msgs.length;
  const list=TABS[S.role],op=S.reqs.filter(q=>q.open).length,nav=$('tabs');nav.className='glass';nav.hidden=!list.length;nav.style.setProperty('--n',list.length);nav.style.setProperty('--i',list.findIndex(([k])=>k==tab));
  put(nav,list.map(([k,t,n])=>{const c=k=='msgs'?un:k=='reqs'?op:0;return`<button class="${k==tab?'on':''}" ${k==tab?'aria-current="page"':''} data-a="${k=='code'?'info':d?'dt':'bt'}" data-v="${k}">${ic(k==tab?n:n+'-outline')}${t}${c?`<span class="dot">${c}</span>`:''}</button>`}).join(''));
- put($('layer'),(S.reg?dReg():'')+(U.info?infoSheet():'')+(U.find!=null?findSheet():'')+(U.com?comSheet():'')+(U.mk?mkSheet():'')+(U.net?netSheet():'')+(U.q?quickSheet():'')+(U.scan?scanSheet():'')+(U.post?postSheet():'')+(S.sheet&&d?dSheet():'')+(U.tour?tourSheet():'')+(U.pick?pickSheet():'')+(U.alert?alertBox():''));
- const b=U.banner,modal=!S.auth||!!(U.q||S.reg||U.info||U.find!=null||U.com||U.mk||U.net||U.scan||U.post||U.tour||U.pick||U.alert||S.sheet&&d);for(const i of['top','view','tabs'])$(i).inert=modal;$('auth').inert=S.auth||!!(S.reg||U.pick||U.q||U.scan);put($('banner'),b?`<button class="bn glass" data-key="${b.id}" data-a="banner"><span class="lg">${drop()}</span><span class="g"><b>${b.h}</b><p>${b.t}</p></span><small>الآن</small></button>`:'');mapCam();camera()}
+ put($('layer'),(S.reg?dReg():'')+(U.info?infoSheet():'')+(U.find!=null?findSheet():'')+(U.com?comSheet():'')+(U.mk?mkSheet():'')+(U.net?netSheet():'')+(U.q?quickSheet():'')+(U.scan?scanSheet():'')+(U.post?postSheet():'')+(S.sheet&&d?dSheet():'')+(U.tour?tourSheet():'')+(U.pick?pickSheet():'')+(U.alert?alertBox():'')+(U.call?callScreen():''));
+ const b=U.banner,modal=!S.auth||!!(U.call||U.q||S.reg||U.info||U.find!=null||U.com||U.mk||U.net||U.scan||U.post||U.tour||U.pick||U.alert||S.sheet&&d);for(const i of['top','view','tabs'])$(i).inert=modal;$('auth').inert=S.auth||!!(S.reg||U.pick||U.q||U.scan);put($('banner'),b?`<button class="bn glass" data-key="${b.id}" data-a="banner"><span class="lg">${drop()}</span><span class="g"><b>${b.h}</b><p>${b.t}</p></span><small>الآن</small></button>`:'');mapCam();camera()}
 let tt;function toast(t,role,h='نداء'){U.banner={id:'b'+Date.now(),t,h,role:role&&role!=S.role?role:''};clearTimeout(tt);tt=setTimeout(()=>{U.banner=null;draw()},role?6000:3200)}
 const haptic=()=>{try{NidaaNative.haptic()}catch{}};
 
 // الصورة بتتصغر وتتحفظ على الموبايل بس
 function photo(f){if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(i.width,i.height);c.width=c.height=240;c.getContext('2d').drawImage(i,(i.width-k)/2,(i.height-k)/2,k,k,0,0,240,240);S.me.photo=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(u);act()};i.onerror=()=>{URL.revokeObjectURL(u);toast('الصورة دي مش مدعومة، جرّب واحدة تانية');draw()};i.src=u}
 /*CODE*/
+/*CALL*/
 /*COM*/
 /* ---------- الأفعال ---------- */
 const rq=id=>S.reqs.find(q=>q.id==id);
-function contact(q,wave){for(const d of wave){if(d.id=='me'){q.res.me={s:'sent',type:S.me.type};channel.send(T.call(q),{req:q.id})}
+function contact(q,wave){q.at=Date.now();q.crit=q.urg=='3'||forecast(q.type).low;for(const d of wave){if(d.id=='me'){q.res.me={s:'sent',type:S.me.type};channel.send(T.call(q),{req:q.id})}
  else{const r=Math.random();q.res[d.id]={s:'sent',at:Date.now()+2500+Math.random()*16000,will:r<d.score?'yes':r<.75?'no':''}}}}
 const A={
  when(v){U.when=v;U.all=false},all(){U.all=!U.all},rem(v){S.rem[v]=!S.rem[v];if(S.rem[v])toast('اتحفظت في أول القايمة')},role(v){U.tour=false;S.role=v;U.banner=null},dt(v){S.dt=v},bt(v){S.bt=v},sel(v){S.sel=v;$('view').scrollTo({top:0,behavior:'smooth'})},
@@ -253,13 +254,13 @@ const A={
  arrive(v){arrived(S.live.find(c=>c.id==v))},
  came(v){const c=S.live.find(c=>c.id==v),t=S.me.type;c.me='done';if(t!='?')S.stock[t]++;S.me.last=iso(now());S.me.hist.push({d:S.me.last,s:'done',q:c.id});channel.send(T.done());toast('اتسجل، والمتبرع وصلته رسالة شكر','donor')},
  peek(){peek(!U.peek);GL.pad(350)},tilt(){U.tilt=!(U.tilt||GL.ok&&(GL.map.getPitch()>8||Math.abs(GL.map.getBearing())>3));if(!GL.ok)return toast('المباني المجسمة محتاجة إنترنت');GL.map.easeTo({pitch:U.tilt?58:0,bearing:U.tilt?-20:0,zoom:U.tilt?Math.max(16.2,GL.map.getZoom()):GL.map.getZoom(),duration:900});ctl()},
- ...GO,...COM_ACT,...Q,
+ ...GO,...COM_ACT,...Q,...CALL,
  locate(){if(S.role=='donor'&&!S.reg){U.follow=true;follow(true)}try{NidaaNative.locate(S.role=='org'||!S.reg);return}catch{}if(S.role=='org'){cam.key='-';return}if(S.reg)toast('اختار المحافظة من القايمة');else{cam.key='-'}},
  regnext(){const r=S.reg,ph=r.phone.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
   r.err=r.st==1?(r.name.trim().length<2?'اكتب اسمك.':!/^01[0125]\d{8}$/.test(ph)?'رقم الموبايل 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.':''):r.st==3?(!r.type?'اختار فصيلتك، أو "مش عارف".':!r.sex?'اختار النوع، عشان نحسب ميعادك.':''):r.st==4&&!r.ok?'محتاجين موافقتك الأول.':'';
   if(r.err)return;if(r.st<4){r.st++;return}
   if(r.up){Object.assign(S.me,{name:r.name.trim(),phone:ph,type:r.type,sex:r.sex,gov:r.gov,loc:r.loc,org:r.org,last:S.me.last||r.last,quick:0});S.reg=null;toast('بياناتك كملت');return}
-  bye();S.net=null;S.sec='';S.com={};S.myc=[];U.people=[];U.dest=null;leaveOpen();S.me={name:r.name.trim(),phone:ph,type:r.type,sex:r.sex,gov:r.gov,loc:r.loc,org:r.org,last:r.last,avail:true,consent:true,hist:[]};S.ptl=[['سجلت في نداء',20]];S.rem={};S.cop=[];S.amb='';S.uid=rid(16);S.reg=null;S.auth=true;S.guest=false;U.mute=true;S.role='donor';S.dt='home';S.msgs=[];S.read=0;S.form.gov=r.gov;
+  bye();S.net=null;S.sec='';S.callOk=false;S.com={};S.myc=[];U.people=[];U.dest=null;leaveOpen();S.me={name:r.name.trim(),phone:ph,type:r.type,sex:r.sex,gov:r.gov,loc:r.loc,org:r.org,last:r.last,avail:true,consent:true,hist:[]};S.ptl=[['سجلت في نداء',20]];S.rem={};S.cop=[];S.amb='';S.uid=rid(16);S.reg=null;S.auth=true;S.guest=false;U.mute=true;S.role='donor';S.dt='home';S.msgs=[];S.read=0;S.form.gov=r.gov;
   channel.send(`أهلاً ${S.me.name.split(' ')[0]}، تسجيلك في نداء تم. ${r.type=='?'?'هتعرف فصيلتك في أول تبرع.':'هنكلمك لما فصيلتك تكون مطلوبة قريب منك.'}`);toast('أهلاً بيك في نداء مصر')},
  wipe(){bye();U.dest=null;U.people=[];S=fresh();lastKey=''}
 };
@@ -284,7 +285,7 @@ async function publish(c,code){const r=await api('campaign-publish',{code,name:c
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;haptic();A[b.dataset.a](b.dataset.v,b);act()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')nidaaBack()});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.u){U[d.u]=e.target.value;if(d.u=='find'||d.u=='cq')draw()}if(d.q&&U.q)U.q[d.q]=e.target.value;if(d.mk&&U.mk)U.mk[d.mk]=e.target.value;if(d.i&&S.reg){S.reg[d.i]=e.target.value;save()}});
-document.addEventListener('change',e=>{const el=e.target,d=el.dataset;if(!d.c)return;haptic();if(d.c=='avail')S.me.avail=el.checked;else if(d.c=='qrimg'){qrImage(el.files[0]);return}else if(d.c=='vis'){A.vis();return}else if(d.c=='photo'){photo(el.files[0]);return}else if(d.c=='rok')S.reg.ok=el.checked;else if(d.c=='scope')S.form.scope=el.checked?'region':'gov';else S.sheet.chk[d.k]=el.checked;act()});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset;if(!d.c)return;haptic();if(d.c=='avail')S.me.avail=el.checked;else if(d.c=='callok')S.callOk=el.checked;else if(d.c=='qrimg'){qrImage(el.files[0]);return}else if(d.c=='vis'){A.vis();return}else if(d.c=='photo'){photo(el.files[0]);return}else if(d.c=='rok')S.reg.ok=el.checked;else if(d.c=='scope')S.form.scope=el.checked?'region':'gov';else S.sheet.chk[d.k]=el.checked;act()});
 // سحب الشيت لتحت أو الإشعار لفوق عشان يتقفل
 let drag=null;
 document.addEventListener('pointerdown',e=>{const g=e.target.closest('.grab,.bn');if(g&&!e.target.closest('.x'))drag={el:g.closest('.sheet,.bn'),y:e.clientY,d:0,up:g.matches('.bn')}});
@@ -292,7 +293,7 @@ document.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientY-dr
 const endDrag=()=>{if(!drag)return;const{el,d,up}=drag;drag=null;el.style.transition='transform .35s var(--spring)';
  if(up?d<-24:d>90){if(up)U.banner=null;else{el.style.transform='translateY(110%)';el.style.animation='none';A[el.querySelector('.x').dataset.a]()}act()}else el.style.transform=''};
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
-function tick(){if(!S.auth)return;let ch=0;
+function tick(){if(!S.auth)return;callTick();let ch=0;
  if(S.amb=='wait'&&Date.now()>S.ambAt){S.amb='ok';S.ptl.push(['بقيت سفير نداء',30]);toast('إنت دلوقتي سفير نداء','','مبروك');ch=1}
  for(const c of onAir()){if(Date.now()-c.at>LIVE_HOURS*36e5){c.s='off';ch=1;continue}if(secs(c)<240)ch=1;
   const km=kmTo(c.loc,myLoc());if(!c.seen&&km<=radius(c)&&S.me.consent&&S.me.avail){c.seen=true;ch=1;const t=km<.3?'حملة تبرع جنبك':`حملة تبرع على بعد ${kmText(km)}`;channel.send(`${t}: ${c.name}.`);toast(c.name,'donor',t)}}for(const q of S.reqs)if(q.open){let n=Object.values(q.res).filter(r=>['yes','done','reached'].includes(r.s)).length;
@@ -313,6 +314,6 @@ self.nidaaLoc=(lat,lon)=>{const here=[+lat,+lon],near=lat==null?null:nearGov(her
  else if(S.role=='org'){if(S.org&&!mine()){S.org.loc=here.map(x=>+x.toFixed(4));cam.key='-'}}
  else{const t=S.reg||S.me;t.gov=near[0];t.loc=here.map(x=>+x.toFixed(S.reg?2:4));cam.key=cam.key&&'-';if(!S.reg){U.real=true;S.geo=1;cam.key=''}toast((S.reg?'موقعك التقريبي: ':'إنت هنا، ')+near[0])}act()};
 // زرار الرجوع في أندرويد: يقفل اللي مفتوح الأول، ولو مفيش حاجة يرجّع false فالتطبيق يخرج
-self.nidaaBack=()=>{if(U.alert)U.alert=null;else if(U.post)U.post=null;else if(U.scan)U.scan=false;else if(U.pick)U.pick=null;else if(U.q){U.q=U.q.st==2?{st:1}:null}else if(U.net)U.net=null;else if(U.mk){if(U.mk.st>1)U.mk.st--;else U.mk=null}else if(U.com)U.com=null;else if(U.find!=null)U.find=null;else if(U.info)U.info=null;else if(U.tour)U.tour=false;else if(S.sheet)S.sheet=null;else if(S.reg){if(S.reg.st>1){S.reg.st--;S.reg.err=''}else S.reg=null}else if(!S.auth)return false;else if(S.role=='donor'&&S.dt!='home')S.dt='home';else if(S.role=='donor'&&U.dest)GO.unroute();else if(S.role=='bank'&&S.bt!='stock')S.bt='stock';else if(S.role!='donor')S.role='donor';else return false;act();return true};
+self.nidaaBack=()=>{if(U.call){if(U.call.st=='ring')CALL.callhang();else{hush();U.call=null}}else if(U.alert)U.alert=null;else if(U.post)U.post=null;else if(U.scan)U.scan=false;else if(U.pick)U.pick=null;else if(U.q){U.q=U.q.st==2?{st:1}:null}else if(U.net)U.net=null;else if(U.mk){if(U.mk.st>1)U.mk.st--;else U.mk=null}else if(U.com)U.com=null;else if(U.find!=null)U.find=null;else if(U.info)U.info=null;else if(U.tour)U.tour=false;else if(S.sheet)S.sheet=null;else if(S.reg){if(S.reg.st>1){S.reg.st--;S.reg.err=''}else S.reg=null}else if(!S.auth)return false;else if(S.role=='donor'&&S.dt!='home')S.dt='home';else if(S.role=='donor'&&U.dest)GO.unroute();else if(S.role=='bank'&&S.bt!='stock')S.bt='stock';else if(S.role!='donor')S.role='donor';else return false;act();return true};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.v==1)S={...fresh(),...o};if(S.me.name=='كريم حسن'){S.me.name='محمد عبد الحميد';S.me.photo||=NIDAA_ME}}catch{}
 draw();setInterval(tick,800);poll();setInterval(poll,25000);setInterval(sync,60000);sync();if(S.auth&&S.geo)follow(true);document.addEventListener('visibilitychange',poll);

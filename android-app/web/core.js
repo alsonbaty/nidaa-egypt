@@ -23,7 +23,7 @@ const MEAN=Object.fromEntries(TYPES.map((t,i)=>[t,SHARE[i]/4]));
 const STOCK={'O+':12,'A+':76,'B+':46,'AB+':20,'O-':3,'A-':7,'B-':5,'AB-':2};
 // رقم عشوائي مش مربوط باسم ولا موبايل
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'0123456789ABCDEFGHJKMNPQRSTVWXYZ'[b%32]).join('');
-const fresh=()=>({v:1,auth:false,off:0,ptl:[['أهلاً بيك في نداء',20]],rem:{},cop:[],amb:'',com:{},myc:[],sec:'',net:null,inv:rid(8),uid:rid(16),role:'donor',dt:'home',bt:'stock',sel:'O+',read:0,steps:[0,0,0,0,0],
+const fresh=()=>({v:1,auth:false,off:0,ptl:[['أهلاً بيك في نداء',20]],rem:{},cop:[],amb:'',com:{},myc:[],sec:'',net:null,inv:rid(8),uid:rid(16),callOk:false,role:'donor',dt:'home',bt:'stock',sel:'O+',read:0,steps:[0,0,0,0,0],
  me:{name:'محمد عبد الحميد',photo:NIDAA_ME,phone:'01000000000',type:'O+',gov:'الدقهلية',loc:[31.0409,31.3785],sex:'m',last:iso(Date.now()-120*DAY),avail:true,consent:true,org:'u1',hist:[120,232]
    .map(d=>({d:iso(Date.now()-d*DAY),s:'reached'}))},
  stock:{...STOCK},ds:2,

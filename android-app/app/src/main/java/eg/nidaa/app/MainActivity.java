@@ -19,6 +19,8 @@ import android.os.Looper;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.provider.ContactsContract;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
@@ -167,6 +169,46 @@ public class MainActivity extends Activity {
                 public void run() {
                     wantFollow = on;
                     if (on) startFollow(); else stopFollow();
+                }
+            });
+        }
+
+        /** Reads the simulated emergency call with the phone's own Arabic voice. No phone call is made. */
+        @JavascriptInterface
+        public void say(final String text) {
+            web.post(new Runnable() {
+                @Override
+                public void run() {
+                    speak(text);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void hush() {
+            web.post(new Runnable() {
+                @Override
+                public void run() {
+                    saying = null;
+                    if (tts != null) tts.stop();
+                }
+            });
+        }
+
+        /** Android's own screen for downloading a voice. */
+        @JavascriptInterface
+        public void voice() {
+            web.post(new Runnable() {
+                @Override
+                public void run() {
+                    for (String a : new String[] {TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA, "com.android.settings.TTS_SETTINGS"}) {
+                        try {
+                            startActivity(new Intent(a));
+                            return;
+                        } catch (ActivityNotFoundException | SecurityException e) {
+                            // try the next one
+                        }
+                    }
                 }
             });
         }
@@ -331,6 +373,72 @@ public class MainActivity extends Activity {
         sendLocation(l);
     }
 
+    private TextToSpeech tts;
+    private boolean ttsReady;
+    private String saying;
+
+    private void speak(String text) {
+        saying = text;
+        if (tts == null) {
+            tts = new TextToSpeech(this, new TextToSpeech.OnInitListener() {
+                @Override
+                public void onInit(int status) {
+                    ttsReady = status == TextToSpeech.SUCCESS;
+                    if (ttsReady) {
+                        tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                            @Override
+                            public void onStart(String id) {
+                            }
+
+                            @Override
+                            public void onDone(String id) {
+                                said(id, true);
+                            }
+
+                            @Override
+                            public void onError(String id) {
+                                said(id, false);
+                            }
+                        });
+                    }
+                    sayNow();
+                }
+            });
+        } else {
+            sayNow();
+        }
+    }
+
+    private void sayNow() {
+        String text = saying;
+        if (text == null || tts == null) return;
+        String id = String.valueOf(text.hashCode());
+        java.util.Locale ar = new java.util.Locale("ar", "EG");
+        if (!ttsReady) {
+            said(id, false);
+            tts.shutdown(); // so that the next call tries again
+            tts = null;
+            return;
+        }
+        if (tts.setLanguage(ar) < TextToSpeech.LANG_AVAILABLE && tts.setLanguage(new java.util.Locale("ar")) < TextToSpeech.LANG_AVAILABLE) {
+            said(id, false);
+            return;
+        }
+        if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) said(id, false);
+    }
+
+    /** Tells the page that the current sentence ended, or that there is no Arabic voice. */
+    private void said(final String id, final boolean ok) {
+        web.post(new Runnable() {
+            @Override
+            public void run() {
+                if (saying == null || !id.equals(String.valueOf(saying.hashCode()))) return;
+                saying = null;
+                web.evaluateJavascript("self.nidaaSaid&&nidaaSaid(" + ok + ")", null);
+            }
+        });
+    }
+
     private boolean wantFollow;
     private LocationListener follower;
 
@@ -394,6 +502,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         stopFollow();
+        saying = null;
+        if (tts != null) tts.stop();
         web.onPause(); // also stops the film's sound
         super.onPause();
     }
@@ -409,6 +519,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         main.removeCallbacksAndMessages(null);
         if (listener != null) ((LocationManager) getSystemService(Context.LOCATION_SERVICE)).removeUpdates(listener);
+        if (tts != null) tts.shutdown();
         web.destroy();
         super.onDestroy();
     }

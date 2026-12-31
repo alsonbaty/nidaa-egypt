@@ -41,7 +41,7 @@ Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of
 
 *Labels are in Arabic. Filled dot: works now. Half dot: simulated or sample. Dashed: planned.* More diagrams (use cases, before and after, security, roadmap) are in the [Arabic README](README.md).
 
-**AI.** Two models work on synthetic Egyptian data: a 7-day shortage forecast per blood group and blood bank, and donor ranking. For critical emergencies we plan voice calls to donors who agreed in advance and did not answer the notification. No one is called today. Calls stay rare because in one study they raised donation at the next drive but lowered regular donors' later donation (Bruhin et al., 2015).
+**AI.** Two models work on synthetic Egyptian data: a 7-day shortage forecast per blood group and blood bank, and donor ranking. For critical emergencies the donor app simulates a call: donors who opted in and did not answer the notification see a ringing screen and hear a fixed script in the phone's own voice, while the app is open. No phone number is dialled and no AI listens or replies; an AI voice agent is planned. Calls stay rare because in one study they raised donation at the next drive but lowered regular donors' later donation (Bruhin et al., 2015).
 
 **Data protection.** HTTPS in transit, AES-256 at rest (provided by Supabase), Row Level Security with no public access, SHA-256 hashes for secrets. The live database stores no phone number, national ID or blood group. Real sign-in, access logs, rate limits and a data protection licence are required before any real donor.
 
@@ -60,7 +60,7 @@ No open record-level Egyptian data was found. The method was tested on real fore
 ## Run it
 
 - Prototype: open `prototype/index.html` in a browser.
-- Donor app: install [`nidaa-2.3.1.apk`](android-app/dist/nidaa-2.3.1.apk) (Android 7+).
+- Donor app: install [`nidaa-2.4.0.apk`](android-app/dist/nidaa-2.4.0.apk) (Android 7+).
 - Organiser app: install [`nidaa-organizer-1.3.2.apk`](organizer-app/dist/nidaa-organizer-1.3.2.apk), then choose the option without a code.
 - WhatsApp bot and blood bank console (Node.js 22.13+): `cd whatsapp-bot`, copy `.env.example` to `.env`, set `ADMIN_TOKEN`, then `npm test` and `npm start`.
 - Models: `cd model && node --test test.mjs`

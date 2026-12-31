@@ -39,7 +39,7 @@ const Q={quick(){U.q={st:1};U.lst=0;quickList()},qscan(){A.scan()},qpick(v){cons
  async qgo(){const q=U.q,n=clean(q.n);if(n.length<2){q.err='اكتب اسمك.';return}if(q.busy)return;q.busy=1;q.err='';const c=byCode(q.id),uid=q.v||rid(16);let off=false;
   if(!q.v){const r=await api('checkin',{campaign:c?.rid||q.id,donor:uid});if(r&&!r.ok){q.busy=0;q.err=esc(clean(r.error)||'السيرفر رفض التسجيل');return act()}off=!r}
   if(U.q!=q)return;const loc=c?.loc||null;leaveOpen();S.me={name:n,phone:'',type:'?',sex:'',gov:loc?nearGov(loc)[0]:'الدقهلية',loc,org:'',last:'',avail:true,consent:true,hist:[],quick:1};
-  Object.assign(S,{ptl:[['سجلت في نداء',20]],rem:{},cop:[],amb:'',com:{},myc:[],net:null,sec:'',uid,inv:rid(8),auth:true,guest:false,role:'donor',dt:'home',msgs:[],read:0,pend:off?[{campaign:c?.rid||q.id,donor:uid}]:[]});U.mute=true;U.dest=null;S.form.gov=S.me.gov;
+  Object.assign(S,{ptl:[['سجلت في نداء',20]],rem:{},cop:[],amb:'',com:{},myc:[],net:null,sec:'',callOk:false,uid,inv:rid(8),auth:true,guest:false,role:'donor',dt:'home',msgs:[],read:0,pend:off?[{campaign:c?.rid||q.id,donor:uid}]:[]});U.mute=true;U.dest=null;S.form.gov=S.me.gov;
   if(c)arrived(c);else S.ptl.push(['حضرت حملة',50,q.id]);if(q.v)S.ptl[S.ptl.length-1][3]=1;U.banner=null;U.q={st:3,off,v:q.v,old:q.v&&!c};act()}};
 // وصول اتسجل من غير نت: بيتبعت أول ما السيرفر يرد
 async function flush(){for(const x of[...S.pend||[]]){const r=await api('checkin',x);if(!r)return;S.pend=S.pend.filter(y=>y!=x);save()}}
