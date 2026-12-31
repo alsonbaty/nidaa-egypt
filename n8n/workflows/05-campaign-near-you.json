@@ -2,8 +2,8 @@
   "name": "نداء 05 - حملة قريبة منك",
   "nodes": [
     {
-      "id": "98904804-acb8-4a82-b876-06fed31e26d0",
-      "name": "Sticky Note be1b35f4",
+      "id": "0022694d-6faa-49da-8dbb-506251f70968",
+      "name": "Sticky Note 5648548d",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -34,7 +34,7 @@
           "allowedOrigins": "*"
         }
       },
-      "webhookId": "4ffb4a38-d9e9-40ad-aec5-b9198dacc61d"
+      "webhookId": "a46c98e4-f131-4368-a675-f655558588b6"
     },
     {
       "id": "6ea32219-4bd2-472f-ba3f-500bdaba60cf",
@@ -89,7 +89,7 @@
           "allowedOrigins": "*"
         }
       },
-      "webhookId": "d8b6f8b5-d045-4802-b89d-925dbcefb43f"
+      "webhookId": "d72665b8-1ba8-494a-94e7-2f0e1d4df67f"
     },
     {
       "id": "e95c1d8f-817f-4e0b-8a6e-a32a4cae4613",
@@ -164,7 +164,7 @@
       "parameters": {
         "mode": "runOnceForAllItems",
         "language": "javaScript",
-        "jsCode": "// منظم معتمد بس هو اللي ينشر. ولكل منظم حملة واحدة شغالة، فالضغطة التانية بتحدّث الموقع مش بتعمل حملة جديدة.\nconst HOURS = 6, RADIUS_KM = 15;\nconst TYPES = ['جامعة', 'مستشفى', 'مؤسسة', 'أخرى'];\nconst src = ['طلب نشر', 'طلب إنهاء', 'حملة صيدلة (تجريبية)'].find((n) => $(n).isExecuted);\nconst { action, input } = $(src).first().json;\nconst f = input && typeof input === 'object' ? input : {};\nconst org = $('المنظمين المعتمدين').all().map((i) => i.json).find((o) => o.code && o.code === String(f.code || '').trim());\nconst live = org && $input.all().map((i) => i.json).find((c) => c.organizer_id === org.organizer_id && c.status === 'live' && c.ends_at > $now.toUTC().toISO());\nconst no = (error) => [{ json: { ok: false, error } }];\nif (!org) return no('كود المنظم غير صحيح');\nif (org.verified !== true) return no('حساب المنظم لسه تحت المراجعة');\nif (action === 'end') {\n  if (!live || (f.id && f.id !== live.campaign_id)) return no('مفيش حملة شغالة بالكود ده');\n  return [{ json: { ok: true, campaign: { campaign_id: live.campaign_id, organizer_id: org.organizer_id, name: live.name, type: live.type, lat: live.lat, lon: live.lon, radius_km: live.radius_km, started_at: live.started_at, ends_at: $now.toUTC().toISO(), status: 'ended', notified: live.notified } } }];\n}\nconst good = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;\nif (!good(f.lat, 21.5, 32) || !good(f.lon, 24.5, 37.5)) return no('الموقع مش واضح أو بره مصر');\nconst name = String(f.name || '').replace(/[<>]/g, '').trim().slice(0, 80) || 'حملة ' + org.name;\nconst round = (v) => Math.round(v * 1000) / 1000; // تقريب لحوالي 100 متر\nreturn [{ json: { ok: true, campaign: {\n  campaign_id: live ? live.campaign_id : 'CMP-' + $now.toFormat('yyMMdd-HHmmss-SSS'), organizer_id: org.organizer_id, name, type: TYPES.includes(f.type) ? f.type : 'أخرى',\n  lat: round(f.lat), lon: round(f.lon), radius_km: RADIUS_KM, started_at: live ? live.started_at : $now.toUTC().toISO(),\n  ends_at: $now.plus({ hours: HOURS }).toUTC().toISO(), status: 'live', notified: live ? live.notified : 0 } } }];"
+        "jsCode": "// منظم معتمد بس هو اللي ينشر. ولكل منظم حملة واحدة شغالة، فالضغطة التانية بتحدّث الموقع مش بتعمل حملة جديدة.\nconst HOURS = 6, RADIUS_KM = 15;\nconst TYPES = ['جامعة', 'مستشفى', 'مؤسسة', 'أخرى'];\nconst src = ['طلب نشر', 'طلب إنهاء', 'حملة صيدلة (تجريبية)'].find((n) => $(n).isExecuted);\nconst { action, input } = $(src).first().json;\nconst f = input && typeof input === 'object' ? input : {};\nconst org = $('المنظمين المعتمدين').all().map((i) => i.json).find((o) => o.code && o.code === String(f.code || '').trim());\nconst live = org && $input.all().map((i) => i.json).find((c) => c.organizer_id === org.organizer_id && c.status === 'live' && c.ends_at > $now.toUTC().toISO());\nconst no = (error) => [{ json: { ok: false, error } }];\n// أكواد DEMO معروفة للكل، فبتشتغل من زرار التجربة جوه n8n بس، مش من العنوان العام.\nif (!org || (org.code.startsWith('DEMO-') && src !== 'حملة صيدلة (تجريبية)')) return no('كود المنظم غير صحيح');\nif (org.verified !== true) return no('حساب المنظم لسه تحت المراجعة');\nif (action === 'end') {\n  if (!live || (f.id && f.id !== live.campaign_id)) return no('مفيش حملة شغالة بالكود ده');\n  return [{ json: { ok: true, campaign: { campaign_id: live.campaign_id, organizer_id: org.organizer_id, name: live.name, type: live.type, lat: live.lat, lon: live.lon, radius_km: live.radius_km, started_at: live.started_at, ends_at: $now.toUTC().toISO(), status: 'ended', notified: live.notified } } }];\n}\nconst good = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;\nif (!good(f.lat, 21.5, 32) || !good(f.lon, 24.5, 37.5)) return no('الموقع مش واضح أو بره مصر');\nconst name = String(f.name || '').replace(/[<>]/g, '').trim().slice(0, 80) || 'حملة ' + org.name;\nconst round = (v) => Math.round(v * 1000) / 1000; // تقريب لحوالي 100 متر\nreturn [{ json: { ok: true, campaign: {\n  campaign_id: live ? live.campaign_id : 'CMP-' + $now.toFormat('yyMMdd-HHmmss-SSS'), organizer_id: org.organizer_id, name, type: TYPES.includes(f.type) ? f.type : 'أخرى',\n  lat: round(f.lat), lon: round(f.lon), radius_km: RADIUS_KM, started_at: live ? live.started_at : $now.toUTC().toISO(),\n  ends_at: $now.plus({ hours: HOURS }).toUTC().toISO(), status: 'live', notified: live ? live.notified : 0 } } }];"
       }
     },
     {

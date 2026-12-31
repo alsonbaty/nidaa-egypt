@@ -28,6 +28,10 @@ Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of
 
 **Coordinated campaigns.** Instead of open drives at arbitrary dates, a forecast shortage becomes a plan (which groups, how many donors, when) that a licensed blood bank approves and a university or community hosts. During a drive, the organiser logs in and shares its location with one tap; users are notified with their distance and see it on a live board. Campaign publishing and distance matching run in n8n on synthetic data with simulated notifications; forecast-driven planning is designed, not built. No partnership exists yet.
 
+**Why Nidaa?** It fits habits people already have (ready-made Facebook and Instagram posts), gives ambassadors volunteer work they can list on a CV, and replaces pen and paper with QR codes. These are in progress or planned.
+
+**Product and business model (in progress or planned).** Two apps (donors, organisers), QR check-in instead of paper sheets, volunteer ambassadors, and points for volunteering, inviting and attending, never for blood, funded by partners such as labs. Points need legal review and no partner exists yet.
+
 ![Architecture](docs/images/architecture.png)
 
 ## Results

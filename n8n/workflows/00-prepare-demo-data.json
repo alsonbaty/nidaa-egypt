@@ -2,8 +2,8 @@
   "name": "نداء 00 - تجهيز الداتا التجريبية",
   "nodes": [
     {
-      "id": "411e846c-1faa-4521-8e6f-d0cb2e89a5e8",
-      "name": "Sticky Note 7c7a4426",
+      "id": "a0df08ac-78d1-49c1-8db8-d42fb18e8027",
+      "name": "Sticky Note 1c2cf26f",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -654,9 +654,9 @@
         "filters": {
           "conditions": [
             {
-              "keyName": "id",
-              "condition": "gt",
-              "keyValue": "0"
+              "keyName": "code",
+              "condition": "like",
+              "keyValue": "DEMO-%"
             }
           ]
         }

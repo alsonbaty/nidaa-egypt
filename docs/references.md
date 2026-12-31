@@ -40,6 +40,8 @@ Goubran, O. S. F., Younis, S., & Kamel, N. (2018). ABO, RH phenotypes and Kell b
 
 Hashemi, S., Maghsudlu, M., Nasizadeh, S., Esmaielifar, G., & Pourfathollah, A. A. (2019). Effective ways to retain first-time blood donors: A field-trial study. *Transfusion, 59*, 2893–2898. https://doi.org/10.1111/trf.15404
 
+Leipnitz, S., de Vries, M., Clement, M., & Mazar, N. (2018). Providing health checks as incentives to retain blood donors: Evidence from two field experiments. *International Journal of Research in Marketing, 35*(4), 628–640. https://doi.org/10.1016/j.ijresmar.2018.08.004
+
 Li, L., Valero, M., Keyser, R., Ukuku, A. M., & Zheng, D. (2023). Mobile applications for encouraging blood donation: A systematic review and case study. *Digital Health, 9*, Article 20552076231203603. https://doi.org/10.1177/20552076231203603
 
 McElfresh, D. C., Kroer, C., Pupyrev, S., Sodomka, E., Sankararaman, K., Chauvin, Z., Dexter, N., & Dickerson, J. P. (2023). Matching algorithms for blood donation. *Nature Machine Intelligence, 5*, 1108–1118. https://doi.org/10.1038/s42256-023-00722-5
@@ -49,6 +51,8 @@ Niklas, N., Loimayr, C., Lenz, J., Süßner, S., Schuster, G., Jungwirth, D., Wa
 Ould Setti, M., Damerdji, D.-E., Nebab, A., & Voutilainen, A. (2022). Ramadan favors first blood donation, but not frequent donation: Results of 10,145 blood donors from Algeria. *Asian Journal of Transfusion Science, 16*(2), 224–230. https://doi.org/10.4103/ajts.ajts_166_20
 
 Rodrigues Lucena, T. F., Queiroz Negri, L., Marcon, D., & Yamaguchi, M. U. (2020). Is WhatsApp effective at increasing the return rate of blood donors? *Telemedicine and e-Health, 26*, 304–309. https://doi.org/10.1089/tmj.2019.0024 (as cited in Appiah et al., 2025)
+
+Santini, L., Di Guida, S., Menicagli, D., & Serti, F. (2026). *The impact of digitization policies on blood and plasma donations and donor retention* (arXiv:2612.02069) [Preprint]. arXiv. https://arxiv.org/abs/2612.02069
 
 Sun, T., Gao, G., & Jin, G. Z. (2019). Mobile messaging for offline group formation in prosocial activities: A large field experiment. *Management Science, 65*(6), 2717–2736. https://doi.org/10.1287/mnsc.2018.3069
 
