@@ -4,28 +4,38 @@
 
 **منصة تتوقع نقص الدم قبل حدوثه، وتنقل الفائض القريب، ثم تدعو المتبرع المناسب وتتابعه حتى يعود. ويقودها مجتمع طلابي في كل جامعة.**
 
-[جرّب التطبيق](#التجربة-والتنزيل) · [المعمارية](#المعمارية) · [حالات الاستخدام](#حالات-الاستخدام) · [خارطة الطريق](#خارطة-الطريق) · [كل المستندات](#المستندات) · [English](README.en.md)
+<p align="center">
+  <a href="https://github.com/alsonbaty"><img src="docs/images/team/muhammad-framed.png" alt="محمد عبد الحميد، فريق نداء" width="160"></a>
+  <a href="https://github.com/mohamedwaell"><img src="docs/images/team/mohamed-wael-framed.png" alt="محمد وائل، فريق نداء" width="160"></a>
+</p>
 
-| المشكلة | الحل | ما يعمل الآن |
-| --- | --- | --- |
-| احتياج يتجاوز 1.6 مليون كيس سنويًا، ويُجمع أقل قليلًا من مليون (مجدي، 2026) | توقع النقص، ونقل الفائض، ودعوة المتبرع الأنسب، ومتابعته | تطبيقان لأندرويد، وخادم على n8n وSupabase، وموديلات باختباراتها |
+[جرّب التطبيق](#التجربة-والتنزيل) · [المعمارية](#المعمارية) · [تجربة المستخدم](#تجربة-المستخدم) · [خارطة الطريق](#خارطة-الطريق) · [كل المستندات](#المستندات) · [English](README.en.md)
 
 > إثبات فكرة لهاكاثون «صناع المستقبل الرقمي»، وزارة الشباب والرياضة، ديسمبر 2026. **المتبرعون والمخزون بيانات تجريبية، ولا يوجد شريك قائم بعد.** القرار الطبي لطبيب بنك الدم.
+
+## المشكلة
+
+- **فجوة سنوية.** احتياج مصر يتجاوز 1.6 مليون كيس، ويُجمع أقل قليلًا من مليون (مجدي، 2026).
+- **لا أحد يطلب من الراغبين.** في 16 دولة منها مصر، ينوي 85.4% من الطلاب التبرع وتبرع 22.7%، وأكثر الأسباب شيوعًا أن أحدًا لم يطلب منهم (Eltewacy et al., 2024).
+- **حملات بلا تنسيق كافٍ.** 8,373 حملة في نصف سنة جمعت 194,522 كيسًا (زيدان، 2026)، أي نحو 23 كيسًا للحملة وفق حسابنا.
+- **المتبرع لا يُتابَع.** من 37 دراسة عن تطبيقات التبرع، تناولت 8.8% فقط الاحتفاظ بالمتبرع (Li et al., 2023).
+
+## الحل
+
+| 1. توقّع | 2. نقل | 3. دعوة | 4. حضور | 5. عودة |
+| --- | --- | --- | --- | --- |
+| نقص كل فصيلة خلال 7 أيام | الفائض من بنك دم قريب | المتبرع الأنسب، أو [حملة منسقة](docs/08-coordinated-campaigns.md) | كود QR بدل الورق | أثر التبرع وتذكير بالموعد |
+
+**ما يعمل الآن:** تطبيقان لأندرويد، وخادم على n8n وSupabase، وموديلات باختباراتها.
 
 ## المعمارية
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/architecture-dark.svg">
-  <img src="docs/images/diagrams/architecture-light.svg" alt="معمارية نداء: مجتمعات الجامعات، ثم الواجهات، ثم n8n وSupabase، ثم محرك القرار: يتوقع وينقل ويدعو ويتصل، وعلى الجانب طبقة الحماية" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/svg/architecture-dark.svg">
+  <img src="docs/images/svg/architecture-light.svg" alt="معمارية نداء: مجتمعات الجامعات، ثم الواجهات، ثم n8n وSupabase، ثم محرك القرار: يتوقع وينقل ويدعو ويتصل، وعلى الجانب طبقة الحماية" width="100%">
 </picture>
 
 التفاصيل والقرارات التقنية في [صفحة المعمارية](docs/03-architecture.md).
-
-## لماذا نداء؟
-
-- **لا أحد يطلب من الراغبين.** في 16 دولة منها مصر، ينوي 85.4% من الطلاب التبرع وتبرع 22.7%، وأكثر الأسباب شيوعًا أن أحدًا لم يطلب منهم (Eltewacy et al., 2024).
-- **حملات كثيرة بلا تنسيق كافٍ.** 8,373 حملة في نصف سنة جمعت 194,522 كيسًا (زيدان، 2026)، أي نحو 23 كيسًا للحملة وفق حسابنا. نداء يحوّل النقص المتوقع إلى [خطة حملة](docs/08-coordinated-campaigns.md): أي فصائل، وكم متبرعًا، ومتى.
-- **المتبرع لا يُتابَع.** من 37 دراسة عن تطبيقات التبرع، تناولت 8.8% فقط الاحتفاظ بالمتبرع (Li et al., 2023). نداء يخبره بأثر تبرعه ويذكّره بموعد عودته.
 
 ## مجتمعات الجامعات: القلب
 
@@ -35,9 +45,45 @@
 | --- | --- | --- | --- |
 | يحضر ويدعو أصحابه | ينشر الحملة ويستقبل المتبرعين | ينسق مع بنك الدم | يقود جامعته لعام دراسي |
 
-![مجتمعات الجامعات في تطبيق المتبرع](docs/screenshots/app/donor-community.png)
+![انضم لجامعتك، شارك مجتمعك، احصل على لقبك](docs/screenshots/app/path-community.png)
 
 إنشاء المجتمع والانضمام والأدوار والنقاط تعمل على الخادم، ويراجع إنسان كل مجتمع جديد. المجتمعات الظاهرة أمثلة. النقاط على الحضور والتطوع، **وليست مقابلًا للدم** (قانون رقم 8، 2021). التفاصيل في [مجتمعات نداء](docs/12-communities.md).
+
+## تجربة المستخدم
+
+**كل شخص يصل إلى هدفه في 3 خطوات.**
+
+### متبرع جديد أمام الحملة
+
+**قبل:** ورق وأسئلة طويلة. **مع نداء:** كود واسم فقط.
+
+![متبرع جديد أمام الحملة](docs/screenshots/app/path-new-donor.png)
+
+### متبرع يبحث عن حملة
+
+**قبل:** لا يعرف أين الحملة القريبة. **مع نداء:** يراها على الخريطة ويحجز.
+
+![متبرع يبحث عن حملة](docs/screenshots/app/path-regular-donor.png)
+
+### منظّم الحملة
+
+**قبل:** كشف حضور بالورقة والقلم. **مع نداء:** ضغطة واحدة وكود.
+
+![منظّم الحملة](docs/screenshots/app/path-organiser.png)
+
+### بنك الدم (بيانات تجريبية)
+
+**قبل:** يطلب الدم بعد أن ينقص. **مع نداء:** يعرف النقص قبل حدوثه.
+
+![بنك الدم](docs/screenshots/app/path-blood-bank.png)
+
+### حالة حرجة: مكالمة داخل التطبيق (محاكاة)
+
+**قبل:** إشعار قد لا يراه أحد. **مع نداء:** مكالمة لمن وافق ولم يرد.
+
+![حالة حرجة: مكالمة داخل التطبيق (محاكاة)](docs/screenshots/app/path-emergency.png)
+
+كل الشاشات بالترتيب، ومعها واتساب ولوحة بنك الدم وصفحة التعريف، في [رحلة نداء كاملة](docs/06-end-to-end.md).
 
 ## الذكاء الاصطناعي
 
@@ -50,8 +96,8 @@
 | وكيل صوتي يتحدث | يسمع رد المتبرع ويكمل الحوار | مخطط، ولا يتصل نداء برقم أحد اليوم |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/transfers-dark.svg">
-  <img src="docs/images/diagrams/transfers-light.svg" alt="نتيجة اقتراح النقل بين بنوك الدم على بيانات اصطناعية: 6,492 كيسًا غير متوفر بلا نقل، و5,872 مع اقتراح أسبوعي" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/svg/transfers-dark.svg">
+  <img src="docs/images/svg/transfers-light.svg" alt="نتيجة اقتراح النقل بين بنوك الدم على بيانات اصطناعية: 6,492 كيسًا غير متوفر بلا نقل، و5,872 مع اقتراح أسبوعي" width="100%">
 </picture>
 
 | اختبار الموديلات | البيانات | طريقة بسيطة | موديل نداء |
@@ -65,44 +111,9 @@
 ## حالات الاستخدام
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/use-cases-dark.svg">
-  <img src="docs/images/diagrams/use-cases-light.svg" alt="حالات الاستخدام: متبرع جديد ومنتظم، ومنظم، وسفير، وجامعة، وبنك دم، وحالة طارئة، وحالة كل جزء" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/svg/use-cases-dark.svg">
+  <img src="docs/images/svg/use-cases-light.svg" alt="حالات الاستخدام: متبرع جديد ومنتظم، ومنظم، وسفير، وجامعة، وبنك دم، وحالة طارئة، وحالة كل جزء" width="100%">
 </picture>
-
-## التجربة قبل نداء ومعه
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/experience-dark.svg">
-  <img src="docs/images/diagrams/experience-light.svg" alt="التجربة قبل نداء ومعه للشخص الجديد وللمنظمات" width="100%">
-</picture>
-
-## نداء بالصور
-
-**الخريطة هي الشاشة الرئيسية**
-
-![الخريطة والبحث والطريق](docs/screenshots/app/donor-map.png)
-
-**بنك الدم يتوقع النقص ويرسل النداء**
-
-![توقع ونداء وترتيب وردود](docs/screenshots/app/call-1.png)
-
-**المتبرع يراجع نفسه ويحجز**
-
-![النداء والمراجعة والحجز](docs/screenshots/app/call-2.png)
-
-**أول مرة تتبرع وأنت أمام الحملة: كود واسم فقط**
-
-![تسجيل سريع](docs/screenshots/app/donor-quick.png)
-
-**المنظم ينشر موقعه بضغطة ويسجل الحضور بلا ورق**
-
-![تطبيق المنظمين](docs/screenshots/app/organiser-1.png)
-
-**حالة حرجة: مكالمة داخل التطبيق (محاكاة)**
-
-![مكالمة الطوارئ](docs/screenshots/app/emergency-call.png)
-
-كل الشاشات بالترتيب، ومعها واتساب ولوحة بنك الدم وصفحة التعريف، في [رحلة نداء كاملة](docs/06-end-to-end.md).
 
 **الأتمتة على n8n**
 
@@ -115,8 +126,8 @@
 ## حماية بيانات المتبرعين
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/security-dark.svg">
-  <img src="docs/images/diagrams/security-light.svg" alt="مسار البيانات والبروتوكولات والتشفير وما لا نحفظه والمخطط" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/svg/security-dark.svg">
+  <img src="docs/images/svg/security-light.svg" alt="مسار البيانات والبروتوكولات والتشفير وما لا نحفظه والمخطط" width="100%">
 </picture>
 
 لا يوجد نظام بلا مخاطر، ولذلك نقلل ما نحفظه من الأساس، ونغلق القاعدة على باب واحد. لا نستقبل متبرعين حقيقيين قبل تنفيذ الجزء المخطط. التفاصيل القانونية والتقنية في [الأمان والصلاحيات](docs/10-security-and-access.md).
@@ -124,8 +135,8 @@
 ## خارطة الطريق
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/roadmap-dark.svg">
-  <img src="docs/images/diagrams/roadmap-light.svg" alt="خارطة الطريق: APK، ثم اختبار وشراكة، ثم WhatsApp API، ثم المتاجر، ثم مكالمات الذكاء الاصطناعي" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/svg/roadmap-dark.svg">
+  <img src="docs/images/svg/roadmap-light.svg" alt="خارطة الطريق: APK، ثم اختبار وشراكة، ثم WhatsApp API، ثم المتاجر، ثم مكالمات الذكاء الاصطناعي" width="100%">
 </picture>
 
 شروط الانتقال بين المراحل، وحدود النموذج الحالي، في [الحدود والخطة](docs/07-limits-and-roadmap.md).
@@ -191,12 +202,5 @@ npm install && npm run dev
 | `src/` و`public/` و`index.html` | صفحة التعريف: React وTypeScript وVite وthree.js |
 
 </details>
-
-## الفريق
-
-<p align="center">
-  <a href="https://github.com/alsonbaty"><img src="docs/images/team/muhammad.png" alt="محمد عبد الحميد، فريق نداء" width="240"></a>
-  <a href="https://github.com/mohamedwaell"><img src="docs/images/team/mohamed-wael.png" alt="محمد وائل، فريق نداء" width="240"></a>
-</p>
 
 </div>

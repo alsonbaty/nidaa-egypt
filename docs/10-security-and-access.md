@@ -7,8 +7,8 @@
 **الخلاصة:** الاتصال مشفر، وقاعدة البيانات مقفولة ولا يدخلها إلا سيرفر n8n، ولا نحفظ عليها هاتفًا أو رقمًا قوميًا أو فصيلة دم. لكن النسخة الحالية عرض تجريبي: ينقصها تسجيل دخول حقيقي، وترخيص حماية البيانات، وبنك دم شريك، قبل أي متبرع حقيقي.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/diagrams/security-dark.svg">
-  <img src="images/diagrams/security-light.svg" alt="مسار البيانات والبروتوكولات والتشفير وما لا نحفظه والمخطط" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="images/svg/security-dark.svg">
+  <img src="images/svg/security-light.svg" alt="مسار البيانات والبروتوكولات والتشفير وما لا نحفظه والمخطط" width="100%">
 </picture>
 
 ## 10.1 الموجود اليوم والمخطط

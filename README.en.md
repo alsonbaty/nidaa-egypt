@@ -2,13 +2,18 @@
 
 **Nidaa forecasts blood shortages, suggests moving nearby spare units, then invites suitable donors and follows up until they return. Student communities lead it in each university.**
 
+<p align="center">
+  <a href="https://github.com/alsonbaty"><img src="docs/images/team/muhammad-framed.png" alt="Muhammad Abdelhammed, Team Nidaa" width="160"></a>
+  <a href="https://github.com/mohamedwaell"><img src="docs/images/team/mohamed-wael-framed.png" alt="Mohamed Wael, Team Nidaa" width="160"></a>
+</p>
+
 Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of Youth and Sports, December 2026. [العربية](README.md)
 
 > All donors, stock and replies in the demo are fictional. Nidaa gives no medical advice; the blood bank physician decides.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/architecture-dark.svg">
-  <img src="docs/images/diagrams/architecture-light.svg" alt="Nidaa architecture (labels in Arabic): communities, apps, n8n and Supabase back end, AI models, planned integrations" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/svg/architecture-dark.svg">
+  <img src="docs/images/svg/architecture-light.svg" alt="Nidaa architecture (labels in Arabic): communities, apps, n8n and Supabase back end, AI models, planned integrations" width="100%">
 </picture>
 
 *Labels are in Arabic. Filled dot: works now. Half dot: simulated or sample. Dashed: planned.* More diagrams (use cases, before and after, security, roadmap) are in the [Arabic README](README.md).
@@ -65,10 +70,3 @@ No open record-level Egyptian data was found. The method was tested on real fore
 ## Status
 
 The demo runs end to end on fictional data. It is not connected to a live WhatsApp number or a blood bank, and its effect on donation has not been tested. Full documentation is in Arabic under [`docs/`](docs/01-problem-and-research.md), with [APA 7 references](docs/references.md).
-
-## Team
-
-<p align="center">
-  <a href="https://github.com/alsonbaty"><img src="docs/images/team/muhammad.png" alt="Muhammad Abdelhammed, Team Nidaa" width="240"></a>
-  <a href="https://github.com/mohamedwaell"><img src="docs/images/team/mohamed-wael.png" alt="Mohamed Wael, Team Nidaa" width="240"></a>
-</p>

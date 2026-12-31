@@ -100,8 +100,8 @@ flowchart TD
 - **القرار:** اقتراح فقط، يعتمده طبيب بنك الدم.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/diagrams/transfers-dark.svg">
-  <img src="images/diagrams/transfers-light.svg" alt="نتيجة اقتراح النقل بين بنوك الدم على بيانات اصطناعية: 6,492 كيسًا غير متوفر بلا نقل، و5,872 مع اقتراح أسبوعي" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="images/svg/transfers-dark.svg">
+  <img src="images/svg/transfers-light.svg" alt="نتيجة اقتراح النقل بين بنوك الدم على بيانات اصطناعية: 6,492 كيسًا غير متوفر بلا نقل، و5,872 مع اقتراح أسبوعي" width="100%">
 </picture>
 
 | 1 يونيو إلى 30 نوفمبر 2026، بيانات اصطناعية | بلا نقل | اقتراح أسبوعي | اقتراح يومي |

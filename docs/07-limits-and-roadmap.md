@@ -33,8 +33,8 @@
 ## 7.3 المراحل
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/diagrams/roadmap-dark.svg">
-  <img src="images/diagrams/roadmap-light.svg" alt="الرود ماب: APK، ثم اختبار وشراكة، ثم WhatsApp API، ثم المتاجر، ثم مكالمات AI" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="images/svg/roadmap-dark.svg">
+  <img src="images/svg/roadmap-light.svg" alt="الرود ماب: APK، ثم اختبار وشراكة، ثم WhatsApp API، ثم المتاجر، ثم مكالمات AI" width="100%">
 </picture>
 
 الجدول التالي يفصّل شروط الانتقال داخل هذه المراحل.

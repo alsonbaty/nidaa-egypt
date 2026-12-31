@@ -7,8 +7,8 @@
 ## 3.1 الصورة الكاملة
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/diagrams/architecture-dark.svg">
-  <img src="images/diagrams/architecture-light.svg" alt="معمارية نداء: مجتمعات الجامعات، ثم التطبيقات، ثم n8n وSupabase، ثم موديلات التوقع والترتيب، ثم الربط القادم" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="images/svg/architecture-dark.svg">
+  <img src="images/svg/architecture-light.svg" alt="معمارية نداء: مجتمعات الجامعات، ثم التطبيقات، ثم n8n وSupabase، ثم موديلات التوقع والترتيب، ثم الربط القادم" width="100%">
 </picture>
 
 ## 3.2 المكونات والأدوات
