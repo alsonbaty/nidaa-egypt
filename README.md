@@ -162,7 +162,7 @@
 | البروتوتايب | نزّل المستودع وافتح `prototype/index.html` في المتصفح |
 | بوستات الحملات | افتح `campaign-posts/index.html` في المتصفح |
 | تطبيق المتبرع | [`nidaa-2.3.1.apk`](android-app/dist/nidaa-2.3.1.apk)، أندرويد 7 أو أحدث |
-| تطبيق المنظمين | [`nidaa-organizer-1.3.1.apk`](organizer-app/dist/nidaa-organizer-1.3.1.apk)، ثم «جرّب من غير كود» |
+| تطبيق المنظمين | [`nidaa-organizer-1.3.2.apk`](organizer-app/dist/nidaa-organizer-1.3.2.apk)، ثم «جرّب من غير كود» |
 | سيرفر واتساب ولوحة البنك | الأوامر التالية، ثم `http://localhost:3000/admin` |
 | الموديل | `cd model && node --test test.mjs` |
 
@@ -195,7 +195,7 @@ npm run dev
 | [`campaign-posts/`](campaign-posts/README.md) | أداة بوستات الحملات لفيسبوك وإنستجرام |
 | [`whatsapp-bot/`](whatsapp-bot/README.md) | سيرفر المحادثة ولوحة بنك الدم والاختبارات |
 | [`model/`](model/README.md) | تدريب الموديلات وتشغيلها ونتائجها |
-| [`n8n/`](n8n/README.md) | اثنتا عشرة ورك فلو جاهزة للاستيراد، وملف قاعدة Supabase، مع الصور |
+| [`n8n/`](n8n/README.md) | ثلاث عشرة ورك فلو جاهزة للاستيراد، وملف قاعدة Supabase، مع الصور |
 | [`data/`](data/README.md) | البيانات ومصادرها ومولّد البيانات الاصطناعية |
 
 ## الحالة والخطوة التالية

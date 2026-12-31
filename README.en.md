@@ -50,7 +50,7 @@ No open record-level Egyptian data was found. The method was tested on real fore
 
 - Prototype: open `prototype/index.html` in a browser.
 - Donor app: install [`nidaa-2.3.1.apk`](android-app/dist/nidaa-2.3.1.apk) (Android 7+).
-- Organiser app: install [`nidaa-organizer-1.3.1.apk`](organizer-app/dist/nidaa-organizer-1.3.1.apk), then choose the option without a code.
+- Organiser app: install [`nidaa-organizer-1.3.2.apk`](organizer-app/dist/nidaa-organizer-1.3.2.apk), then choose the option without a code.
 - WhatsApp bot and blood bank console (Node.js 22.13+): `cd whatsapp-bot`, copy `.env.example` to `.env`, set `ADMIN_TOKEN`, then `npm test` and `npm start`.
 - Models: `cd model && node --test test.mjs`
 

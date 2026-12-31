@@ -87,8 +87,8 @@
 | ![وصول](../n8n/screenshots/07-qr-checkin.png) | ![القريبون](../n8n/screenshots/08-nearby-and-points.png) |
 | **طلب السفير والشهادة** | **مراجعة إنسان** |
 | ![سفير](../n8n/screenshots/09-ambassador-and-certificate.png) | ![مراجعة](../n8n/screenshots/10-human-review.png) |
-| **مجتمعات الجامعات** | |
-| ![مجتمعات](../n8n/screenshots/11-university-communities.png) | |
+| **مجتمعات الجامعات** | **صفحة التأكد من الشهادة** |
+| ![مجتمعات](../n8n/screenshots/11-university-communities.png) | ![التأكد](../n8n/screenshots/12-certificate-check-page.png) |
 
 ## و. اللاندنج بيج
 

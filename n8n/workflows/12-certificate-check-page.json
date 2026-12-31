@@ -1,0 +1,289 @@
+{
+  "name": "نداء 12 - صفحة التأكد من الشهادة",
+  "nodes": [
+    {
+      "id": "b5ce400b-8a05-48f2-b762-a374faab2586",
+      "name": "Sticky Note f3c2e31b",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "content": "## نداء 12: صفحة التأكد من الشهادة\nالـ QR اللي على الشهادة بيفتح الصفحة دي، فأي جهة تشوف الشهادة سليمة ولا اتلغت.\n\nقراءة بس: محتاجة رقم الشهادة، ومفيش قايمة ولا بحث بالاسم.",
+        "color": 5,
+        "width": 820,
+        "height": 200
+      }
+    },
+    {
+      "id": "75c3d640-f7df-4557-b12c-ccf5b1a98c28",
+      "name": "فتح لينك الشهادة (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "nidaa-verify",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "c349316b-0b54-429c-b877-04911a4ea7ee"
+    },
+    {
+      "id": "e70e090b-13ee-4f64-a329-be6dd006f691",
+      "name": "رقم الشهادة من اللينك",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"certificate\", input: { number: String($json.query?.n ?? \"\").trim().toUpperCase().slice(0, 20) } } }}"
+      }
+    },
+    {
+      "id": "fcbfafb0-75c4-4c7d-bd6f-ed815591abb9",
+      "name": "الطلب",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        100
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json }}"
+      }
+    },
+    {
+      "id": "deb14c14-8e99-45f6-a751-8ce6d2d261f6",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a4cfc70c-988a-4388-8b4c-81a434e95373",
+      "name": "رقم مش موجود (تجربة)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"certificate\", input: { number: \"N-000000000000\" } } }}"
+      }
+    },
+    {
+      "id": "ec0112ed-f2e0-4711-81c3-e3d7aca3d3e9",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "cfad420c-79a3-4711-b225-09c005eed991",
+      "name": "نداء على Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        900,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: $(\"الطلب\").first().json.action, p_input: $(\"الطلب\").first().json.input ?? {}, p_demo: $(\"الطلب\").first().json.demo === true }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "824bcc00-ea4b-4b8c-a9dc-e025b47de92e",
+      "name": "تجهيز الصفحة",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const r = $input.first().json, e = v => String(v ?? \"\").replace(/[&<>\"']/g, c => \"&#\" + c.charCodeAt(0) + \";\");\nconst row = (k, v) => v === \"\" || v == null ? \"\" : \"<dt>\" + k + \"</dt><dd>\" + e(v) + \"</dd>\";\nconst none = r.ok === false && r.error === \"مفيش شهادة بالرقم ده\", down = !none && r.ok !== true, ok = r.ok === true && r.valid === true, off = r.ok === true && !ok;\nconst day = r.issued_at ? new Intl.DateTimeFormat(\"ar-EG\", { dateStyle: \"long\", timeZone: \"Africa/Cairo\" }).format(new Date(r.issued_at)) : \"\";\nconst n = v => Number(v || 0).toLocaleString(\"ar-EG\");\nconst head = ok ? \"الشهادة سليمة\" : off ? \"الشهادة دي اتلغت\" : down ? \"مش قادرين نتأكد دلوقتي\" : \"مفيش شهادة بالرقم ده\";\nconst sub = ok ? \"الأرقام دي من سجلات نداء وقت إصدار الشهادة.\" : off ? \"صدرت قبل كده، ومبقتش سارية. ممكن يكون صاحبها طلّع شهادة أحدث.\" : down ? \"جرّب تاني بعد شوية.\" : \"راجع الرقم المكتوب على الشهادة وجرّب تاني.\";\nconst body = r.ok === true ? \"<dl>\" + row(\"الاسم\", r.name) + row(\"الصفة\", r.title) + row(\"الكوميونيتي\", r.community) + row(\"عدد الحملات\", n(r.campaigns)) + row(\"عدد اللي وصلوا للحملات\", n(r.people)) + row(\"تاريخ الإصدار\", day) + \"<dt>رقم الشهادة</dt><dd dir=ltr>\" + e(r.number) + \"</dd></dl>\" : \"\";\nconst html = `<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>التأكد من شهادة نداء</title><style>*{box-sizing:border-box;margin:0}body{font-family:-apple-system,\"Segoe UI\",Tahoma,Arial,sans-serif;background:#f2f4f8;color:#111827;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}main{background:#fff;border-radius:22px;padding:28px 24px;width:100%;max-width:440px}b.logo{color:#0a5fd8;font-size:20px}h1{font-size:26px;margin:22px 0 6px;color:${ok ? \"#0b7a3e\" : \"#b42318\"}}p{line-height:1.7;color:#4b5563}dl{margin:22px 0;border-top:1px solid #e5e7eb}dt{color:#5b6472;font-size:14px;margin-top:14px}dd{margin:2px 0 0;font-size:18px;font-weight:600;overflow-wrap:anywhere}dd[dir=ltr]{text-align:right}small{display:block;margin-top:20px;font-size:13px;line-height:1.7;color:#5b6472}</style></head><body><main><b class=\"logo\">نداء</b><h1>${head}</h1><p>${sub}</p>${body}<small>الشهادة صادرة من نداء، وليست من جهة حكومية.</small></main></body></html>`;\nreturn [{ json: { html } }];"
+      }
+    },
+    {
+      "id": "b5b0c68d-49d7-4ff6-a794-b6163b1130fc",
+      "name": "عرض الصفحة",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1340,
+        100
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.html }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              },
+              {
+                "name": "Referrer-Policy",
+                "value": "no-referrer"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "فتح لينك الشهادة (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "رقم الشهادة من اللينك",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "رقم الشهادة من اللينك": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الطلب": {
+      "main": [
+        [
+          {
+            "node": "عنوان القاعدة ومفتاحها",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "رقم مش موجود (تجربة)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "رقم مش موجود (تجربة)": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عنوان القاعدة ومفتاحها": {
+      "main": [
+        [
+          {
+            "node": "نداء على Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نداء على Supabase": {
+      "main": [
+        [
+          {
+            "node": "تجهيز الصفحة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز الصفحة": {
+      "main": [
+        [
+          {
+            "node": "عرض الصفحة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "active": false
+}

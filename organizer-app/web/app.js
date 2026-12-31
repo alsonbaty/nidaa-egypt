@@ -176,7 +176,7 @@ const welcome=()=>`<div class="wel" data-key="wel"><div class="rad"><i></i><i></
 const canCert=()=>!!roleKey()&&stats().a>0,org=()=>(comOk(S.com)?S.com.name:S.me.org)+(S.mode=='sim'?' (تجربة)':'');
 function certQ(){const s=stats(),d=S.camps.filter(c=>c.s!='next'&&!!c.sim==(S.mode=='sim')).map(c=>c.start),o={day:'numeric',month:'long',year:'numeric'},A=fd(Math.min(...d),o),B=fd(Date.now(),o);
  // الشهادة اللي ليها رقم بتطلع بأرقام السيرفر، مش أرقام الموبايل
- const x=S.crt;return x?{t:'cert',n:x.n,c:x.c||org(),r:x.r||roleKey(),k:x.k,a:x.a,i:x.i}:{t:'cert',n:S.me.name,c:org(),r:roleKey(),d:A==B?A:`${A} إلى ${B}`,k:s.n,a:s.a}}
+ const x=S.crt;return x?{t:'cert',n:x.n,c:x.c||org(),r:x.r||roleKey(),k:x.k,a:x.a,i:x.i,u:API+'nidaa-verify?n='+encodeURIComponent(x.i)}:{t:'cert',n:S.me.name,c:org(),r:roleKey(),d:A==B?A:`${A} إلى ${B}`,k:s.n,a:s.a}}
 
 /* ---------- الرسم: بيعدّل الموجود بدل ما يعيد بناءه ---------- */
 const keyOf=n=>n.nodeType==1?n.tagName+(n.dataset.key||''):n.nodeName,slow=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
