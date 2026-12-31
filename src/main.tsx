@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   ArrowUp,
-  Globe2,
   Play,
   Menu,
   X,
@@ -44,11 +43,11 @@ const sections = [
   "hospitals",
   "download",
 ];
-function Logo() {
+function Logo({ t }: { t: Tr }) {
   return (
     <a className="brand" href="#home" dir="ltr">
       <img src="/mark.svg" alt="" width="34" height="40" />
-      Nidaa
+      {t("Nidaa", "نداء")}
     </a>
   );
 }
@@ -160,12 +159,7 @@ function useEffects(ar: boolean) {
   }, [reduce]);
 }
 function App() {
-  const [ar, setAr] = useState(
-    () =>
-      localStorage.getItem("nidaa-language") === "ar" ||
-      (!localStorage.getItem("nidaa-language") &&
-        navigator.language.startsWith("ar")),
-  );
+  const ar: boolean = true; // the site is Arabic only
   const t: Tr = (en, arabic) => (ar ? arabic : en);
   const [menu, setMenu] = useState(false),
     [scrolled, setScrolled] = useState(false);
@@ -200,6 +194,9 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = ar ? "ar" : "en";
     document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.title = ar
+      ? "نداء | شبكة الطوارئ للتبرع بالدم"
+      : "Nidaa | Emergency Blood Donation Network";
     const update = () => setScrolled(scrollY > 48);
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenu(false);
@@ -221,8 +218,8 @@ function App() {
     privacy: [
       t("Privacy Policy", "سياسة الخصوصية"),
       t(
-        "This introduction stores your language preference in this browser. Blood group selections and the app demo stay in memory only. This site does not accept medical records or enroll donors. External sharing services have their own privacy policies.",
-        "يحفظ الموقع اختيار اللغة في المتصفح فقط. لا نحفظ اختيار الفصيلة أو إعدادات العرض التجريبي بعد إعادة التحميل. لا يستقبل الموقع سجلات طبية أو يسجّل متبرعين. تخضع خدمات المشاركة الخارجية لسياساتها الخاصة.",
+        "Blood group selections and the app demo stay in memory only. This site does not accept medical records or enroll donors. External sharing services have their own privacy policies.",
+        "لا نحفظ اختيار الفصيلة أو إعدادات العرض التجريبي بعد إعادة التحميل. لا يستقبل الموقع سجلات طبية أو يسجّل متبرعين. تخضع خدمات المشاركة الخارجية لسياساتها الخاصة.",
       ),
     ],
     terms: [
@@ -281,7 +278,7 @@ function App() {
               if ((e.target as HTMLElement).closest("a")) setMenu(false);
             }}
           >
-            <Logo />
+            <Logo t={t} />
             <nav
               aria-label={t("Navigation", "التنقل")}
               className={menu ? "open" : ""}
@@ -293,17 +290,6 @@ function App() {
               ))}
             </nav>
             <div className="flex items-center gap-6">
-              <button
-                className="lang"
-                onClick={() => {
-                  localStorage.setItem("nidaa-language", ar ? "en" : "ar");
-                  setAr(!ar);
-                  setMenu(false);
-                }}
-              >
-                <Globe2 size={17} />
-                {ar ? "English" : "العربية"}
-              </button>
               <a className="pill outlineBtn appLink magnet" href="#download">
                 {labels[5]}
                 <Download size={16} />
@@ -482,7 +468,7 @@ function App() {
                 </article>
               ))}
             </section>
-            <AppPreview group={group} t={t} />
+            <AppPreview t={t} />
             <section className="film" id="story">
               <div className="storyPic" />
               <div className="reveal">
@@ -591,7 +577,7 @@ function App() {
           </main>
           <footer>
             <div className="flex items-center justify-between">
-              <Logo />
+              <Logo t={t} />
               <a
                 className="up"
                 href="#home"
@@ -622,7 +608,7 @@ function App() {
               ))}
             </div>
             <div className="links border-t border-white/15 pt-7 mt-10">
-              <span>© Nidaa</span>
+              <span>© {t("Nidaa", "نداء")}</span>
               <span>{t("Share on", "شارك على")}</span>
               {Object.entries({
                 WhatsApp: "https://wa.me/?text=",
@@ -639,7 +625,12 @@ function App() {
                     encodeURIComponent(name === "WhatsApp" ? shareText : link)
                   }
                 >
-                  {name} ↗
+                  {ar
+                    ? { WhatsApp: "واتساب", LinkedIn: "لينكدإن", X: "إكس" }[
+                        name
+                      ]
+                    : name}{" "}
+                  ↗
                 </a>
               ))}
             </div>

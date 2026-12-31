@@ -28,13 +28,11 @@ const { chromium } = require("playwright-core");
       );
     };
     await p.waitForTimeout(1600);
-    await snap("desktop");
-    await p.click(".lang");
+    assert.equal(await p.getAttribute("html", "lang"), "ar");
     await snap("ar");
+    assert.equal(await p.locator(".lang").count(), 0);
     await p.setViewportSize({ width: 390, height: 844 });
     await snap("mobile");
-    await p.click(".lang");
-    await snap("mobileEn");
     await p.click(".base button");
     await p.waitForSelector("video");
     await p.keyboard.press("Escape");
@@ -56,15 +54,22 @@ const { chromium } = require("playwright-core");
     await snap("network");
     await p.click("#network .map button:nth-of-type(3)");
     assert.ok(
-      (await p.textContent("#network .mapInfo")).includes("Potential donor"),
+      (await p.textContent("#network .mapInfo")).includes("متبرع محتمل"),
     );
     await p.click(".groups button:last-child");
     await p
       .locator("#download")
       .evaluate((e) => e.scrollIntoView({ block: "center" }));
-    assert.equal(await p.textContent(".profile bdi"), "O-");
+    assert.match(
+      await p.textContent("#types p[aria-live]"),
+      /^O-/,
+    );
     await p.click(".tabs button:last-child");
-    await p.click(".phone button");
+    assert.equal(await p.getAttribute(".phone img", "src"), "/app/points.webp");
+    for (const a of await p.locator(".stores a").all()) {
+      const r = await p.request.get(await a.evaluate((e) => e.href));
+      assert.equal((await r.body()).subarray(0, 2).toString(), "PK");
+    }
     await p
       .locator("#download")
       .evaluate((e) => e.scrollIntoView({ block: "center" }));
