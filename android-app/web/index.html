@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نداء مصر</title>
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTS*/
+:root{color-scheme:only light;
+--bg:#fff;--ink:#101a2b;--mut:#53607a;--line:#d5dde9;
+--soft:#edf3fb;--blue:#0b57a4;--field:#0b57a4;--red:#cf1b36;--redf:#cf1b36;
+--btn:#0b57a4;--bar:#0b57a4;--head:Alexandria,Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;text-wrap:balance}
+h2{font-size:22px}h3{font-size:17px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--soft);cursor:pointer;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+.p{background:var(--btn);color:#fff}.r{background:var(--redf);color:#fff}.g{background:none;color:var(--blue);padding-inline:8px}
+.w{width:100%}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:14px}bdi{unicode-bidi:isolate;font-weight:600}
+/* top */
+header{display:flex;align-items:center;gap:8px 24px;padding:10px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:700 21px var(--head)}
+.tour{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto}
+.tour button{background:none;padding:6px 10px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--mut);display:flex;gap:6px;align-items:center;flex:none}
+.tour i{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;font:600 12px/16px var(--head);text-align:center;flex:none}
+.tour .on{background:var(--soft);color:var(--ink);font-weight:600}.tour .ok{color:var(--blue)}.tour .ok i{background:var(--btn);border-color:var(--btn);color:#fff}
+.sw{display:none}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(400px,36%) minmax(0,1fr)}
+/* donor */
+#dw{background:var(--field);display:grid;place-items:center;padding:18px;min-height:0}
+#donor{position:relative;width:100%;max-width:392px;height:100%;max-height:800px;background:var(--bg);border-radius:40px;border:9px solid #0a1220;overflow:hidden;display:flex;flex-direction:column}
+.scr{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.hero{color:#fff;padding:26px 20px 24px;background:var(--btn)}
+.hero.call{background:var(--redf)}
+.hero h2{font-size:27px;margin:6px 0 8px}.hero p{color:#fff}
+.hero .bag{float:left;width:104px;margin:-4px 0 0 -4px}
+.hero .row{clear:both;padding-top:16px}
+.hero button{background:#fff;color:#101a2b}.hero .ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.sec{padding:20px;display:grid;gap:12px;align-content:start}.sec+.sec{border-top:1px solid var(--line)}
+nav.b{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--bg)}
+nav.b button{background:none;border-radius:0;padding:8px 4px;font-size:13px;font-weight:500;color:var(--mut);display:grid;justify-items:center;gap:2px;position:relative}
+nav.b .on{color:var(--blue);font-weight:600}nav.b svg{width:24px;height:24px}
+.dot{position:absolute;top:6px;inset-inline-start:calc(50% + 9px);min-width:18px;height:18px;border-radius:9px;background:var(--redf);color:#fff;font:600 12px/18px var(--head);text-align:center}
+.steps li{display:flex;gap:12px;padding-bottom:14px;position:relative;color:var(--mut)}
+.steps li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:8px;top:20px;bottom:-4px;width:2px;background:var(--line)}
+.steps li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:50%;border:2px solid var(--line);flex:none;background:var(--bg);z-index:1}
+.steps .ok{color:var(--ink)}.steps .ok::before{background:var(--btn);border-color:var(--btn)}
+.chat{padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--soft);min-height:100%}
+.msg{max-width:86%;background:var(--bg);border-radius:14px 4px 14px 14px;padding:10px 14px;align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--btn);color:#fff;border-radius:4px 14px 14px 14px}
+.msg time{display:block;font-size:13px;opacity:.75}
+.msg .row{margin-top:8px;border-top:1px solid var(--line);padding-top:6px;gap:0}.msg .row button{flex:1;background:none;color:var(--blue);padding:6px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;font-size:14px}
+.badges svg{width:52px;display:block;margin:0 auto 4px}.badges .off{opacity:.38}
+.sheet{position:absolute;inset:0;background:rgb(5 12 24/.55);display:flex;align-items:flex-end;z-index:5}
+.sheet>div{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500}label.c{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding:6px 0;min-height:44px}
+label.c input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--btn);flex:none}
+input:not([type=checkbox]),select{width:100%;min-height:46px;border:1px solid var(--mut);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}
+.err{color:var(--red);font-weight:500;font-size:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{box-shadow:inset 0 0 0 1px var(--line);background:var(--bg);padding:8px 12px;font-weight:500}
+.pick .on{background:var(--btn);color:#fff;box-shadow:none}
+/* bank */
+#bank{overflow-y:auto;min-height:0}
+.bh{padding:20px 28px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.tabs{display:flex;gap:4px;margin-top:8px}.tabs button{background:none;border-radius:0;color:var(--mut);padding:8px 14px;border-bottom:3px solid transparent}
+.tabs .on{color:var(--ink);border-color:var(--redf)}
+.bb{padding:24px 28px 40px;max-width:1000px;display:grid;gap:24px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;align-items:start}
+.st button{width:100%;background:none;display:grid;grid-template-columns:46px 1fr 104px;gap:12px;align-items:center;text-align:start;border-radius:8px;padding:8px 10px;font-weight:500}
+.st .on{background:var(--soft)}.st bdi{font:700 18px var(--head)}
+.trk{height:12px;position:relative}.trk i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--bar);border-radius:0 0 0 0;border-end-end-radius:4px;border-start-end-radius:4px}
+.trk i.low{background:var(--redf)}
+.tag{font-size:14px;white-space:nowrap}.tag.low{color:var(--red);font-weight:600}
+.proj{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;height:170px;align-items:end;border-bottom:1px solid var(--mut)}
+.proj div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:14px;padding-inline:14%}
+.proj i{width:100%;max-width:24px;background:var(--bar);border-radius:4px 4px 0 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:13px;color:var(--mut)}
+.big{font:700 34px/1.25 var(--head)}
+.fun li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);align-items:baseline}.fun b{font:700 20px var(--head)}
+.dl li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dl .you{background:var(--soft);margin-inline:-10px;padding-inline:10px;border-radius:8px}
+.dl .sc{font:700 17px var(--head)}
+.rq{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.meter{height:12px;background:var(--soft);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--bar)}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px}
+#toast{position:fixed;bottom:22px;inset-inline:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#0a1220;color:#fff;border-radius:12px;padding:10px 16px;z-index:9;display:flex;gap:12px;align-items:center;border:1px solid #42516a}
+#toast:empty{display:none}#toast button{background:#fff;color:#101a2b;white-space:nowrap}
+@media(max-width:1180px){header{padding:8px 16px}.tour{order:3;width:100%;margin:0}}
+@media(max-width:860px){
+.sw{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:10px;padding:3px;order:2;flex:1}.sw button{background:none;padding:6px;min-height:40px}.sw .on{background:var(--btn);color:#fff}
+.demo{order:4;width:100%;font-size:13px;line-height:1.3}.logo{font-size:18px}header{gap:4px 12px}
+main{display:block}main>*{height:100%}body[data-role=donor] #bank,body[data-role=bank] #dw{display:none}
+#dw{padding:0;display:block}#donor{border:0;border-radius:0;max-width:none;max-height:none}
+.bh{padding:14px 16px 0}.bb{padding:20px 16px 40px}.tabs button{flex:1;padding:8px 4px}
+#toast{bottom:80px}}
+@media(prefers-reduced-motion:no-preference){.sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px)}}}
+</style>
+</head>
+<body data-role="bank">
+<header>
+<h1 class="logo"><svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 0C14 6 21 12 21 18a10 10 0 0 1-20 0C1 12 8 6 11 0z" fill="#cf1b36"/><path d="M5 18a6 6 0 0 0 5 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>نداء مصر</h1>
+<div class="sw" role="group" aria-label="اختار الواجهة"><button id="s-donor" data-a="role" data-v="donor">المتبرع</button><button id="s-bank" data-a="role" data-v="bank">بنك الدم</button></div>
+<span class="mut demo">بروتوتايب، كل البيانات تجريبية</span>
+<div class="tour" id="tour" role="group" aria-label="خطوات التجربة"></div>
+</header>
+<main>
+<section id="dw" aria-label="تطبيق المتبرع"><div id="donor"></div></section>
+<section id="bank" aria-label="لوحة بنك الدم"></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/*MODEL*/
+{
+const {rankDonors,forecastDemand}=NIDAA_MODEL,CENTERS=NIDAA_CENTERS;
+if(!Array.prototype.findLast)Array.prototype.findLast=function(f){for(let i=this.length;i--;)if(f(this[i],i,this))return this[i]};
+/* ---------- قواعد العمل ---------- */
+const TYPES=['O+','A+','B+','AB+','O-','A-','B-','AB-'];
+// توافق خلايا الدم الحمراء: المريض <- المتبرعين المناسبين
+const GIVES={'O-':['O-'],'O+':['O+','O-'],'A-':['A-','O-'],'A+':['A+','A-','O+','O-'],'B-':['B-','O-'],'B+':['B+','B-','O+','O-'],'AB-':['AB-','A-','B-','O-'],'AB+':TYPES};
+// أقل فترة بين تبرعين بالدم الكامل حسب WHO (2012): ‏12 أسبوع للرجال و16 للسيدات
+const GAP={m:84,f:112};
+const REGIONS=[['القاهرة','الجيزة','القليوبية'],['الإسكندرية','البحيرة','مطروح'],['الغربية','المنوفية','كفر الشيخ','الدقهلية','الشرقية','دمياط'],['بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء'],['الفيوم','بني سويف','المنيا'],['أسيوط','سوهاج','الوادي الجديد'],['قنا','الأقصر','أسوان','البحر الأحمر']];
+const GOVS=REGIONS.flat(),REG=g=>REGIONS.findIndex(r=>r.includes(g));
+const DAY=864e5;
+
+/* ---------- بيانات تجريبية ثابتة ---------- */
+const rnd=s=>{let t=s+0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+const pickW=(r,ws)=>{let s=r*ws.reduce((a,b)=>a+b),i=0;while((s-=ws[i])>0)i++;return i};
+const M=['أحمد','محمود','كريم','يوسف','عمر','مصطفى','إسلام','طارق','مينا','هاني'],F=['منى','سارة','نورهان','ياسمين','هبة','مريم','دينا','آية','رانيا','شيماء'],L='أبجدرسعفمنه';
+// نسب فصائل 8,938 متبرع في الفيوم (Eid et al., 2022)، بترتيب TYPES. مش نسب مصر كلها
+const SHARE=[24.87,36.17,22.5,8.35,2.65,2.99,1.96,.51];
+const DONORS=Array.from({length:180},(_,i)=>{const r=k=>rnd(i*31+k*977),sex=r(1)<.62?'m':'f';
+ return{id:'d'+i,name:(sex=='m'?M:F)[r(2)*10|0]+' '+L[r(3)*L.length|0]+'.',sex,type:TYPES[pickW(r(4),SHARE)],gov:r(5)<.72?REGIONS[0][pickW(r(6),[5,3,2])]:GOVS[3+(r(7)*(GOVS.length-3)|0)],ago:20+(r(8)*300|0),rate:.25+r(9)*.65,cont:r(10)*40|0,calls:1+(r(11)*8|0),prev:1+(r(12)*5|0)}}).map(d=>({...d,accepts:Math.round(d.calls*d.rate*.6)}));
+// حجم الطلب افتراضي (25 كيس في اليوم)، متوزع بنفس النسب
+const MEAN=Object.fromEntries(TYPES.map((t,i)=>[t,SHARE[i]/4]));
+const STOCK={'O+':12,'A+':76,'B+':46,'AB+':20,'O-':3,'A-':7,'B-':5,'AB-':2};
+const fresh=()=>({v:1,off:0,role:'bank',dt:'home',bt:'stock',sel:'O+',read:0,steps:[0,0,0,0,0],
+ me:{name:'كريم حسن',phone:'01000000000',type:'O+',gov:'القاهرة',sex:'m',last:iso(Date.now()-120*DAY),avail:true,consent:true,hist:[120,232]
+   .map(d=>({d:iso(Date.now()-d*DAY),s:'reached'}))},
+ stock:{...STOCK},ds:2,
+ form:{type:'O+',units:4,urg:'24',gov:'القاهرة',scope:'region'},reqs:[],given:{},reg:null,sheet:null,
+ msgs:[{t:'أهلاً كريم، تسجيلك في نداء تم. هنكلمك بس لما فصيلتك تكون مطلوبة قريب منك.',ts:Date.now()-120*DAY}]});
+const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- حالة التطبيق ---------- */
+const KEY='nidaa-app-1';
+let S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const now=()=>Date.now()+S.off*DAY;
+const daysSince=d=>Math.round((new Date(iso(now())+'T12:00')-new Date(d+'T12:00'))/DAY);
+const left=()=>S.me.last?Math.max(0,GAP[S.me.sex]-daysSince(S.me.last)):0;
+const nextDate=()=>now()+left()*DAY;
+
+/* ---------- نصوص ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const bt=t=>t=='?'?'مش معروفة':'\u2066'+t+'\u2069';
+const cnt=(n,one,two,few,many)=>n==1?one:n==2?two:n>=3&&n<=10?n+' '+few:n+' '+many;
+const bags=n=>cnt(n,'كيس واحد','كيسين','أكياس','كيس'),days=n=>cnt(n,'يوم واحد','يومين','أيام','يوم'),ppl=n=>cnt(n,'متبرع واحد','متبرعين اتنين','متبرعين','متبرع');
+const fd=(t,o={day:'numeric',month:'long'})=>new Intl.DateTimeFormat('ar-EG-u-nu-latn',o).format(t);
+const URG={'3':'خلال 3 ساعات','24':'خلال 24 ساعة','72':'خلال 3 أيام'};
+// قوالب الرسايل: مكان واحد، عشان نفس النصوص تتسجل كقوالب واتساب بعدين
+const T={
+ call:q=>`نداء: محتاجين متبرع ${bt(q.type)} في ${q.gov} ${URG[q.urg]}. تقدر تتبرع؟`,
+ booked:s=>`شكراً، حجزنا لك ${s}. خد بطاقتك معاك، وطبيب بنك الدم هو اللي بيقرر إذا كان التبرع مناسب ليك.`,
+ done:()=>`شكراً على تبرعك النهارده. هنفكرك لما ميعادك الجاي ييجي يوم ${fd(nextDate())}.`,
+ reached:()=>'الكيس اللي اتبرعت بيه وصل لمريض النهارده. شكراً ليك.',
+ remind:()=>'عدّت الفترة المطلوبة من آخر تبرع. تقدر تتبرع تاني من النهارده لو صحتك تسمح.',
+ closed:()=>'النداء اتقفل، والعدد المطلوب اتوفر. شكراً لاستعدادك.'};
+// قناة الإرسال: دلوقتي جوه الأبلكيشن بس. الربط بواتساب API يبقى تبديل الدالة دي.
+const channel={send(text,o={}){S.msgs.push({t:text,ts:now(),...o})}};
+
+/* ---------- المطابقة والتوقع ---------- */
+const openIds=()=>new Set(S.reqs.filter(q=>q.open).flatMap(q=>Object.keys(q.res)));
+function match(f){
+ const all=DONORS.map(d=>({...d,ago:S.given[d.id]?daysSince(S.given[d.id]):d.ago+S.off,cont:d.cont+S.off}));
+ const m=S.me;if(m.consent&&m.avail)all.push({id:'me',name:m.name,sex:m.sex,type:m.type,gov:m.gov,ago:m.last?daysSince(m.last):9999,cont:99,calls:5,accepts:4,prev:m.last?Math.max(1,m.hist.length):0});
+ const near=d=>f.scope=='gov'?d.gov==f.gov:REG(d.gov)==REG(f.gov);
+ const a=all.filter(d=>GIVES[f.type].includes(d.type)),b=a.filter(near),c=b.filter(d=>d.ago>=GAP[d.sex]),busy=openIds(),e=c.filter(d=>d.cont>=7&&!busy.has(d.id));
+ // الموديل المتدرب بيرتب اللي عدّوا القواعد باحتمال الموافقة، ويقترح نكلم كام واحد
+ const today=iso(now()),ago=n=>new Date(Date.parse(today+'T00:00Z')-n*DAY).toISOString().slice(0,10),[lat,lon]=CENTERS[f.gov];
+ const byId=new Map(e.map(d=>[d.id,d])),{ranked,suggested_contacts:sug}=rankDonors({today,maxKm:2000,request:{blood_group:f.type,units_needed:f.units,urgency_hours:+f.urg,lat,lon},
+  donors:e.map(d=>({donor_id:d.id,consent:true,blood_group:d.type,sex:d.sex,lat:CENTERS[d.gov][0],lon:CENTERS[d.gov][1],last_donation_date:d.ago<9999?ago(d.ago):null,previous_donations:d.prev,last_contact_date:ago(d.cont),contacts_count:d.calls,accepts_count:d.accepts}))});
+ const order=ranked.map(x=>Object.assign(byId.get(x.donor_id),{score:x.accept_probability,km:x.distance_km}));
+ const wave=order.slice(0,Math.min(60,sug??order.length)),me=order.find(d=>d.id=='me');extra=me&&!wave.includes(me);if(extra)wave.push(me);
+ return{n:[a.length,b.length,c.length,e.length],wave,sug,extra,me:!!me};
+}
+function whyNotMe(f){const m=S.me;
+ if(!m.consent)return'مش مسجل';if(!m.avail)return'موقف استقبال النداءات';if(m.type=='?')return'فصيلته مش معروفة لسه';
+ if(!GIVES[f.type].includes(m.type))return`فصيلته ${bt(m.type)} مش مناسبة لمريض ${bt(f.type)}`;
+ if(f.scope=='gov'?m.gov!=f.gov:REG(m.gov)!=REG(f.gov))return'بعيد عن المنطقة دي';
+ if(left())return`فاضل له ${days(left())} على ميعاد التبرع الجاي`;return'عنده نداء مفتوح بالفعل'}
+const demand=(t,abs)=>{const wd=((abs%7)+7)%7;return MEAN[t]*[1.1,1.15,1.05,1.1,1,.75,.85][wd]*(.8+.4*rnd(abs*13+TYPES.indexOf(t)*7919))};
+// التوقع: الموديل المتدرب بيتوقع إجمالي 7 أيام من سجل 91 يوم، وبنوزعه على الأيام بنمط آخر 4 أسابيع
+function forecast(t){const d0=Math.floor(now()/DAY),stock=S.stock[t];
+ const m=forecastDemand({history:Array.from({length:91},(_,i)=>demand(t,d0-91+i)),date:new Date((d0-1)*DAY).toISOString().slice(0,10),stock});
+ const w=Array.from({length:7},(_,k)=>[1,2,3,4].reduce((a,x)=>a+demand(t,d0+k-7*x),0)),sum=w.reduce((a,b)=>a+b),need=m.expected_units;let s=stock;
+ const out=w.map((x,k)=>({day:now()+k*DAY,left:Math.round(s=Math.max(0,s-need*x/sum))})),cover=stock/(need/7);
+ return{out,need:Math.ceil(need),upper:Math.ceil(m.upper_90),gap:Math.max(0,Math.ceil(need-stock)),cover,low:cover<3,warn:cover<7}}
+
+/* ---------- أيقونات ---------- */
+const ic={home:'<path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/>',msgs:'<path d="M4 5h16v11H11l-5 4v-4H4z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+const bag=t=>`<svg class="bag" viewBox="0 0 104 150" aria-hidden="true"><path d="M44 10a8 8 0 0 1 16 0v8H44z" fill="none" stroke="#fff" stroke-width="4"/><rect x="12" y="16" width="80" height="108" rx="16" fill="#fff"/><path d="M18 52q17-9 34 0t34 0v56a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10z" fill="#9e0f26"/><path d="M18 52q17-9 34 0t34 0v8q-17 9-34 0t-34 0z" fill="#d93a52"/><rect x="28" y="68" width="48" height="34" rx="4" fill="#fff"/><text x="52" y="93" text-anchor="middle" direction="ltr" font-family="Alexandria,sans-serif" font-weight="700" font-size="21" fill="#101a2b">${t=='?'?'؟':t}</text><path d="M40 124v24M64 124v14" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
+
+/* ---------- شاشات المتبرع ---------- */
+const myReq=()=>S.reqs.findLast(q=>q.res.me&&(q.open||q.res.me.s=='yes'||q.res.me.s=='done')&&q.res.me.s!='no');
+function dHome(){const m=S.me,q=myReq(),r=q?.res.me,l=left();
+ if(!m.consent)return`<div class="hero"><h2>سجّل مرة واحدة، ونكلمك لما فصيلتك تكون مطلوبة</h2><div class="row"><button class="w" data-a="reg">سجّل كمتبرع</button></div></div><div class="sec"><p class="mut">بياناتك اتمسحت، ومش هيوصلك أي نداء.</p></div>`;
+ let h='';
+ if(r?.s=='sent')h=`<div class="hero call">${bag(q.type)}<p>نداء من بنك دم ${q.gov}</p><h2>محتاجين ${bt(q.type)} ${URG[q.urg]}</h2><p>فصيلتك ${bt(m.type)} مناسبة، وميعاد تبرعك جه.</p><div class="row"><button style="flex:1" data-a="accept" data-v="${q.id}">أقدر أتبرع</button><button class="ghost" data-a="decline" data-v="${q.id}">مش دلوقتي</button></div></div>`;
+ else if(r?.s=='yes')h=`<div class="hero">${bag(q.type)}<p>ميعادك</p><h2>${r.slot}</h2><p>بنك دم تجريبي، ${q.gov}</p><div class="row"><button class="ghost" data-a="cancel" data-v="${q.id}">مش هقدر أروح</button></div></div>`;
+ else if(l)h=`<div class="hero">${bag(m.type)}<p>شكراً على آخر تبرع</p><h2>فاضل ${days(l)}</h2><p>ميعادك الجاي ${fd(nextDate(),{day:'numeric',month:'long',year:'numeric'})}</p></div>`;
+ else h=`<div class="hero">${bag(m.type)}<p>أهلاً ${esc(m.name.split(' ')[0])}</p><h2>تقدر تتبرع دلوقتي</h2><p>${m.avail?'هنبعت لك أول ما فصيلتك تتطلب في منطقتك.':'النداءات متوقفة عندك دلوقتي.'}</p></div>`;
+ if(r&&r.s!='sent'){const i={yes:1,done:2,reached:3}[r.s];
+  h+=`<div class="sec"><h3>رحلة تبرعك</h3><ol class="steps">${['وافقت على النداء','بنك الدم أكّد إنك اتبرعت','الكيس وصل لمريض'].map((t,k)=>`<li class="${k<i?'ok':''}">${t}</li>`).join('')}</ol></div>`}
+ if(l)h+=`<div class="sec"><p class="mut">للتجربة: اتخطى الأيام اللي فاضلة وشوف رسالة التذكير.</p><button data-a="jump">عدّي ${days(l)}</button></div>`;
+ h+=`<div class="sec"><label class="c"><input type="checkbox" id="avail" data-c="avail" ${m.avail?'checked':''}><span><b>استقبل النداءات</b><br><span class="mut">اقفلها في أي وقت، مثلاً لو مسافر.</span></span></label></div>
+ <div class="sec"><h3>قبل ما تتبرع</h3><p>كُل وجبة خفيفة، واشرب ميه كويس، وخد بطاقتك معاك.</p><p class="mut">نداء مش بيقدم نصيحة طبية. القرار النهائي لطبيب بنك الدم.</p></div>`;
+ return h}
+const dMsgs=()=>`<div class="chat"><p class="mut">نفس الرسايل دي هتتبعت على واتساب بعد الربط.</p>${S.msgs.map(m=>{const r=m.req&&S.reqs.find(q=>q.id==m.req)?.res.me,live=r?.s=='sent'&&S.me.consent;
+ return`<div class="msg ${m.me?'me':''}">${esc(m.t)}<time>${fd(m.ts,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</time>${live?`<div class="row"><button data-a="accept" data-v="${m.req}">أقدر أتبرع</button><button data-a="decline" data-v="${m.req}">مش دلوقتي</button></div>`:''}</div>`}).join('')}</div>`;
+function dMe(){const m=S.me,n=m.hist.length;if(!m.consent)return dHome();
+ const medal=on=>`<svg viewBox="0 0 52 60" aria-hidden="true"><path d="M14 34l-4 24 16-8 16 8-4-24z" fill="#cf1b36"/><circle cx="26" cy="22" r="21" fill="#0b57a4"/><circle cx="26" cy="22" r="16" fill="none" stroke="#fff" stroke-width="2"/><path d="M26 11c2 5 8 9 8 14a8 8 0 0 1-16 0c0-5 6-9 8-14z" fill="#fff"/></svg>`;
+ return`<div class="sec"><div class="row sp"><h2>${esc(m.name)}</h2><span class="big">${bt(m.type)}</span></div><p class="mut">${m.gov}، موبايل بينتهي بـ ${esc(m.phone.slice(-3))}</p></div>
+ <div class="sec"><h3>${n?'اتبرعت '+cnt(n,'مرة واحدة','مرتين','مرات','مرة'):'لسه ما اتبرعتش من خلال نداء'}</h3><div class="badges">${[[1,'أول تبرع'],[3,'متبرع منتظم'],[5,'سند']].map(([k,t])=>`<div class="${n>=k?'':'off'}">${medal()}${t}<br><span class="mut">${n>=k?'اتحققت':'من '+k+' مرات'}</span></div>`).join('')}</div><p class="mut">الشارات تقدير معنوي بس، من غير فلوس أو هدايا.</p></div>
+ ${n?`<div class="sec"><h3>السجل</h3><ul>${[...m.hist].sort((a,b)=>b.d>a.d?1:-1).map(h=>`<li class="row sp" style="padding:6px 0"><span>${fd(new Date(h.d+'T12:00'),{day:'numeric',month:'long',year:'numeric'})}</span><span class="mut">${h.s=='reached'?'وصل لمريض':'اتسجل'}</span></li>`).join('')}</ul></div>`:''}
+ <div class="sec"><h3>بياناتي</h3><button data-a="reg">جرّب التسجيل من الأول</button><button data-a="wipe">اسحب موافقتي وامسح بياناتي</button></div>`}
+function dReg(){const r=S.reg;return`<div class="sec"><h2>سجّل كمتبرع</h2><p class="note">ده بروتوتايب: استخدم بيانات وهمية. اللي تكتبه بيفضل على جهازك بس.</p>
+ <label for="r-name">الاسم<input id="r-name" data-i="name" value="${esc(r.name)}" autocomplete="off"></label>
+ <label for="r-phone">رقم الموبايل<input id="r-phone" data-i="phone" value="${esc(r.phone)}" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="off"></label>
+ <div><b id="tl">فصيلة الدم</b><div class="pick" role="group" aria-labelledby="tl" style="margin-top:6px">${[...TYPES,'?'].map(t=>`<button id="r-t${t}" class="${r.type==t?'on':''}" aria-pressed="${r.type==t}" data-a="rset" data-k="type" data-v="${t}">${t=='?'?'مش عارف':bt(t)}</button>`).join('')}</div></div>
+ <div><b id="sl">النوع</b><div class="pick" role="group" aria-labelledby="sl" style="margin-top:6px">${[['m','ذكر'],['f','أنثى']].map(([k,t])=>`<button id="r-s${k}" class="${r.sex==k?'on':''}" aria-pressed="${r.sex==k}" data-a="rset" data-k="sex" data-v="${k}">${t}</button>`).join('')}</div></div>
+ <label for="r-gov">المحافظة<select id="r-gov" data-i="gov">${GOVS.map(g=>`<option ${g==r.gov?'selected':''}>${g}</option>`).join('')}</select></label>
+ <label for="r-last">تاريخ آخر تبرع<input id="r-last" type="date" data-i="last" max="${iso(now())}" value="${esc(r.last)}"><span class="mut">سيبه فاضي لو أول مرة.</span></label>
+ <label class="c"><input type="checkbox" id="r-ok" data-i="ok" ${r.ok?'checked':''}><span>موافق إن نداء يحفظ فصيلتي ومحافظتي ويكلمني لما فصيلتي تتطلب. أقدر أسحب الموافقة في أي وقت.</span></label>
+ ${r.err?`<p class="err" role="alert">${r.err}</p>`:''}
+ <button class="p" data-a="regok">سجّلني</button><button class="g" data-a="regno">رجوع</button></div>`}
+function dSheet(){const s=S.sheet;if(!s)return'';const slots=slotList(s.id);
+ return`<div class="sheet" data-a="close"><div role="dialog" aria-modal="true" aria-labelledby="sh" tabindex="-1"><h2 id="sh">راجع نفسك قبل ما تحجز</h2><div>${CHECK.map((c,i)=>`<label class="c"><input type="checkbox" id="k${i}" data-k="${i}" data-c="chk" ${s.chk[i]?'checked':''}><span>${c}</span></label>`).join('')}</div>
+ <p class="note">${s.chk.every(Boolean)?'تمام. طبيب بنك الدم هيراجع معاك قبل التبرع، والقرار النهائي ليه.':'لو فيه نقطة مش منطبقة عليك، اسأل طبيب بنك الدم الأول. القرار النهائي ليه.'}</p>
+ <div><b>اختار ميعاد</b><div class="pick" style="margin-top:6px">${slots.map((t,i)=>`<button id="sl${i}" class="${s.slot==i?'on':''}" aria-pressed="${s.slot==i}" data-a="slot" data-v="${i}">${t}</button>`).join('')}</div></div>
+ <button class="p" data-a="book">أكّد الميعاد</button><button class="g" data-a="close">رجوع</button></div></div>`}
+const CHECK=['سني من 18 لـ 65 سنة','وزني 50 كيلو أو أكتر','معنديش برد أو سخونية أو التهاب دلوقتي','معملتش عملية أو وشم في آخر 6 شهور','مش حامل ولا برضّع'];
+// مواعيد تجريبية من 9 الصبح لـ 8 بالليل، ما عدا نداء الـ 3 ساعات بيبقى في أي وقت
+function slotList(id){const u=S.reqs.find(q=>q.id==id).urg,t=now(),end=t+u*36e5,out=[];for(let k=1;t+k*36e5<=end;k++){const d=new Date(t+k*36e5),h=d.getHours();if(u=='3'||h>=9&&h<=20)out.push(fd(d,{weekday:'long',hour:'numeric'}))}const n=out.length;return n<4?out:[out[0],out[n>>1],out[n-1]]}
+
+/* ---------- شاشات بنك الدم ---------- */
+function bStock(){const f=forecast(S.sel),mx=Math.max(...TYPES.map(t=>S.stock[t])),pm=Math.max(S.stock[S.sel],1);
+ const lows=TYPES.filter(t=>forecast(t).low);
+ return`<div><h2>${lows.length?`رصيد ${lows.map(bt).join(' و')} قرّب يخلص`:'مفيش فصيلة رصيدها أقل من 3 أيام'}</h2><p class="mut">اختار فصيلة تشوف توقع الأسبوع الجاي.</p></div>
+ <div class="two"><ul class="st">${TYPES.map(t=>{const x=forecast(t),n=Math.floor(x.cover);return`<li><button id="st${t}" class="${t==S.sel?'on':''}" aria-pressed="${t==S.sel}" data-a="sel" data-v="${t}" title="${bags(S.stock[t])}"><bdi dir="ltr">${t}</bdi><span><span class="trk" style="display:block"><i class="${x.low?'low':''}" style="width:${S.stock[t]/mx*100}%"></i></span><span class="mut">${bags(S.stock[t])}</span></span><span class="tag ${x.low?'low':''}">${x.low?'ناقص، ':x.warn?'تابعه، ':''}${n<1?'أقل من يوم':days(n)}</span></button></li>`}).join('')}</ul>
+ <div style="display:grid;gap:14px"><h3>الرصيد المتوقع من ${bt(S.sel)} آخر كل يوم</h3>
+ <div><div class="proj">${f.out.map(o=>`<div title="${fd(o.day,{weekday:'long',day:'numeric',month:'long'})}: ${o.left?bags(o.left):'صفر'}"><span>${o.left}</span><i style="height:${o.left/pm*78}%"></i></div>`).join('')}</div><div class="days">${f.out.map(o=>`<span>${fd(o.day,{weekday:'short'})}</span>`).join('')}</div></div>
+ <p>${f.gap?`الاحتياج المتوقع في 7 أيام ${bags(f.need)}، يعني ناقص <b>${bags(f.gap)}</b>.`:`الرصيد يكفي احتياج الأسبوع المتوقع (${bags(f.need)}).`}</p>
+ <button class="${f.warn?'r':'p'}" data-a="prep">نادي متبرعين ${bt(S.sel)}</button>
+ <p class="mut">الموديل (Poisson regression) بيتوقع من سجل آخر 91 يوم، وأقصى احتياج متوقع ${bags(f.upper)} بثقة 90%. متدرب على داتا اصطناعية، فالأرقام للعرض بس، ومن غير أي كميات واردة. نسب الفصائل من متبرعين مستشفى الفيوم الجامعي (Eid et al., 2022).</p></div></div>`}
+function bNew(){const f=S.form,m=match(f);
+ return`<div class="two"><div style="display:grid;gap:16px"><h2>نداء جديد</h2>
+ <div><b id="fl">فصيلة المريض</b><div class="pick" role="group" aria-labelledby="fl" style="margin-top:6px">${TYPES.map(t=>`<button id="f-t${t}" class="${f.type==t?'on':''}" aria-pressed="${f.type==t}" data-a="fset" data-k="type" data-v="${t}">${bt(t)}</button>`).join('')}</div></div>
+ <label for="f-units">عدد الأكياس<select id="f-units" data-f="units">${[1,2,3,4,5,6,8,10].map(n=>`<option value="${n}" ${n==f.units?'selected':''}>${bags(n)}</option>`).join('')}</select></label>
+ <label for="f-urg">مطلوب<select id="f-urg" data-f="urg">${Object.entries(URG).map(([k,t])=>`<option value="${k}" ${k==f.urg?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label for="f-gov">محافظة بنك الدم<select id="f-gov" data-f="gov">${GOVS.map(g=>`<option ${g==f.gov?'selected':''}>${g}</option>`).join('')}</select></label>
+ <label for="f-scope">نطاق البحث<select id="f-scope" data-f="scope"><option value="gov" ${f.scope=='gov'?'selected':''}>نفس المحافظة</option><option value="region" ${f.scope=='region'?'selected':''}>المحافظات القريبة كمان</option></select></label>
+ <div class="note"><b>الرسالة</b><br>${T.call(f)}</div>
+ <button class="r" data-a="send" ${m.wave.length?'':'disabled'}>${m.wave.length?'ابعت لـ '+ppl(m.wave.length):'مفيش متبرعين مطابقين'}</button>
+ ${m.me?'':`<p class="mut">المتبرع اللي على الموبايل مش هيوصله النداء: ${whyNotMe(f)}.</p>`}</div>
+ <div style="display:grid;gap:16px"><h3>إزاي وصلنا للمتبرعين</h3><ul class="fun">${['فصيلتهم مناسبة','في المنطقة','ميعاد تبرعهم جه','ما اتكلموش قريب ومتاحين'].map((t,i)=>`<li><b>${m.n[i]}</b>${t}</li>`).join('')}</ul>
+ <p class="note">${!m.n[3]?'مفيش حد نقدر نكلمه دلوقتي. جرّب توسّع نطاق البحث.':m.sug?`الموديل اقترح نكلم <b>${ppl(m.sug)}</b> عشان احتمال اكتمال ${bags(f.units)} يوصل 90%.${m.extra?' وضفنا المتبرع اللي على الموبايل عشان التجربة.':''}`:'حتى لو كلمنا كل المتاحين، احتمال اكتمال العدد أقل من 90%. '+(f.scope=='gov'?'جرّب المحافظات القريبة كمان.':'هنكلمهم كلهم.')}</p>
+ <h3>أول ناس هنكلمهم</h3><ul class="dl">${m.wave.slice(0,6).map(d=>`<li class="${d.id=='me'?'you':''}"><span class="sc">${Math.round(d.score*100)}%</span><span>${d.id=='me'?'المتبرع اللي على الموبايل':'متبرع رقم '+(+d.id.slice(1)+101)}<br><span class="mut">${d.gov}، ${d.type==f.type?'نفس الفصيلة':'فصيلة متوافقة'}</span></span><bdi dir="ltr">${d.type}</bdi></li>`).join('')}</ul>
+ <p class="mut">النسبة هي احتمال موافقة المتبرع من الموديل (logistic regression). نفس الفصيلة الأول، وO- في الآخر عشان نحافظ عليها. الموديل متدرب على داتا اصطناعية، فالنسب للعرض بس. الأسماء بتظهر بعد ما المتبرع يوافق.</p></div></div>`}
+function bReqs(){if(!S.reqs.length)return`<div><h2>مفيش نداءات لسه</h2><p class="mut">ابعت أول نداء وتابع الردود من هنا.</p></div><div><button class="p" data-a="bt" data-v="new">اكتب نداء</button></div>`;
+ return[...S.reqs].reverse().map(q=>{const e=Object.entries(q.res),by=s=>e.filter(([,r])=>r.s==s),yes=by('yes'),done=[...by('done'),...by('reached')],ok=done.length;
+ const nm=id=>id=='me'?esc(S.me.consent?S.me.name:'متبرع مسح بياناته'):DONORS[id.slice(1)].name,ty=id=>id=='me'?q.res.me.type:DONORS[id.slice(1)].type;
+ return`<article class="rq"><div class="row sp"><h3>${bags(q.units)} ${bt(q.type)}، ${q.gov}</h3><span class="mut">${q.open?'مفتوح، '+URG[q.urg]:'مقفول'}</span></div>
+ <div><div class="meter"><i style="width:${Math.min(100,ok/q.units*100)}%"></i></div><p class="mut">اتبرع ${ok} من ${q.units}، ووافق ${yes.length}، واعتذر ${by('no').length}، ولسه ما ردش ${by('sent').length}</p></div>
+ ${yes.length+ok?`<ul class="dl">${[...yes,...done].sort((a,b)=>(b[0]=='me')-(a[0]=='me')).map(([id,r])=>`<li class="${id=='me'?'you':''}"><bdi dir="ltr">${ty(id)}</bdi><span>${nm(id)}${id=='me'?' (الموبايل)':''}<br><span class="mut">${r.s=='yes'?r.slot:r.s=='done'?'اتبرع':'وصل لمريض'}</span></span>${r.s=='yes'?`<button class="p" data-a="confirm" data-v="${q.id}|${id}">أكّد التبرع</button>`:r.s=='done'?`<button data-a="reach" data-v="${q.id}|${id}">وصل لمريض</button>`:''}</li>`).join('')}</ul>`:'<p>مستنيين الردود. ردود باقي المتبرعين محاكاة.</p>'}
+ ${q.open?`<div class="row"><button data-a="more" data-v="${q.id}">كلّم دفعة تانية</button><button data-a="shut" data-v="${q.id}">اقفل النداء</button></div>`:''}</article>`}).join('')}
+
+/* ---------- الرسم ---------- */
+const $=i=>document.getElementById(i);
+const TOUR=[['ابعت نداء','bank','new'],['رد المتبرع','donor','home'],['أكّد التبرع','bank','reqs'],['وصل لمريض','bank','reqs'],['ذكّره يرجع','donor','home']];
+const last={};
+function put(el,html,sc,key){if(last[el.id]===html)return;last[el.id]=html;const a=el.contains(document.activeElement)?document.activeElement.id:'',s=sc(),top=s?.scrollTop||0,same=el.dataset.k==key;
+ el.innerHTML=html;el.dataset.k=key;const n=sc();if(n)n.scrollTop=same?top:0;if(a)$(a)?.focus({preventScroll:true})}
+function draw(){
+ document.body.dataset.role=S.role;for(const r of['donor','bank']){const b=$('s-'+r);b.className=S.role==r?'on':'';b.setAttribute('aria-pressed',S.role==r)}
+ const cur=S.steps.indexOf(0);$('tour').innerHTML=TOUR.map(([t],i)=>`<button data-a="tour" data-v="${i}" class="${S.steps[i]?'ok':i==cur?'on':''}"><i>${S.steps[i]?'✓':i+1}</i>${t}</button>`).join('')+'<button data-a="reset">ابدأ من جديد</button>';
+ const reading=S.dt=='msgs'&&!S.reg&&(S.role=='donor'||!matchMedia('(max-width:860px)').matches),fresh_=S.msgs.filter(m=>!m.me).length-S.read;if(reading&&fresh_>0){S.read+=fresh_;save()}const un=reading?0:fresh_;
+ put($('donor'),`<div class="scr">${S.reg?dReg():{home:dHome,msgs:dMsgs,me:dMe}[S.dt]()}</div>`+(S.reg?'':`<nav class="b">${[['home','الرئيسية'],['msgs','الرسايل'],['me','سجلي']].map(([k,t])=>`<button id="n-${k}" class="${S.dt==k?'on':''}" ${S.dt==k?'aria-current="page"':''} data-a="dt" data-v="${k}">${svg(k)}${t}${k=='msgs'&&un>0?`<span class="dot">${un}</span>`:''}</button>`).join('')}</nav>`)+dSheet(),()=>S.sheet&&$('donor').querySelector('.sheet>div')||$('donor').querySelector('.scr'),S.reg?'reg':S.dt+!!S.sheet);
+ const op=S.reqs.filter(q=>q.open).length;
+ put($('bank'),`<div class="bh"><span class="mut">بنك دم تجريبي</span><div class="tabs">${[['stock','المخزون'],['new','نداء جديد'],['reqs','النداءات'+(op?` (${op})`:'')]].map(([k,t])=>`<button id="b-${k}" class="${S.bt==k?'on':''}" ${S.bt==k?'aria-current="page"':''} data-a="bt" data-v="${k}">${t}</button>`).join('')}</div></div><div class="bb">${{stock:bStock,new:bNew,reqs:bReqs}[S.bt]()}</div>`,()=>$('bank'),S.bt);
+ if(reading&&fresh_>0){const s=$('donor').querySelector('.scr');s.scrollTop=s.scrollHeight}
+ const o=$('tour').querySelector('.on');if(o&&o.dataset.v!=draw.cur){draw.cur=o.dataset.v;$('tour').scrollLeft+=o.getBoundingClientRect().right-$('tour').getBoundingClientRect().right}
+}
+let tt;function toast(t,role){const b=$('toast');b.textContent=t;if(role&&role!=S.role&&matchMedia('(max-width:860px)').matches){const x=document.createElement('button');x.textContent=role=='donor'?'افتح المتبرع':'افتح بنك الدم';x.dataset.a='role';x.dataset.v=role;b.append(x)}clearTimeout(tt);tt=setTimeout(()=>b.textContent='',6000)}
+
+/* ---------- الأفعال ---------- */
+const rq=id=>S.reqs.find(q=>q.id==id);
+function contact(q,wave){for(const d of wave){if(d.id=='me'){q.res.me={s:'sent',type:S.me.type};channel.send(T.call(q),{req:q.id})}
+ else{const r=Math.random();q.res[d.id]={s:'sent',at:Date.now()+2500+Math.random()*16000,will:r<d.score?'yes':r<.75?'no':''}}}}
+let armed=0;
+const A={
+ role(v){S.role=v;$('toast').textContent=''},dt(v){S.dt=v},bt(v){S.bt=v},sel(v){S.sel=v},
+ tour(v){const[,r,t]=TOUR[v];S.role=r;S.reg=null;S.sheet=null;if(r=='donor')S.dt=t;else S.bt=t},
+ reset(){if(Date.now()-armed<4000){S=fresh();armed=0;toast('رجعنا للبداية')}else{armed=Date.now();toast('هيمسح كل اللي عملته. دوس تاني للتأكيد.')}},
+ prep(){S.form.type=S.sel;S.bt='new'},
+ fset(v,el){S.form[el.dataset.k]=v},rset(v,el){S.reg[el.dataset.k]=v},
+ send(){const m=match(S.form);if(!m.wave.length)return;const q={id:'q'+Date.now(),...S.form,open:true,ts:now(),res:{}};S.reqs.push(q);contact(q,m.wave);S.steps[0]=1;S.bt='reqs';
+  if(m.me&&!S.sheet&&!S.reg)S.dt='home';toast('النداء اتبعت لـ '+ppl(m.wave.length),m.me?'donor':'')},
+ more(v){const q=rq(v),m=match(q);if(!m.wave.length)return toast('مفيش متبرعين تانيين مطابقين دلوقتي');contact(q,m.wave);toast('كلمنا '+ppl(m.wave.length)+' كمان')},
+ shut(v){const q=rq(v);q.open=false;for(const[id,r]of Object.entries(q.res))if(r.s=='sent'){r.s='closed';if(id=='me')channel.send(T.closed())}if(S.sheet?.id==v)S.sheet=null},
+ accept(v){S.sheet={id:v,chk:CHECK.map(()=>false),slot:0};setTimeout(()=>$('donor').querySelector('[role=dialog]')?.focus())},
+ close(){S.sheet=null},slot(v){S.sheet.slot=+v},
+ book(){const q=rq(S.sheet.id),s=slotList(q.id)[S.sheet.slot];Object.assign(q.res.me,{s:'yes',slot:s});S.msgs.push({me:1,t:'أقدر أتبرع',ts:now()});channel.send(T.booked(s));S.sheet=null;S.dt='home';S.bt='reqs';S.steps[1]=1;toast('الميعاد اتحجز','bank')},
+ decline(v){rq(v).res.me.s='no';S.msgs.push({me:1,t:'مش دلوقتي',ts:now()});channel.send('ولا يهمك، هنكلمك مرة تانية لما نحتاجك.');S.steps[1]=1},
+ cancel(v){rq(v).res.me.s='no';S.msgs.push({me:1,t:'مش هقدر أروح',ts:now()});channel.send('تمام، لغينا الميعاد. شكراً إنك بلغتنا.')},
+ confirm(v){const[i,id]=v.split('|'),q=rq(i),r=q.res[id],t=id=='me'?r.type:DONORS[id.slice(1)].type;r.s='done';if(t!='?')S.stock[t]++;
+  if(id=='me'){if(S.me.consent){S.me.last=iso(now());S.me.hist.push({d:S.me.last,s:'done',q:i});channel.send(T.done());S.dt='home'}S.steps[2]=1;toast('اتسجل، والمتبرع وصلته رسالة شكر','donor')}else S.given[id]=iso(now())},
+ reach(v){const[i,id]=v.split('|'),q=rq(i),r=q.res[id],t=id=='me'?r.type:DONORS[id.slice(1)].type;r.s='reached';if(S.stock[t])S.stock[t]--;
+  if(id=='me'){const h=S.me.hist.find(h=>h.q==i);if(h)h.s='reached';if(S.me.consent)channel.send(T.reached());S.steps[3]=1;toast('المتبرع عرف إن دمه وصل لمريض','donor')}},
+ jump(){S.off+=left();for(const q of S.reqs)if(q.open)A.shut(q.id);channel.send(T.remind());S.steps[4]=1;S.dt='msgs';toast('النهارده بقى '+fd(now(),{day:'numeric',month:'long',year:'numeric'}))},
+ reg(){S.reg={name:'',phone:'',type:'',sex:'',gov:'القاهرة',last:'',ok:false,err:''}},regno(){S.reg=null},
+ regok(){const r=S.reg,ph=r.phone.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
+  r.err=r.name.trim().length<2?'اكتب الاسم.':!/^01[0125]\d{8}$/.test(ph)?'رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.':!r.type?'اختار فصيلة الدم، أو "مش عارف".':!r.sex?'اختار النوع، عشان نحسب الفترة بين كل تبرع والتاني.':r.last&&r.last>iso(now())?'تاريخ آخر تبرع لازم يكون قبل النهارده.':!r.ok?'لازم توافق قبل ما نسجلك.':'';
+  if(r.err)return;leaveOpen();S.me={name:r.name.trim(),phone:ph,type:r.type,sex:r.sex,gov:r.gov,last:r.last,avail:true,consent:true,hist:[]};S.reg=null;S.dt='home';S.msgs=[];S.read=0;
+  channel.send(`أهلاً ${S.me.name.split(' ')[0]}، تسجيلك في نداء تم. ${r.type=='?'?'هتعرف فصيلتك في أول تبرع، وساعتها نقدر نكلمك.':'هنكلمك بس لما فصيلتك تكون مطلوبة قريب منك.'}`);toast('التسجيل تم')},
+ wipe(){leaveOpen();S.me={name:'',phone:'',type:'?',sex:'m',gov:'القاهرة',last:'',avail:false,consent:false,hist:[]};S.msgs=[];S.read=0;S.dt='home';toast('الموافقة اتسحبت والبيانات اتمسحت')}
+};
+// لما المتبرع يتغير أو يمسح بياناته، يخرج من أي نداء لسه ما اتبرعش فيه
+function leaveOpen(){for(const q of S.reqs)if(q.res.me)delete q.res.me;S.sheet=null}
+const act=()=>{save();draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.classList.contains('sheet')&&e.target!=b)return;A[b.dataset.a](b.dataset.v,b);act()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.sheet){S.sheet=null;act()}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.i&&S.reg){S.reg[d.i]=e.target.type=='checkbox'?e.target.checked:e.target.value;last.donor=null;save()}});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset;if(d.f){S.form[d.f]=d.f=='units'?+el.value:el.value;act()}else if(d.c=='avail'){S.me.avail=el.checked;act()}else if(d.c=='chk'){S.sheet.chk[d.k]=el.checked;act()}});
+function tick(){let ch=0;for(const q of S.reqs)if(q.open){const need=Object.values(q.res).filter(r=>['yes','done','reached'].includes(r.s)).length;let n=need;
+  for(const r of Object.values(q.res))if(r.s=='sent'&&r.will&&Date.now()>r.at){if(r.will=='yes'&&n<q.units+1){n++;Object.assign(r,{s:'yes',slot:(a=>a[Math.random()*a.length|0])(slotList(q.id))})}else r.s='no';ch=1}}
+ if(ch){save();if(!(S.reg&&$('donor').contains(document.activeElement)&&document.activeElement.matches('input')))draw()}}
+function start(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o?.v==1){S=o;if(S.ds!=2)Object.assign(S,{ds:2,stock:{...STOCK},reqs:[],given:{},sheet:null})}}catch{}draw();setInterval(tick,800)}
+start();
+// زرار الرجوع في أندرويد: يقفل اللي مفتوح الأول، ولو مفيش حاجة يرجّع false فالتطبيق يخرج
+self.nidaaBack=()=>{if(S.sheet)S.sheet=null;else if(S.reg)S.reg=null;else if(S.role=='donor'&&S.dt!='home')S.dt='home';else if(S.role=='bank'&&S.bt!='stock')S.bt='stock';else return false;act();return true};
+}
+</script>
+</body>
+</html>

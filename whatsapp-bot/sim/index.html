@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>محاكي نداء على واتساب</title>
+<meta name="claude:search" content="Interactive Arabic simulator of the Nidaa Egypt blood donation chatbot. A person chats on a phone screen by typing or tapping buttons, and watches the donor profile fill in beside it, then receives a blood call and books a time. Blue and white with red accents. Also known as a WhatsApp bot conversation demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1420);--ink:light-dark(#101a2b,#eef3fa);--mut:light-dark(#53607a,#a3b1c6);--line:light-dark(#d5dde9,#2a384d);--soft:light-dark(#edf3fb,#152236);--blue:light-dark(#0b57a4,#7db4f2);--field:light-dark(#0b57a4,#0a3566);--btn:light-dark(#0b57a4,#1d6fc4);--red:light-dark(#cf1b36,#b3172f);--head:Alexandria,Tahoma,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,p,dl,dd{margin:0}h1,h2{font-family:var(--head);line-height:1.35}h1{font-size:26px}h2{font-size:18px}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:var(--soft);font-weight:600;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+main{height:100%;display:grid;grid-template-columns:minmax(380px,40%) minmax(0,1fr)}
+#dw{background:var(--field);display:grid;place-items:center;padding:18px;min-height:0}
+#ph{position:relative;width:100%;max-width:392px;height:100%;max-height:800px;background:var(--bg);border-radius:40px;border:9px solid #0a1220;overflow:hidden;display:flex;flex-direction:column}
+.top{background:var(--btn);color:#fff;padding:14px 18px;display:flex;gap:10px;align-items:center}.top b{font-family:var(--head);display:block;line-height:1.3}.top span{font-size:13px}
+#log{flex:1;overflow-y:auto;background:var(--soft);padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:88%;background:var(--bg);border-radius:14px 4px 14px 14px;padding:9px 13px;align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--btn);color:#fff;border-radius:4px 14px 14px 14px}
+.o{display:grid;gap:6px;width:88%;align-self:flex-start}.o button{background:var(--bg);color:var(--blue)}
+form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}input{flex:1;min-height:44px;border:1px solid var(--mut);border-radius:22px;padding:6px 16px;background:var(--bg)}.p{background:var(--btn);color:#fff}
+#sh{position:absolute;inset:0;background:rgb(5 12 24/.55);display:flex;align-items:flex-end}#sh[hidden]{display:none}#sh>div{background:var(--bg);width:100%;max-height:80%;overflow-y:auto;border-radius:22px 22px 0 0;padding:14px;display:grid;gap:6px}#sh button{text-align:start;font-weight:500}#sh small{color:var(--mut);display:block}
+aside{overflow-y:auto;padding:26px 32px 40px}aside>div{max-width:680px;display:grid;gap:22px}.mut{color:var(--mut);font-size:14px}
+dl{border-top:2px solid var(--ink)}dl div{display:grid;grid-template-columns:120px 1fr auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}dt{color:var(--mut)}dd{font-weight:600;overflow-wrap:anywhere}dl span{font-size:14px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px}.r{background:var(--red);color:#fff}
+summary{cursor:pointer;min-height:44px;font-weight:600;padding-top:8px}pre{direction:ltr;text-align:left;background:var(--soft);border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.5;max-height:340px;margin:8px 0 0}
+@media(max-width:860px){html,body{height:auto}main{display:block;height:auto}#dw{padding:0;height:min(640px,86vh);height:min(640px,86svh)}#ph{border:0;border-radius:0;max-width:none}aside{padding:24px 16px 40px}dl div{grid-template-columns:92px 1fr}dl span{grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+<section id="dw" aria-label="محادثة المتبرع"><div id="ph">
+<div class="top"><svg width="22" height="28" viewBox="0 0 22 28" aria-hidden="true"><path d="M11 0C14 6 21 12 21 18a10 10 0 0 1-20 0C1 12 8 6 11 0z" fill="#fff"/></svg><div><b>نداء مصر</b><span>محاكي، مش واتساب الحقيقي</span></div></div>
+<div id="log" role="log" aria-live="polite" tabindex="0" aria-label="الرسايل"></div>
+<form id="f"><input id="t" aria-label="اكتب رسالة" placeholder="اكتب رسالة" autocomplete="off" maxlength="200"><button class="p">ابعت</button></form>
+<div id="sh" hidden><div role="dialog" aria-modal="true" aria-label="اختار من القايمة"></div></div>
+</div></section>
+<aside><div>
+<header><h1>المتبرع بيبني بروفايله وهو بيتكلم</h1><p>رد في المحادثة، وشوف كل إجابة بتتسجل فين. استخدم بيانات وهمية. اللي تكتبه بيفضل على جهازك.</p></header>
+<section><h2>البروفايل</h2><dl id="pf"></dl></section>
+<section><h2>جرّب دور بنك الدم</h2><p class="mut" id="hint"></p><div class="row" id="bk" style="margin-top:8px"></div></section>
+<div class="row"><button id="fill">كمّل التسجيل عني</button><button id="rs">ابدأ من جديد</button></div>
+<details><summary>الرسالة زي ما هتتبعت لـ Meta</summary><pre id="js" tabindex="0"></pre></details>
+</div></aside>
+</main>
+<script type="module">
+import { handle, NOTIFY, nextDate, isDue, cairoDate, GAP_DAYS } from './bot.js';
+import { toPayload } from './messages.js';
+const $ = i => document.getElementById(i), KEY = 'nidaa-wa-sim-1', TO = { phone: '<رقم المتبرع>' };
+const fresh = () => ({ v: 1, user: null, log: [], req: null, off: 0, don: 0, yes: 0, no: 0, last: null });
+let S = fresh();
+const now = () => Date.now() + S.off, el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
+const day = d => new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(Date.parse(d + 'T00:00Z'));
+function bot(m) { S.log.push({ m }); S.last = toPayload(m, TO); }
+function say(input, quiet) {
+  S.log.push({ u: input.text });
+  const r = handle({ user: S.user, input, now: now(), request: S.req, contact: null });
+  S.user = r.user;
+  for (const e of r.events) if (e.type === 'reply' && S.req) { if (S.req.mine !== e.reply) S[e.reply]++; S.req.mine = e.reply; } else if (e.type === 'delete') Object.assign(S, { req: null, don: 0, yes: 0, no: 0 });
+  r.out.forEach(bot); if (!quiet) draw();
+}
+const BANK = {
+  call: ['ابعت له نداء', u => { const p = u.profile; S.req = { id: 'r' + Date.now(), type: p.type, units: 2, urgency: 24, gov: p.gov, bank: 'بنك دم تجريبي', open: true, expires: now() + 864e5 }; bot(NOTIFY.call(S.req)); }],
+  confirm: ['أكّد إنه اتبرع', u => { u.profile = { ...u.profile, last: cairoDate(now()), lastApprox: false, typeConfirmed: true }; S.don++; S.req.mine = 'donated'; bot(NOTIFY.thanks(u.profile)); }],
+  reached: ['الكيس وصل لمريض', u => { S.req.reached = true; bot(NOTIFY.reached(u.profile)); }],
+  jump: ['عدّي الوقت لحد ميعاده الجاي', u => { S.off += GAP_DAYS[u.profile.sex] * 864e5; S.req = null; bot(NOTIFY.reminder(u.profile)); }],
+};
+function draw() {
+  const u = S.user, p = u?.profile, d = p ?? u?.draft ?? {}, log = $('log');
+  log.replaceChildren(); S.log.forEach((x, i) => {
+    log.append(x.u != null ? el('div', x.u, 'm u') : el('div', x.m.body, 'm'));
+    if (x.m?.options) { const live = !S.log.slice(i + 1).some(y => y.u != null), box = el('div', null, 'o');
+      if (x.m.kind === 'list') { const b = el('button', x.m.button); b.disabled = !live; b.onclick = () => open(x.m); box.append(b); }
+      else for (const o of x.m.options) { const b = el('button', o.title); b.disabled = !live; b.onclick = () => say({ id: o.id, text: o.title }); box.append(b); }
+      log.append(box); }
+  }); log.scrollTop = log.scrollHeight;
+  const w = 'المتبرع قاله', rows = [['الاسم', d.name, w], ['السن', d.age, w], ['النوع', d.sex && (d.sex === 'm' ? 'ذكر' : 'أنثى'), w], ['المحافظة', d.gov, w],
+    ['الفصيلة', d.type === null ? 'مش عارف' : d.type && '\u2066' + d.type + '\u2069', d.typeConfirmed ? 'بنك الدم أكدها' : 'المتبرع قالها، ولسه متأكدتش'],
+    ['آخر تبرع', d.last === null ? 'لسه' : d.last && (d.lastApprox ? 'حوالي ' : '') + day(d.last), S.don ? 'من تأكيد بنك الدم' : w],
+    ['ميعاده الجاي', p && (isDue(p, now()) ? 'يقدر يتبرع دلوقتي' : day(nextDate(p))), 'بيتحسب لوحده'], ['ردوده', p && `وافق ${S.yes}، اعتذر ${S.no}`, 'من ردوده على النداءات'], ['تبرعاته من نداء', p && String(S.don), 'من تأكيد بنك الدم']];
+  $('pf').replaceChildren(...rows.map(([k, v, s]) => { const r = el('div'), has = v != null && v !== false && v !== ''; r.append(el('dt', k), el('dd', has ? v : '—'), el('span', has ? s : '')); return r; }));
+  const q = S.req, step = !p ? null : !q || q.mine === 'no' ? (isDue(p, now()) && p.type ? 'call' : S.don && !isDue(p, now()) ? 'jump' : null) : q.mine === 'yes' ? 'confirm' : q.mine === 'donated' ? (q.reached ? 'jump' : 'reached') : null;
+  $('hint').textContent = !p ? 'خلّص التسجيل الأول.' : u.status === 'paused' ? 'المتبرع موقف النداءات، فمش هنبعت له.' : step ? '' : q ? 'مستنيين رد المتبرع في المحادثة.' : !p.type ? 'فصيلته مش معروفة، فمش هيوصله نداء. ابعت "تعديل" عشان تضيفها.' : 'ميعاده لسه ما جاش، فمش هيوصله نداء.';
+  $('bk').replaceChildren(...(step && u.status !== 'paused' ? [step] : []).map(k => { const b = el('button', BANK[k][0], 'r'); b.onclick = () => { BANK[k][1](S.user); draw(); }; return b; }));
+  $('fill').hidden = !!p; $('js').textContent = S.last ? JSON.stringify(S.last, null, 2) : '';
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+}
+function open(m) { const box = $('sh').firstElementChild; box.replaceChildren(...m.options.map(o => { const b = el('button', o.title); if (o.description) b.append(el('small', o.description)); b.onclick = () => { $('sh').hidden = true; say({ id: o.id, text: o.title }); }; return b; })); $('sh').hidden = false; box.scrollTop = 0; box.firstElementChild.focus(); }
+$('sh').onclick = e => { if (e.target === $('sh')) $('sh').hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('sh').hidden = true; });
+$('f').onsubmit = e => { e.preventDefault(); const t = $('t').value.trim(); if (!t) return; $('t').value = ''; $('sh').hidden = true; say({ text: t }); };
+$('rs').onclick = () => { S = fresh(); say({ text: 'عايز أتبرع' }); };
+$('fill').onclick = () => {
+  const A = { consent: ['consent:yes', 'موافق'], name: ['', 'كريم حسن'], age: ['', '25'], sex: ['sex:m', 'ذكر'], region: ['', 'القاهرة'], gov: ['', 'القاهرة'], type: ['type:O+', 'O+'], last: ['last:4', 'من 4 شهور أو أكتر'], review: ['review:ok', 'صح، سجّلني'], field: ['field:name', 'الاسم'], delete: ['delete:no', 'لأ، سيبها'] };
+  for (let i = 0; i < 15 && !S.user?.profile; i++) { const a = A[S.user?.step]; say(a ? { ...(a[0] ? { id: a[0] } : {}), text: a[1] } : { text: 'عايز أتبرع' }, true); } draw(); };
+const hot = self.claude?.hot; hot?.snapshot(() => S);
+const start = d => { try { const o = d?.v ? d : JSON.parse(localStorage.getItem(KEY)); if (o?.v === 1) S = o; } catch {} S.log.length ? draw() : say({ text: 'عايز أتبرع' }); };
+hot?.ready ? hot.ready(start) : start(hot?.data);
+</script>
+</body>
+</html>
