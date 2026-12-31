@@ -64,6 +64,9 @@ let comBusy=false;async function comSync(){const c=S.com;if(comBusy||c?.sim||c?.
  }finally{comBusy=false;save();draw();pics(S.com)}}
 async function saveUser(c){const u=ident();if(u.saved)return true;const r=await api('nidaa-user-save',{id:u.id,secret:u.secret,nickname:S.me.name.slice(0,40),...(own().length<=4e4&&own()&&{photo:own()}),...near(),visible:false,invite:u.inv,consent:true});if(r&&!r.ok&&c)c.err=String(r.error||'الاسم محتاج تعديل');if(r?.ok)u.saved=true;return!!r?.ok}
 
+/* ---------- وصول سجّله المنظم: بيتبعت برقم عشوائي بس، ولو النت واقع بيستنى ---------- */
+let upBusy=false;async function sendArr(){const c=mine();if(!c||c.sim||upBusy)return;upBusy=true;try{for(const a of c.arr){if(!a.d||a.up||!/scan|new/.test(a.via))continue;const r=await api('nidaa-checkin',{campaign:c.id,donor:a.d});if(!r)break;a.up=r.ok?1:2;save()}}finally{upBusy=false}}
+
 /* ---------- السيرفر ---------- */
 // طلب السفير: كلام بس. الكارنيه والأرقام مالهمش مكان في الطلب
 let ambBusy=false;async function ambSync(){const a=S.amb;if(!a||S.mode!='sim'||ambBusy||a.err||a.status=='rejected')return;ambBusy=true;try{
@@ -71,11 +74,11 @@ let ambBusy=false;async function ambSync(){const a=S.amb;if(!a||S.mode!='sim'||a
  else{const r=await api('nidaa-ambassador-status',{id:a.id,secret:a.secret});if(a!=S.amb||!r?.ok)return;if(r.status=='none')a.sent=false;else a.status=r.status;if(r.status=='approved'&&r.code){goReal(String(r.code));toast('مبروك، بقيت سفير نداء')}}}finally{ambBusy=false;save();draw()}}
 function goReal(code){const c=mine();if(c){c.s='done';c.end=Date.now()}S.mode='live';S.code=code;U.sheet=null;poll()}
 async function api(path,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),12e3);
- try{const r=await fetch(API+path,{signal:c.signal,cache:'no-store',...(body&&{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})});const j=await r.json();return j&&typeof j.ok=='boolean'?j:null}catch{return null}finally{clearTimeout(t)}}
+ try{const r=await fetch(API+path,{signal:c.signal,cache:'no-store',...(body&&{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})});const j=await r.json();return j&&typeof j.ok=='boolean'&&!/مش متاح دلوقتي/.test(j.error||'')?j:null}catch{return null}finally{clearTimeout(t)}}
 let pollT=0,pollN=0;async function poll(){clearTimeout(pollT);pollT=setTimeout(poll,POLL);if(!S.mode||document.hidden)return;if(pollN++%3==0){ambSync();comSync()}
  const j=await api('nidaa-campaigns-live');pubOk=!!j?.ok;
  if(pubOk)pub=(Array.isArray(j.campaigns)?j.campaigns:[]).filter(c=>c&&c.id&&Number.isFinite(c.lat)&&Number.isFinite(c.lon)&&Date.parse(c.ends_at)>Date.now());
- const c=mine();if(c&&!c.sim){const r=await api('nidaa-checkins',{code:S.code,campaign:c.id});selfOk=!!r?.ok;
+ const c=mine();if(c&&!c.sim){await sendArr();const r=await api('nidaa-checkins',{code:S.code,campaign:c.id});selfOk=!!r?.ok;
   if(selfOk&&Array.isArray(r.arrivals)){let k=0;for(const a of r.arrivals)if(DONOR.test(a?.donor)&&!c.arr.some(x=>x.d==a.donor)){c.arr.push({d:a.donor,at:Date.parse(a.at)||Date.now(),via:'self'});k++}if(k){save();toast(k==1?'متبرع سجّل وصوله':ppl(k)+' سجّلوا وصولهم')}}}
  draw()}
 
@@ -89,15 +92,15 @@ function home(){const A=all(),n=s=>A.filter(c=>c.s==s).length,c=mine();
  ${S.mode=='sim'||c?.sim?'<div class="sim">محاكاة، مش ظاهرة لحد</div>':pubOk===false?'<div class="sim">مفيش اتصال بالسيرفر</div>':''}
  ${c||F!='live'?'':`<div class="pinc">${drop('#cf1b36','#fff')}</div>`}
  <div class="dock"><button class="loc glass" data-a="locate" aria-label="مكاني">${ic('navigate')}</button>${c?`<div class="live glass" data-key="live"><div class="h"><div><span class="on2">شغالة لحد ${hm(c.end)}</span><h2>${esc(c.name)}</h2></div><button class="big3" data-a="tab" data-v="arr" aria-label="الحضور ${c.arr.length}"><b>${c.arr.length}</b><span>وصلوا</span></button></div>
- <button class="btn" data-a="scan">${ic('scan')}امسح متبرع</button><div class="row"><button class="btn soft" data-a="qr">${ic('qr-code')}الكود</button><button class="btn soft" data-a="post" data-v="${c.id}">${ic('share-social')}بوست</button><button class="btn soft sm" style="min-height:52px;color:var(--red)" data-a="ask" data-v="end">اقفل</button></div></div>`
+ <div class="row"><button class="btn" data-a="scan">${ic('scan')}امسح متبرع</button><button class="btn" data-a="newd">${ic('person-add')}متبرع جديد</button></div><div class="row"><button class="btn soft" data-a="qr">${ic('qr-code')}الكود</button><button class="btn soft" data-a="post" data-v="${c.id}">${ic('share-social')}بوست</button><button class="btn soft sm" style="min-height:52px;color:var(--red)" data-a="ask" data-v="end">اقفل</button></div></div>`
  :`<div class="gow" data-key="go"><button class="nm glass" data-a="sheet" data-v="title">${esc(S.title)}</button><button class="go" data-a="go" ${busy?'disabled':''}>${busy?'لحظة':'إحنا هنا'}</button></div>`}</div>`}
-const VIA={scan:'كود المتبرع',self:'مسح كود الحملة',manual:'من غير موبايل',sim:'محاكاة'};
+const who=(a,i)=>a.nm?esc(a.nm):`متبرع ${i+1}`,VIA={new:'أول مرة، ومعاه كود زيارته',scan:'كود المتبرع',self:'مسح كود الحملة',manual:'من غير موبايل',sim:'محاكاة'};
 function arrivals(){const c=mine()||S.camps.filter(c=>c.s=='done').at(-1);
  if(!c)return title('الحضور')+`<div class="card empty">${ic('scan')}<p>ابدأ حملة، وامسح كود كل متبرع بدل كشف الإمضاءات.</p><button class="btn" data-a="tab" data-v="map">للخريطة</button></div>`;
  const live=c.s=='live';
- return title('الحضور',esc(c.name))+`<div class="card pad"><div class="big2"><div><span class="sub">${live?'وصلوا لحد دلوقتي':'حضروا'}</span><b class="xl" style="color:var(--blue)">${c.arr.length}</b></div>${tag({...c,own:!live})}</div>${live?`<div class="row" style="margin-top:14px"><button class="btn" data-a="scan">${ic('scan')}امسح متبرع</button><button class="btn soft" data-a="manual">زوّد واحد</button></div>`:''}</div>
+ return title('الحضور',esc(c.name))+`<div class="card pad"><div class="big2"><div><span class="sub">${live?'وصلوا لحد دلوقتي':'حضروا'}</span><b class="xl" style="color:var(--blue)">${c.arr.length}</b></div>${tag({...c,own:!live})}</div>${live?`<div class="row" style="margin-top:14px"><button class="btn" data-a="scan">${ic('scan')}امسح متبرع</button><button class="btn soft" data-a="newd">${ic('person-add')}متبرع جديد</button></div>`:''}</div>
  ${live&&c.sim?`<button class="btn soft" data-a="fake">للتجربة: متبرع وصل</button>`:''}
- ${c.arr.length?`<div class="card">${c.arr.map((a,i)=>`<div class="li" data-key="a${i}">${ava(a)}<span class="g"><b>متبرع ${i+1}</b><small>${VIA[a.via]}</small></span><span class="val">${hm(a.at)}</span></div>`).reverse().join('')}</div><p class="foot">من غير أسماء ولا أرقام. القرار الطبي لبنك الدم.</p>`:''}`}
+ ${c.arr.length?`<div class="card">${c.arr.map((a,i)=>`<${a.via=='new'&&live?`button data-a="ticket" data-v="${a.d}"`:'div'} class="li" data-key="a${i}">${ava(a)}<span class="g"><b>${who(a,i)}</b><small>${VIA[a.via]}</small></span><span class="val">${hm(a.at)}</span></${a.via=='new'&&live?'button':'div'}>`).reverse().join('')}</div><p class="foot">الأسماء على موبايلك بس. القرار الطبي لبنك الدم.</p>`:''}`}
 function camps(){const L=all().filter(c=>c.s==U.seg).sort((a,b)=>!!b.own-!!a.own||(U.seg=='done'?b.start-a.start:a.start-b.start));
  return title('الحملات')+seg('segc',['live','next','done'].map(s=>[s,SNAME[s]]),U.seg)+(L.length?`<div class="card">${L.map(row).join('')}</div>`:`<div class="card empty"><p>مفيش حملات هنا دلوقتي</p></div>`)+`<button class="btn" data-a="plan">${ic('calendar')}حضّر حملة جاية</button>`}
 const PH='nidaa-org-photo',own=()=>{try{return localStorage.getItem(PH)||''}catch{return''}},photo=()=>{try{return own()||(S.mode=='sim'&&S.me.name=='محمد عبد الحميد'?'me.jpg':'')}catch{return''}};
@@ -153,6 +156,8 @@ function stepSheet(){const f=FLOW[U.st.f],k=f[U.st.i];return sheet('st',STEPS[k]
 function qrSvg(text,c='#0b0b0f'){const q=qrcode(0,'H');q.addData(text,'Alphanumeric');q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR"><path d="${d}" fill="${c}"/></svg>`}
 const frame=q=>`<iframe id="post" title="صورة للمشاركة" src="post.html#${esc(new URLSearchParams(q).toString().replace(/\+/g,'%20'))}"></iframe>`;
 const SHEET={
+ newd:()=>sheet('newd','أول مرة يتبرع؟',input('nm','اسمه الأول (اختياري)')+`<button class="btn" data-a="addnew">سجّل وصوله</button><button class="btn soft" data-a="qr">${ic('qr-code')}عنده تطبيق نداء</button><p class="foot cen">من غير تطبيق ولا خطوات. الاسم على موبايلك بس.</p>`),
+ ticket:()=>{const c=mine(),i=c?c.arr.findIndex(a=>a.d==U.f.d):-1,a=c?.arr[i];return a?sheet('ticket','اتسجل',`<div class="cen"><h2 style="font-size:26px;font-weight:700">أهلاً، ${who(a,i)}</h2><p class="sub">وصول رقم ${i+1}</p></div><div class="qrbox">${qrSvg(`NIDAA:V:${a.d}:${c.id.toUpperCase()}`)}<span class="c">${drop('#cf1b36','#fff')}</span></div><p class="cen"><b>صوّر الكود ده</b><span class="sub">لما تنزّل نداء، امسحه وزيارتك ونقطها يبقوا ليك</span></p>${c.sim?'<p class="foot cen">محاكاة: الكود ده مش مربوط بسيرفر.</p>':''}<button class="btn" data-a="newd">${ic('person-add')}متبرع كمان</button>`,'full'):''},
  invite:()=>{const c=S.com;return sheet('invite','ادعي أعضاء',`<h2 class="cen" style="font-size:22px">${esc(c.name)}</h2><div class="qrbox">${qrSvg('NIDAA:G:'+String(c.id).toUpperCase())}<span class="c">${drop('#cf1b36','#fff')}</span></div><p class="cen"><b>يمسحوه من تطبيق نداء وينضموا</b></p>${c.sim?'<p class="foot cen">محاكاة: الكود ده مش مربوط بسيرفر.</p><button class="btn soft" data-a="addsim">للتجربة: عضو انضم</button>':''}<button class="btn" data-a="sharecom">${ic('share-social')}ابعت دعوة</button><button class="btn soft" data-a="recruit">بوست لفيسبوك</button>`,'full')},
  titles:()=>sheet('titles','ألقابك التطوعية',`<ol class="card jr">${Object.entries(TITLE).reverse().map(([k,[t,d,i]])=>`<li class="${has(k)?'ok':''}"><i>${ic(has(k)?'checkmark':i)}</i><div><p>${t}</p><span class="sub">${d}</span></div></li>`).join('')}</ol><p class="foot cen">أدوار تطوعية، ومش وظيفة. تنفع في السيرة الذاتية ولينكدإن وطلب الماجستير.</p>${roleKey()?`<button class="btn" data-a="titlepost">${ic('share-social')}شارك لقبك</button>`:''}${canCert()?`<button class="btn soft" data-a="cert">${ic('ribbon')}شهادتي</button>`:''}${canCert()&&S.mode=='live'&&S.amb?.status=='approved'&&!S.crt?'<button class="btn soft" data-a="ask" data-v="issue">طلّع شهادة برقم</button>':''}`),
  role:()=>{const m=S.com.team.find(x=>x.ref==U.f.ref);return m?sheet('role',esc(m.name),`<div class="card">${Object.keys(ROLE).reverse().map(k=>`<button class="li" aria-pressed="${m.role==k}" data-a="setrole" data-v="${k}" ${busy?'disabled':''}>${ii({member:'people',organizer:'flag',lead:'ribbon'}[k])}<span class="g"><b>${ROLE[k]}</b><small>${RSUB[k]}</small></span>${m.role==k?`<span style="color:var(--blue)">${ic('checkmark')}</span>`:''}</button>`).join('')}</div>${err()}<p class="foot cen">الأدوار تطوعية، ومش وظيفة.</p>`):''},
@@ -171,7 +176,7 @@ const welcome=()=>`<div class="wel" data-key="wel"><div class="rad"><i></i><i></
 const canCert=()=>!!roleKey()&&stats().a>0,org=()=>(comOk(S.com)?S.com.name:S.me.org)+(S.mode=='sim'?' (تجربة)':'');
 function certQ(){const s=stats(),d=S.camps.filter(c=>c.s!='next'&&!!c.sim==(S.mode=='sim')).map(c=>c.start),o={day:'numeric',month:'long',year:'numeric'},A=fd(Math.min(...d),o),B=fd(Date.now(),o);
  // الشهادة اللي ليها رقم بتطلع بأرقام السيرفر، مش أرقام الموبايل
- const x=S.crt;return x?{t:'cert',n:x.n,c:x.c||org(),r:roleKey(),k:x.k,a:x.a,i:x.i}:{t:'cert',n:S.me.name,c:org(),r:roleKey(),d:A==B?A:`${A} إلى ${B}`,h:Math.round(s.h*10)/10,k:s.n,a:s.a}}
+ const x=S.crt;return x?{t:'cert',n:x.n,c:x.c||org(),r:x.r||roleKey(),k:x.k,a:x.a,i:x.i}:{t:'cert',n:S.me.name,c:org(),r:roleKey(),d:A==B?A:`${A} إلى ${B}`,k:s.n,a:s.a}}
 
 /* ---------- الرسم: بيعدّل الموجود بدل ما يعيد بناءه ---------- */
 const keyOf=n=>n.nodeType==1?n.tagName+(n.dataset.key||''):n.nodeName,slow=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -224,11 +229,12 @@ async function openScan(){const c=mine();if(!c||cam)return;const el=$('scan');el
   my.iv=setInterval(()=>{if(v.readyState<2)return;const s=Math.min(v.videoWidth,v.videoHeight),n=Math.min(560,s);cv.width=cv.height=n;x.drawImage(v,(v.videoWidth-s)/2,(v.videoHeight-s)/2,s,s,0,0,n,n);const r=jsQR(x.getImageData(0,0,n,n).data,n,n,{inversionAttempts:'dontInvert'});if(r?.data)onCode(r.data)},130)
  }catch(e){console.warn('camera',e.name);if(cam==my)scanMsg(`<div><b>الكاميرا مقفولة</b><small class="sub">${e.name=='NotAllowedError'?'اسمح بالكاميرا من إعدادات التطبيق.':'مش لاقيين كاميرا شغالة.'}</small></div><button class="btn sm" data-a="manual">زوّد واحد</button>`)}}
 function onCode(raw){const now=Date.now();if(raw==last.t&&now-last.at<2500){last.at=now;return}last={t:raw,at:now};const m=ID.exec(raw.trim().toUpperCase()),c=mine();if(!c)return stopScan();
+ if(/^NIDAA:V:/i.test(raw.trim()))return scanMsg('<div><b>ده كود زيارة</b><small class="sub">صاحبه يمسحه من تطبيق نداء.</small></div>','no');
  if(m?.[1]=='G')return scanMsg('<div><b>ده كود كوميونيتي</b><small class="sub">امسح كود المتبرع.</small></div>','no');
  if(m?.[1]=='C')return scanMsg('<div><b>ده كود حملة</b><small class="sub">امسح كود المتبرع.</small></div>','no');
  if(!m||!DONOR.test(m[2]))return scanMsg('<div><b>ده مش كود نداء</b></div>','no');
  const i=c.arr.findIndex(a=>a.d==m[2]);if(i>=0)return scanMsg(`${ava(c.arr[i])}<div><b>متبرع ${i+1}</b><small class="sub">متسجل من ${hm(c.arr[i].at)}</small></div>`,'no');
- const a={d:m[2],at:now,via:'scan'};c.arr.push(a);save();native('haptic');scanMsg(`${ava(a)}<div><b>أهلاً، متبرع ${c.arr.length}</b><small class="sub">اتسجل ${hm(now)}</small></div>${ii('checkmark','gr')}`,'ok');draw()}
+ const a={d:m[2],at:now,via:'scan'};c.arr.push(a);save();native('haptic');scanMsg(`${ava(a)}<div><b>أهلاً، متبرع ${c.arr.length}</b><small class="sub">اتسجل ${hm(now)}</small></div>${ii('checkmark','gr')}`,'ok');draw();sendArr()}
 function stopScan(){clearInterval(cam?.iv);cam?.st?.getTracks().forEach(t=>t.stop());cam=null;$('scan').hidden=true;$('scan').innerHTML=''}
 
 /* ---------- الأفعال ---------- */
@@ -270,6 +276,7 @@ const A={
  qr(){U.sheet='qr'},post(v){U.f={id:v};U.sheet='post'},open(v){U.f={id:v};U.sheet='camp'},show(v){const c=all().find(c=>c.id==v);U.sheet=null;S.tab='map';F=c.s;moved=false;setTimeout(()=>{map?.resize();fly(c.lat,c.lon,15)})},
  plan(){if(!map)return toast('محتاجين الخريطة عشان المكان');U.f={ptitle:S.title,day:3};U.err='';U.sheet='plan'},pday(v){U.f.day=+v},saveplan(){const t=U.f.ptitle.trim(),c=S.pos&&!moved?{lat:S.pos[0],lng:S.pos[1]}:map.getCenter();if(t.length<3){U.err='اكتب اسم الحملة.';return}const s=new Date(Date.now()+U.f.day*DAY).setHours(11,0,0,0);S.camps.unshift({id:'PLAN-'+Date.now(),name:t,type:S.me.kind,lat:+c.lat.toFixed(3),lon:+c.lng.toFixed(3),start:s,end:s+5*HOUR,s:'next',sim:S.mode=='sim',arr:[]});U.sheet=null;U.seg='next';toast('اتحفظت في الجاية')},
  start(v){if(mine())return toast('اقفل الحملة الشغالة الأول');U.sheet=null;S.tab='map';goLive(v)},del(v){S.camps=S.camps.filter(c=>c.id!=v);U.sheet=null},
+ newd(){U.f={nm:''};U.sheet='newd';setTimeout(()=>$('f-nm')?.focus(),350)},ticket(v){U.f={d:v};U.sheet='ticket'},addnew(){const c=mine();if(!c){U.sheet=null;return}let d;do d=rid(16,ALPHA);while(d.startsWith('DEM0'));const a={d,at:Date.now(),via:'new',nm:U.f.nm.trim().slice(0,30)};c.arr.push(a);U.f={d:a.d};U.sheet='ticket';sendArr()},
  scan(){openScan()},stopscan(){stopScan()},manual(){const c=mine();if(!c)return;c.arr.push({d:null,at:Date.now(),via:'manual'});if(cam)scanMsg(`<div><b>متبرع ${c.arr.length}</b><small class="sub">اتسجل من غير كود</small></div>`,'ok');else toast(`متبرع ${c.arr.length} اتسجل`)},
  fake(){const c=mine(),r=crypto.getRandomValues(new Uint8Array(16));if(c?.sim){c.arr.push({d:[...r].map(b=>'0123456789ABCDEFGHJKMNPQRSTVWXYZ'[b&31]).join(''),at:Date.now(),via:'sim'})}},
  sharec(){const c=mine();if(!c)return;const t=`${c.sim?'(تجربة) ':''}${c.name}: حملة تبرع بالدم شغالة دلوقتي لحد ${hm(c.end)}.\nالمكان: ${osm(c)}\nالقرار النهائي لطبيب بنك الدم.`;share('',t)},
@@ -279,11 +286,11 @@ const A={
  ask(v){U.alert=v},noask(){U.alert=null;pend=null},nobanner(){U.banner=null},
  async yesask(){const v=U.alert;U.alert=null;if(v=='sim'){if(pend)begin({...pend,sim:true,id:'SIM-'+Date.now().toString(36).toUpperCase(),end:Date.now()+6*HOUR});pend=null}
   if(v=='join'){const j=pend;pend=null;return joinCom(j)}
-  if(v=='issue'){busy=true;draw();const u=ident(),r=await api('nidaa-certificate-issue',{id:u.id,secret:u.secret,consent:true});busy=false;if(r?.ok&&r.number){S.crt={i:String(r.number),k:r.campaigns|0,a:r.people|0,n:String(r.name||S.me.name),c:String(r.community||'')};A.cert()}else toast(esc(r?.error||'السيرفر مش بيرد. جرّب تاني.'));return act()}
+  if(v=='issue'){busy=true;draw();const u=ident(),r=await api('nidaa-certificate-issue',{id:u.id,secret:u.secret,consent:true});busy=false;if(r?.ok&&r.valid===true&&r.number){const nt=x=>String(x||'').replace(/[\u064B-\u0652]/g,'').trim(),t=nt(r.title);S.crt={r:Object.keys(TITLE).find(k=>k==t||t.includes(nt(TITLE[k][0])))||'ambassador',i:String(r.number),k:r.campaigns|0,a:r.people|0,n:String(r.name||S.me.name),c:String(r.community||'')};A.cert()}else toast(esc(r?.error||'السيرفر مش بيرد. جرّب تاني.'));return act()}
   if(v=='lead')return setRole('lead');
   if(v=='com'){const c=S.com;if(c?.id&&!c.sim&&c.status!='rejected'){busy=true;draw();const u=ident(),r=await api('nidaa-community-leave',{id:u.id,secret:u.secret,community:c.id});busy=false;if(!r?.ok){toast(esc(r?.error||'السيرفر مش بيرد. جرّب تاني.'));return act()}}S.com=null}
   if(v=='out'){if(mine()&&!mine().sim){toast('اقفل الحملة الشغالة الأول');return act()}if(S.amb?.sent||S.usr?.saved){busy=true;draw();const u=ident(),r=await api('nidaa-user-delete',{id:u.id,secret:u.secret});busy=false;if(!r?.ok){toast('السيرفر مش بيرد، وبياناتك لسه عنده. جرّب تاني.');return act()}}S=fresh();try{localStorage.removeItem(CARD);localStorage.removeItem(PH)}catch{}lastTab='';pub=[];coms=[];pubOk=null;selfOk=null}
-  if(v=='end'){const c=mine();if(c&&!c.sim){busy=true;draw();const r=await api('nidaa-campaign-end',{code:S.code,id:c.id});busy=false;if(!r){toast('السيرفر مش بيرد، والحملة لسه ظاهرة. جرّب تاني.');return act()}if(!r.ok&&!/شغالة/.test(r.error)){toast(esc(r.error));return act()}pub=pub.filter(p=>p.id!=c.id)}if(c){c.s='done';c.end=Date.now();U.sheet=null;moved=false;toast('الحملة اتقفلت. حضرها '+(c.arr.length?ppl(c.arr.length):'صفر'))}}
+  if(v=='end'){const c=mine();if(c&&!c.sim){busy=true;draw();await sendArr();const r=await api('nidaa-campaign-end',{code:S.code,id:c.id});busy=false;if(!r){toast('السيرفر مش بيرد، والحملة لسه ظاهرة. جرّب تاني.');return act()}if(!r.ok&&!/شغالة/.test(r.error)){toast(esc(r.error));return act()}pub=pub.filter(p=>p.id!=c.id)}if(c){c.s='done';c.end=Date.now();U.sheet=null;moved=false;toast('الحملة اتقفلت. حضرها '+(c.arr.length?ppl(c.arr.length):'صفر'))}}
   act()}};
 async function setRole(role){const c=S.com,m=c?.team.find(x=>x.ref==U.f.ref);if(!m||busy)return;U.err='';
  if(!c.sim){busy=true;draw();const u=ident(),r=await api('nidaa-community-role',{id:u.id,secret:u.secret,community:c.id,ref:m.ref,role});busy=false;if(!r?.ok){U.err=esc(r?.error||'السيرفر مش بيرد. جرّب تاني.');return act()}}

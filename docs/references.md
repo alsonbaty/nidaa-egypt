@@ -74,9 +74,9 @@ Parker, N., & Keeling, E. (2026, November 18). *Egypt: Personal Data Protection 
 
 Supabase. (n.d.-a). *Row level security*. https://supabase.com/docs/guides/database/postgres/row-level-security
 
-Supabase. (n.d.-b). *Storage buckets*. https://supabase.com/docs/guides/storage/buckets/fundamentals
+Supabase. (n.d.-b). *Security at Supabase*. https://supabase.com/security
 
-Supabase. (n.d.-c). *Security at Supabase*. https://supabase.com/security
+Supabase. (n.d.-c). *TLS for project APIs*. https://supabase.com/docs/guides/security/tls
 
 WhatsApp. (n.d.). *WhatsApp Business messaging policy*. https://business.whatsapp.com/policy
 

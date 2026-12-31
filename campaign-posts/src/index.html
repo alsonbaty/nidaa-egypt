@@ -108,7 +108,7 @@ let img=null,blob=null,box=null;
 const example=()=>S.c==EX&&!q.get('c')&&S.t!='ready'&&S.t!='pts';
 // اللقب والنقط والشهادة أرقامهم من السجل بس. من غيره بتتعلّم "نموذج"، والشهادة لازم لها رقم صادر من السيرفر
 const model=()=>S.t=='amb'?!NIDAA_ROLES[q.get('r')]:S.t=='pts'?!S.s:S.t=='cert'&&!(S.i&&NIDAA_ROLES[q.get('r')]);
-if(!S.s)S.sv=120;else S.sv=S.s;const noNum=!(S.h||S.ks||S.a),N=()=>noNum&&model()?{h:12,k:2,a:46}:{h:S.h,k:S.ks,a:S.a};
+if(!S.s)S.sv=120;else S.sv=S.s;const noNum=!(S.h||S.ks||S.a),N=()=>noNum&&model()?{h:0,k:2,a:46}:{h:S.h,k:S.ks,a:S.a};
 const role=()=>NIDAA_ROLES[S.r][S.f?'f':'m'],com=()=>/^كوميونيتي/.test(S.c)?S.c:'كوميونيتي '+S.c,pl=n=>n%100>2&&n%100<11?'نقاط':'نقطة';
 
 /* ---------- الكلام الجاهز، وكله يتعدّل قبل المشاركة ---------- */
@@ -216,7 +216,7 @@ const VIEW={
   drop(W-140,46,72,'#fff','#cf1b36');font(46,700);x.fillStyle='#fff';x.textAlign='right';x.textBaseline='middle';x.fillText('نداء مصر',W-160,86);
   if(model()){font(36,600);x.fillStyle='#fff';x.beginPath();x.roundRect(80,52,190,70,35);x.fill();x.fillStyle='#0b57a4';x.textAlign='center';x.fillText('نموذج',175,87)}
   const d=250;x.fillStyle='#fff';x.beginPath();x.arc(W/2,190,d/2+12,0,7);x.fill();round(W/2-d/2,190-d/2,d);
-  const T=[[n.h,'ساعة تطوع'],[n.k,'حملات'],[n.a,'متبرع تم استقباله']].filter(a=>a[0]);
+  const T=[[n.k,'حملات'],[n.a,'متبرع تم استقباله']].filter(a=>a[0]);
   const b=block([['شهادة تقدير',84,700,'#0b0b0f',0,1],['يشهد فريق نداء مصر أن',34,500,'#66666e',0,1],[S.n||'الاسم',86,700,'#0b57a4',4,1],[`${f?'شاركت متطوعة':'شارك متطوعًا'} بصفة ${role()}`,44,600,'#0b0b0f',0,1],[com()+(S.d?`، ${S.d}`:''),36,500,'#3c3c43',0,1]],W/2,W-260,'center');b.draw(T.length?338:400);
   const tw=330,gap=36,l0=(W-T.length*tw-(T.length-1)*gap)/2;T.forEach(([v,k],i)=>{const l=W-l0-tw-i*(tw+gap);x.fillStyle='#e4eefa';x.beginPath();x.roundRect(l,784,tw,166,36);x.fill();font(74,700);x.fillStyle='#0b57a4';x.textAlign='center';x.fillText(v,l+tw/2,845);font(30,500);x.fillStyle='#3c3c43';x.fillText(k,l+tw/2,912)});
   font(27,500);x.fillStyle='#66666e';x.textAlign='center';x.fillText('صادرة عن مبادرة نداء مصر التطوعية، وليست من جهة حكومية أو جامعة',W/2,1012);

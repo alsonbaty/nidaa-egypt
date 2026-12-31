@@ -2,19 +2,19 @@
   "name": "نداء 00 - تجهيز الداتا التجريبية",
   "nodes": [
     {
-      "id": "fa9bc0e3-8862-4dff-bc1a-00812434a3bb",
-      "name": "Sticky Note 2d354f7b",
+      "id": "f0587da4-fbbc-4301-9548-d726d68e9073",
+      "name": "Sticky Note 23ffcc43",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        -240
+        -280
       ],
       "parameters": {
-        "content": "## نداء 00: تجهيز الداتا التجريبية\nيعمل 9 جداول في n8n ويملأها بـ 1500 متبرع و3 بنوك دم و3 منظمين حملات. **كل الصفوف اصطناعية.**\n\nتشغيله تاني بيمسح جداول nidaa_ ويرجّعها للبداية، فشغّله قبل كل تصوير.",
-        "color": 4,
-        "width": 760,
-        "height": 200
+        "content": "## نداء 00: تجهيز الداتا التجريبية\nيعمل الجداول، ويملاها بداتا **اصطناعية بالكامل**: 1,500 متبرع و119 يوم رصيد، ومنظمين وحملة ومستخدمين وكوميونيتيز تجريبيين على Supabase.\n\nتشغيله تاني بيرجّع الداتا التجريبية للبداية. الحملات والمستخدمين والسفراء والكوميونيتيز الحقيقيين ما بيتمسحوش.",
+        "color": 5,
+        "width": 820,
+        "height": 230
       }
     },
     {
@@ -331,116 +331,12 @@
       }
     },
     {
-      "id": "c51766ac-d6e9-45b8-b6b2-5052fffb3cf6",
-      "name": "جدول منظمي الحملات",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        1320,
-        0
-      ],
-      "parameters": {
-        "resource": "table",
-        "operation": "create",
-        "tableName": "nidaa_organizers",
-        "columns": {
-          "column": [
-            {
-              "name": "organizer_id",
-              "type": "string"
-            },
-            {
-              "name": "name",
-              "type": "string"
-            },
-            {
-              "name": "code",
-              "type": "string"
-            },
-            {
-              "name": "verified",
-              "type": "boolean"
-            }
-          ]
-        },
-        "options": {
-          "createIfNotExists": true
-        }
-      }
-    },
-    {
-      "id": "2e7ccb2b-e26a-4859-8a37-669444dc8844",
-      "name": "جدول الحملات",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        1540,
-        0
-      ],
-      "parameters": {
-        "resource": "table",
-        "operation": "create",
-        "tableName": "nidaa_campaigns",
-        "columns": {
-          "column": [
-            {
-              "name": "campaign_id",
-              "type": "string"
-            },
-            {
-              "name": "organizer_id",
-              "type": "string"
-            },
-            {
-              "name": "name",
-              "type": "string"
-            },
-            {
-              "name": "type",
-              "type": "string"
-            },
-            {
-              "name": "lat",
-              "type": "number"
-            },
-            {
-              "name": "lon",
-              "type": "number"
-            },
-            {
-              "name": "radius_km",
-              "type": "number"
-            },
-            {
-              "name": "started_at",
-              "type": "string"
-            },
-            {
-              "name": "ends_at",
-              "type": "string"
-            },
-            {
-              "name": "status",
-              "type": "string"
-            },
-            {
-              "name": "notified",
-              "type": "number"
-            }
-          ]
-        },
-        "options": {
-          "createIfNotExists": true
-        }
-      }
-    },
-    {
       "id": "78fe5606-15ca-4194-a49b-f8aed4a5a2a6",
       "name": "جدول الإشعارات",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1760,
+        1320,
         0
       ],
       "parameters": {
@@ -485,30 +381,76 @@
       }
     },
     {
-      "id": "65615e21-e10f-4925-bfc8-cec3aaafd2fb",
-      "name": "جدول الوصول",
+      "id": "7daca6b4-7ca9-418b-986c-ae4c938f1c95",
+      "name": "جدول إعدادات القاعدة",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        1980,
+        1540,
         0
       ],
       "parameters": {
         "resource": "table",
         "operation": "create",
-        "tableName": "nidaa_checkins",
+        "tableName": "nidaa_settings",
         "columns": {
           "column": [
             {
-              "name": "campaign_id",
+              "name": "url",
               "type": "string"
             },
             {
-              "name": "donor",
+              "name": "publishable_key",
               "type": "string"
             },
             {
-              "name": "at",
+              "name": "server_key",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "cff9a1b1-8c0d-448b-b67b-9e799a50d51d",
+      "name": "جدول المراجعة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_review",
+        "columns": {
+          "column": [
+            {
+              "name": "kind",
+              "type": "string"
+            },
+            {
+              "name": "ref",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "university",
+              "type": "string"
+            },
+            {
+              "name": "details",
+              "type": "string"
+            },
+            {
+              "name": "decision",
               "type": "string"
             }
           ]
@@ -669,8 +611,8 @@
       "alwaysOutputData": true
     },
     {
-      "id": "be05a671-b29a-41f3-92c7-025fa48b2948",
-      "name": "تفريغ المنظمين",
+      "id": "9ffaf601-549d-43da-827b-5f2993dcb5bc",
+      "name": "تفريغ الإشعارات",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
@@ -683,97 +625,7 @@
         "dataTableId": {
           "__rl": true,
           "mode": "name",
-          "value": "nidaa_organizers"
-        },
-        "filters": {
-          "conditions": [
-            {
-              "keyName": "code",
-              "condition": "like",
-              "keyValue": "DEMO-%"
-            }
-          ]
-        }
-      },
-      "executeOnce": true,
-      "alwaysOutputData": true
-    },
-    {
-      "id": "bb29af3d-0b27-4cce-81eb-ae2cc47c0320",
-      "name": "تفريغ الحملات",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        1540,
-        220
-      ],
-      "parameters": {
-        "resource": "row",
-        "operation": "deleteRows",
-        "dataTableId": {
-          "__rl": true,
-          "mode": "name",
-          "value": "nidaa_campaigns"
-        },
-        "filters": {
-          "conditions": [
-            {
-              "keyName": "id",
-              "condition": "gt",
-              "keyValue": "0"
-            }
-          ]
-        }
-      },
-      "executeOnce": true,
-      "alwaysOutputData": true
-    },
-    {
-      "id": "9ffaf601-549d-43da-827b-5f2993dcb5bc",
-      "name": "تفريغ الإشعارات",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        1760,
-        220
-      ],
-      "parameters": {
-        "resource": "row",
-        "operation": "deleteRows",
-        "dataTableId": {
-          "__rl": true,
-          "mode": "name",
           "value": "nidaa_notifications"
-        },
-        "filters": {
-          "conditions": [
-            {
-              "keyName": "id",
-              "condition": "gt",
-              "keyValue": "0"
-            }
-          ]
-        }
-      },
-      "executeOnce": true,
-      "alwaysOutputData": true
-    },
-    {
-      "id": "728961dd-5545-4734-888f-7a8648f89aee",
-      "name": "تفريغ الوصول",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        1980,
-        220
-      ],
-      "parameters": {
-        "resource": "row",
-        "operation": "deleteRows",
-        "dataTableId": {
-          "__rl": true,
-          "mode": "name",
-          "value": "nidaa_checkins"
         },
         "filters": {
           "conditions": [
@@ -871,84 +723,59 @@
       }
     },
     {
-      "id": "7872b6b6-06ba-49ba-af3e-b57949648cd0",
-      "name": "توليد منظمين (اصطناعي)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "id": "63480015-237d-4eea-870c-0071cfc276e6",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
       "position": [
         1100,
         440
       ],
       "parameters": {
-        "mode": "runOnceForAllItems",
-        "language": "javaScript",
-        "jsCode": "// منظمين اصطناعيين للتجربة. الأكواد دي للعرض بس: غيّرها قبل أي استخدام حقيقي.\nreturn [\n  { organizer_id: 'SYN-ORG1', name: 'أسرة كلية الصيدلة (تجريبي)', code: 'DEMO-PHARMA', verified: true },\n  { organizer_id: 'SYN-ORG2', name: 'بنك دم متنقل (تجريبي)', code: 'DEMO-MOBILE', verified: true },\n  { organizer_id: 'SYN-ORG3', name: 'منظم لسه تحت المراجعة (تجريبي)', code: 'DEMO-PENDING', verified: false },\n].map((json) => ({ json }));"
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
       },
-      "executeOnce": true
+      "executeOnce": true,
+      "alwaysOutputData": true
     },
     {
-      "id": "611a1e84-5564-4fbe-b8be-f1f10505a218",
-      "name": "حفظ المنظمين",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
+      "id": "da25af31-5ffe-4ab2-b2d3-6a963976c73c",
+      "name": "داتا تجريبية على Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
       "position": [
         1320,
         440
       ],
       "parameters": {
-        "resource": "row",
-        "operation": "insert",
-        "dataTableId": {
-          "__rl": true,
-          "mode": "name",
-          "value": "nidaa_organizers"
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
         },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": null
-        },
-        "options": {}
-      }
-    },
-    {
-      "id": "430ee54f-27ba-44ce-bf00-a2985cbc88a4",
-      "name": "توليد حملة (اصطناعي)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1540,
-        440
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "language": "javaScript",
-        "jsCode": "// حملة شغالة من قبل التجربة عشان اللوحة ما تبقاش فاضية. اصطناعية.\nreturn [{ json: { campaign_id: 'CMP-SYN-0001', organizer_id: 'SYN-ORG2', name: 'بنك دم متنقل - المنصورة (تجريبي)', type: 'أخرى', lat: 31.041, lon: 31.357, radius_km: 15,\n  started_at: $now.minus({ hours: 1 }).toUTC().toISO(), ends_at: $now.plus({ hours: 5 }).toUTC().toISO(), status: 'live', notified: 0 } }];"
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: \"demo_reset\", p_input: {}, p_demo: true }) }}",
+        "options": {
+          "timeout": 10000
+        }
       },
-      "executeOnce": true
-    },
-    {
-      "id": "cbb40d54-b2d1-4293-92c7-53049f7c23a1",
-      "name": "حفظ الحملة",
-      "type": "n8n-nodes-base.dataTable",
-      "typeVersion": 1.1,
-      "position": [
-        1760,
-        440
-      ],
-      "parameters": {
-        "resource": "row",
-        "operation": "insert",
-        "dataTableId": {
-          "__rl": true,
-          "mode": "name",
-          "value": "nidaa_campaigns"
-        },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": null
-        },
-        "options": {}
-      }
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -1011,28 +838,6 @@
       "main": [
         [
           {
-            "node": "جدول منظمي الحملات",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "جدول منظمي الحملات": {
-      "main": [
-        [
-          {
-            "node": "جدول الحملات",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "جدول الحملات": {
-      "main": [
-        [
-          {
             "node": "جدول الإشعارات",
             "type": "main",
             "index": 0
@@ -1044,14 +849,25 @@
       "main": [
         [
           {
-            "node": "جدول الوصول",
+            "node": "جدول إعدادات القاعدة",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "جدول الوصول": {
+    "جدول إعدادات القاعدة": {
+      "main": [
+        [
+          {
+            "node": "جدول المراجعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول المراجعة": {
       "main": [
         [
           {
@@ -1110,28 +926,6 @@
       "main": [
         [
           {
-            "node": "تفريغ المنظمين",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "تفريغ المنظمين": {
-      "main": [
-        [
-          {
-            "node": "تفريغ الحملات",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "تفريغ الحملات": {
-      "main": [
-        [
-          {
             "node": "تفريغ الإشعارات",
             "type": "main",
             "index": 0
@@ -1140,17 +934,6 @@
       ]
     },
     "تفريغ الإشعارات": {
-      "main": [
-        [
-          {
-            "node": "تفريغ الوصول",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "تفريغ الوصول": {
       "main": [
         [
           {
@@ -1198,40 +981,18 @@
       "main": [
         [
           {
-            "node": "توليد منظمين (اصطناعي)",
+            "node": "عنوان القاعدة ومفتاحها",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "توليد منظمين (اصطناعي)": {
+    "عنوان القاعدة ومفتاحها": {
       "main": [
         [
           {
-            "node": "حفظ المنظمين",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "حفظ المنظمين": {
-      "main": [
-        [
-          {
-            "node": "توليد حملة (اصطناعي)",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "توليد حملة (اصطناعي)": {
-      "main": [
-        [
-          {
-            "node": "حفظ الحملة",
+            "node": "داتا تجريبية على Supabase",
             "type": "main",
             "index": 0
           }

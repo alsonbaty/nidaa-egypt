@@ -1,0 +1,323 @@
+{
+  "name": "نداء 10 - مراجعة السفراء والكوميونيتيز",
+  "nodes": [
+    {
+      "id": "b70c5bff-b52c-4b7c-a26e-2543af1c9655",
+      "name": "Sticky Note 9669dd7d",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ],
+      "parameters": {
+        "content": "## نداء 10: مراجعة السفراء والكوميونيتيز\n1. شغّلني مرة: الطلبات المستنية بتنزل في جدول **nidaa_review**.\n2. اتأكد من صاحب الطلب ومن الكارنيه بنفسك، واكتب **موافق** أو **مرفوض** في عمود decision.\n3. شغّلني تاني: القرار بيتنفذ، والسفير بيطلع له كود منظم.\n\nالورك فلو ده داخلي، ومالوش عنوان عام.",
+        "color": 5,
+        "width": 700,
+        "height": 250
+      }
+    },
+    {
+      "id": "e7dc0b41-b149-42fa-8320-b632cb66bba8",
+      "name": "نفّذ القرارات وهات الجديد",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "0b6e4aaf-aad9-4e05-ac81-485a80e59486",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "789097cc-bc7d-498b-8009-f5f78b50edec",
+      "name": "جدول المراجعة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_review"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "de881020-76c6-4f1e-8d66-ee27c82ad000",
+      "name": "القرارات المكتوبة",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// بيقرأ عمود decision اللي المراجع كتبه بإيده. مفيش موافقة تلقائية، والفاضي بيفضل مستني.\nconst WORD = { 'موافق': 'approved', 'مرفوض': 'rejected' };\nconst out = $('جدول المراجعة').all().map((i) => i.json).filter((r) => r.ref && WORD[String(r.decision || '').trim()])\n  .map((r) => ({ kind: r.kind, ref: r.ref, decision: WORD[String(r.decision).trim()] }));\nconst conf = $('عنوان القاعدة ومفتاحها').first().json;\nreturn (out.length ? out : [{ kind: '-', ref: '-', decision: 'rejected' }]).map((d) => ({ json: { ...conf, d } }));"
+      }
+    },
+    {
+      "id": "12c37a00-551a-4f40-9a3a-a11bbe539ac2",
+      "name": "تنفيذ القرار",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: \"decide\", p_input: $json.d, p_demo: false }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "0661e732-1866-4631-b8db-bec369a5efef",
+      "name": "تفريغ الجدول",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_review"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "6eafe3a2-5837-41a8-a659-6ac44a4731e7",
+      "name": "مين مستني؟",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $(\"عنوان القاعدة ومفتاحها\").first().json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $(\"عنوان القاعدة ومفتاحها\").first().json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $(\"عنوان القاعدة ومفتاحها\").first().json.server_key, p_action: \"pending\", p_input: {}, p_demo: false }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3e1288bd-6a32-4987-8700-82e8ee4b8125",
+      "name": "صف لكل طلب",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.first().json.items || [];\nreturn items.map((x) => ({ json: { kind: x.kind, ref: x.ref, name: x.name, university: x.university, details: x.details, decision: '' } }));"
+      }
+    },
+    {
+      "id": "61860817-cc15-492e-bb01-849ac08c177e",
+      "name": "إضافة للمراجعة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_review"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "نفّذ القرارات وهات الجديد": {
+      "main": [
+        [
+          {
+            "node": "عنوان القاعدة ومفتاحها",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عنوان القاعدة ومفتاحها": {
+      "main": [
+        [
+          {
+            "node": "جدول المراجعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول المراجعة": {
+      "main": [
+        [
+          {
+            "node": "القرارات المكتوبة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "القرارات المكتوبة": {
+      "main": [
+        [
+          {
+            "node": "تنفيذ القرار",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تنفيذ القرار": {
+      "main": [
+        [
+          {
+            "node": "تفريغ الجدول",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تفريغ الجدول": {
+      "main": [
+        [
+          {
+            "node": "مين مستني؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مين مستني؟": {
+      "main": [
+        [
+          {
+            "node": "صف لكل طلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "صف لكل طلب": {
+      "main": [
+        [
+          {
+            "node": "إضافة للمراجعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "active": false
+}
