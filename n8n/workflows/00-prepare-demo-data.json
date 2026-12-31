@@ -2,8 +2,8 @@
   "name": "نداء 00 - تجهيز الداتا التجريبية",
   "nodes": [
     {
-      "id": "a0df08ac-78d1-49c1-8db8-d42fb18e8027",
-      "name": "Sticky Note 1c2cf26f",
+      "id": "fa9bc0e3-8862-4dff-bc1a-00812434a3bb",
+      "name": "Sticky Note 2d354f7b",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -11,7 +11,7 @@
         -240
       ],
       "parameters": {
-        "content": "## نداء 00: تجهيز الداتا التجريبية\nيعمل 8 جداول في n8n ويملأها بـ 1500 متبرع و3 بنوك دم و3 منظمين حملات. **كل الصفوف اصطناعية.**\n\nتشغيله تاني بيمسح جداول nidaa_ ويرجّعها للبداية، فشغّله قبل كل تصوير.",
+        "content": "## نداء 00: تجهيز الداتا التجريبية\nيعمل 9 جداول في n8n ويملأها بـ 1500 متبرع و3 بنوك دم و3 منظمين حملات. **كل الصفوف اصطناعية.**\n\nتشغيله تاني بيمسح جداول nidaa_ ويرجّعها للبداية، فشغّله قبل كل تصوير.",
         "color": 4,
         "width": 760,
         "height": 200
@@ -485,6 +485,40 @@
       }
     },
     {
+      "id": "65615e21-e10f-4925-bfc8-cec3aaafd2fb",
+      "name": "جدول الوصول",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_checkins",
+        "columns": {
+          "column": [
+            {
+              "name": "campaign_id",
+              "type": "string"
+            },
+            {
+              "name": "donor",
+              "type": "string"
+            },
+            {
+              "name": "at",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
       "id": "0cdbae6d-8905-40b0-9f6e-811b602c8b7f",
       "name": "تفريغ المتبرعين",
       "type": "n8n-nodes-base.dataTable",
@@ -710,6 +744,36 @@
           "__rl": true,
           "mode": "name",
           "value": "nidaa_notifications"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "728961dd-5545-4734-888f-7a8648f89aee",
+      "name": "تفريغ الوصول",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_checkins"
         },
         "filters": {
           "conditions": [
@@ -980,6 +1044,17 @@
       "main": [
         [
           {
+            "node": "جدول الوصول",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول الوصول": {
+      "main": [
+        [
+          {
             "node": "تفريغ المتبرعين",
             "type": "main",
             "index": 0
@@ -1065,6 +1140,17 @@
       ]
     },
     "تفريغ الإشعارات": {
+      "main": [
+        [
+          {
+            "node": "تفريغ الوصول",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تفريغ الوصول": {
       "main": [
         [
           {

@@ -75,6 +75,8 @@
 | ![حملة](../n8n/screenshots/05-campaign-near-you.png) | ![إشعارات](../n8n/screenshots/05-notifications-table.png) |
 | **لوحة الحملات الشغالة** | **تجهيز البيانات** |
 | ![لوحة](../n8n/screenshots/06-live-campaigns.png) | ![تجهيز](../n8n/screenshots/00-prepare-demo-data.png) |
+| **وصول المتبرع بالـ QR** | |
+| ![وصول](../n8n/screenshots/07-qr-checkin.png) | |
 
 ## و. اللاندنج بيج
 

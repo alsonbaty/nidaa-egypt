@@ -1,0 +1,533 @@
+{
+  "name": "نداء 07 - وصول المتبرع بالـ QR",
+  "nodes": [
+    {
+      "id": "0dcf0b5e-352b-49ae-bbfa-d35c3c40c5d9",
+      "name": "Sticky Note 2e492e51",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "parameters": {
+        "content": "## نداء 07: وصول المتبرع بالـ QR\nالمتبرع يمسح QR الحملة بدل ما يمضي في كشف، والمنظم يشوف مين وصل. بيتسجل رقم عشوائي ووقت الوصول بس: **من غير اسم ولا موبايل ولا فصيلة.**\n\nتسجيل الوصول مش معناه إن التبرع تم، ده قرار الدكتور.",
+        "color": 5,
+        "width": 800,
+        "height": 220
+      }
+    },
+    {
+      "id": "1d6d899e-3338-4c55-b472-a14640956baa",
+      "name": "المتبرع مسح QR الحملة (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-checkin",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "855cfdb4-7f3f-4ce1-b4dd-f1a1cab776a6"
+    },
+    {
+      "id": "1d5eac52-939c-4936-8c3c-8874d2cdecef",
+      "name": "طلب تسجيل وصول",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"checkin\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "72a6d96c-2a10-4ac7-81a0-134c5b533a12",
+      "name": "الحملات المسجلة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_campaigns"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "d98bbffa-94aa-4533-9db0-cba6a194d2cc",
+      "name": "المنظم بيشوف اللي وصلوا (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-checkins",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "9a3f27c9-3959-48c9-9cdf-2412c7ab2368"
+    },
+    {
+      "id": "9fde71c8-4891-431e-89a1-55f40ed12c7b",
+      "name": "طلب القايمة",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"list\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "6991b133-5785-47f5-906b-2e8481db9f66",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "70bcb786-2458-491d-8154-fbd65fe56b5b",
+      "name": "متبرع تجريبي وصل",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// رقم عشوائي بدل متبرع حقيقي. كل ضغطة = متبرع جديد وصل لآخر حملة شغالة.\nconst A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';\nlet donor = '';\nfor (let i = 0; i < 16; i++) donor += A[Math.floor(Math.random() * 32)];\nreturn [{ json: { action: 'checkin', input: { campaign: 'LATEST', donor } } }];"
+      }
+    },
+    {
+      "id": "7106eb23-426d-4bb4-ac8f-32df6ee97924",
+      "name": "المنظمين المعتمدين",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        200
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_organizers"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b3a27723-c4d8-489f-81c8-50ec93aa5a47",
+      "name": "مراجعة الطلب",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// تسجيل الوصول: حملة شغالة ورقم متبرع سليم. القايمة: لمنظم الحملة بس.\nconst src = ['طلب تسجيل وصول', 'طلب القايمة', 'متبرع تجريبي وصل'].find((n) => $(n).isExecuted);\nconst { action, input } = $(src).first().json;\nconst f = input && typeof input === 'object' ? input : {};\nconst camps = $('الحملات المسجلة').all().map((i) => i.json).filter((c) => c.campaign_id);\nconst isLive = (c) => c.status === 'live' && c.ends_at > $now.toUTC().toISO();\nconst no = (error) => [{ json: { ok: false, error } }];\nif (action === 'list') {\n  const code = String(f.code || '').trim();\n  const org = $input.all().map((i) => i.json).find((o) => o.code && o.code === code);\n  if (!org || org.verified !== true || code.startsWith('DEMO-')) return no('كود المنظم غير صحيح');\n  const c = camps.find((x) => x.campaign_id === f.campaign && x.organizer_id === org.organizer_id);\n  if (!c) return no('الحملة دي مش تبعك');\n  return [{ json: { ok: true, action, campaign_id: c.campaign_id, donor: '' } }];\n}\nconst c = src === 'متبرع تجريبي وصل'\n  ? camps.filter(isLive).sort((a, b) => (a.started_at < b.started_at ? 1 : -1))[0]\n  : camps.find((x) => x.campaign_id === f.campaign && isLive(x));\nif (!c) return no('الحملة مش موجودة أو خلصت');\nif (typeof f.donor !== 'string' || !/^[0-9A-HJKMNP-TV-Z]{16}$/.test(f.donor)) return no('كود المتبرع غير صحيح');\nreturn [{ json: { ok: true, action, campaign_id: c.campaign_id, donor: f.donor } }];"
+      }
+    },
+    {
+      "id": "0f58fff9-e64d-4984-93fe-5f495519a00d",
+      "name": "الطلب سليم؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "47af12c3-a8d1-41b9-a890-a0e7ac3dc488",
+      "name": "اللي وصلوا الحملة دي",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1240,
+        100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_checkins"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "campaign_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.campaign_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "173f90ae-3de3-4b14-9392-c8cad9e99459",
+      "name": "وصول جديد ولا مكرر؟",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const MAX = 500; // حد أقصى لكل حملة، لأن أي حد شاف الـ QR يقدر يبعت\nconst r = $('مراجعة الطلب').first().json;\nconst seen = new Map(); // كل متبرع مرة واحدة، بأول وقت وصول\nfor (const { json: x } of $input.all()) if (x.donor && !seen.has(x.donor)) seen.set(x.donor, x.at);\nconst fresh = r.action === 'checkin' && !seen.has(r.donor);\nif (fresh && seen.size >= MAX) return [{ json: { is_new: false, reply: { ok: false, error: 'الحملة وصلت للحد الأقصى' } } }];\nconst reply = { ok: true, count: seen.size + (fresh ? 1 : 0) };\nif (r.action === 'list') reply.arrivals = [...seen].map(([donor, at]) => ({ donor, at }));\nreturn [{ json: { is_new: fresh, row: { campaign_id: r.campaign_id, donor: r.donor, at: $now.toUTC().toISO() }, reply } }];"
+      }
+    },
+    {
+      "id": "7ac0eb55-fe89-4c31-8b8e-c583013d333d",
+      "name": "جديد؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1640,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.is_new }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "05e639b7-4362-4d99-bc94-6b7337137c19",
+      "name": "صف الوصول",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1840,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json.row }}"
+      }
+    },
+    {
+      "id": "7d7c465a-ed13-4011-ba78-d7892578bcae",
+      "name": "حفظ الوصول",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2040,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_checkins"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "633fe6b0-450b-4e6c-bf99-a51d1eb2a0ee",
+      "name": "الرد",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2240,
+        100
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $('وصول جديد ولا مكرر؟').first().json.reply }}"
+      }
+    },
+    {
+      "id": "e4711f18-5904-422a-8e15-7b31c7e2075b",
+      "name": "مرفوض",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1240,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { ok: false, error: $json.error } }}"
+      }
+    }
+  ],
+  "connections": {
+    "المتبرع مسح QR الحملة (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "طلب تسجيل وصول",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلب تسجيل وصول": {
+      "main": [
+        [
+          {
+            "node": "الحملات المسجلة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الحملات المسجلة": {
+      "main": [
+        [
+          {
+            "node": "المنظمين المعتمدين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "المنظم بيشوف اللي وصلوا (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "طلب القايمة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلب القايمة": {
+      "main": [
+        [
+          {
+            "node": "الحملات المسجلة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "متبرع تجريبي وصل",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "متبرع تجريبي وصل": {
+      "main": [
+        [
+          {
+            "node": "الحملات المسجلة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "المنظمين المعتمدين": {
+      "main": [
+        [
+          {
+            "node": "مراجعة الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مراجعة الطلب": {
+      "main": [
+        [
+          {
+            "node": "الطلب سليم؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الطلب سليم؟": {
+      "main": [
+        [
+          {
+            "node": "اللي وصلوا الحملة دي",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "مرفوض",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اللي وصلوا الحملة دي": {
+      "main": [
+        [
+          {
+            "node": "وصول جديد ولا مكرر؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "وصول جديد ولا مكرر؟": {
+      "main": [
+        [
+          {
+            "node": "جديد؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جديد؟": {
+      "main": [
+        [
+          {
+            "node": "صف الوصول",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "صف الوصول": {
+      "main": [
+        [
+          {
+            "node": "حفظ الوصول",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حفظ الوصول": {
+      "main": [
+        [
+          {
+            "node": "الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "active": false
+}

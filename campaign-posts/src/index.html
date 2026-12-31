@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بوستات حملات نداء</title>
+<meta name="claude:search" content="Arabic campaign post maker for Nidaa blood donation campaigns. Pick a photo and a template (joining, volunteering, organising, donated), get a feed post or story image with a ready editable caption, then share it. Blue iOS-style interface; also a poster generator or social media card maker.">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTS*/
+:root{color-scheme:only light;--bg:#f2f2f7;--ink:#0b0b0f;--mut:#66666e;--fill:rgb(118 118 128/.14);--blue:#0b57a4;--blue2:#1a73cf;--tint:#e4eefa;--spring:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#dfe5ee;color:var(--ink);font:400 17px/1.45 Inter,"IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #f2a33a;outline-offset:2px}
+[hidden]{display:none!important}
+.i{width:24px;height:24px;fill:currentColor;flex:none;display:block}
+#app{position:relative;min-height:100%;height:100dvh;max-width:440px;margin:auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+header h1{font-size:28px;font-weight:700;line-height:1.3}
+.pill{min-height:44px;border-radius:22px;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:15px;color:var(--blue);background:#fff}
+#stage{flex:1 0 270px;position:relative;margin:2px 20px 14px}
+#cv{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;border-radius:22px;box-shadow:0 14px 34px rgb(10 25 50/.22);touch-action:none;cursor:grab}
+#ctl{flex:none;background:#fff;border-radius:32px 32px 0 0;padding:16px 16px 18px;display:grid;gap:12px}
+.seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:22px;padding:3px}
+.seg::before{content:"";position:absolute;inset-block:3px;inset-inline-start:3px;width:calc((100% - 6px)/var(--n));border-radius:19px;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.14);transform:translateX(calc(var(--i)*-100%));transition:transform .38s var(--spring)}
+.seg button{position:relative;min-height:44px;font-size:15px;font-weight:500}.seg [aria-pressed=true]{font-weight:600;color:var(--blue)}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.soft{background:var(--tint)}
+#zoom{width:100%;accent-color:var(--blue);height:28px;margin:0}
+.cap{background:var(--bg);border-radius:20px;padding:4px 14px 4px 4px;display:flex;align-items:center}
+.cap textarea{flex:1;border:0;background:none;resize:none;height:76px;padding:8px 0;font-size:16px;line-height:1.45;outline:none}
+.cap button{width:44px;height:44px;display:grid;place-items:center;color:var(--blue)}
+.btn{min-height:52px;border-radius:26px;padding:0 22px;font-weight:600;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none}
+.btn .i{width:22px;height:22px}.btn:active,.pill:active,.to button:active{transform:scale(.96)}.btn:disabled{opacity:.4}
+.btn.s{background:var(--tint);color:var(--blue)}
+.to{display:flex;justify-content:space-between;padding:0 6px}
+.to button{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff}
+/* خطوة خطوة */
+.step{position:absolute;inset:0;z-index:5;background:var(--bg);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center}
+.step h2{font-size:32px;font-weight:700;line-height:1.3}
+.step input,.f input{width:100%;min-height:54px;border:0;border-radius:20px;background:#fff;padding:0 18px;outline-offset:0}
+.step input{text-align:center;font-size:20px}
+.ph{width:190px;height:242px;margin:auto;margin-block:0;color:#fff;position:relative;display:grid;place-items:center}
+.ph>svg:first-child{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 22px rgb(11 87 164/.3))}.ph .i{position:relative;width:60px;height:60px;top:34px}
+.plain{min-height:44px;color:var(--blue);font-weight:500}
+/* شيت */
+.scrim{position:absolute;inset:0;z-index:10;background:rgb(0 0 0/.32);display:flex;align-items:flex-end;padding:8px}
+.sheet{background:var(--bg);border-radius:36px;width:100%;max-height:100%;overflow-y:auto;padding:20px 16px 16px;display:grid;gap:12px}
+.sheet h2{font-size:20px;text-align:center}.f{display:grid;gap:4px;font-size:15px;color:var(--mut)}.f input{color:var(--ink);font-size:17px}
+.sheet img{max-width:100%;max-height:46vh;margin:auto;border-radius:18px;display:block}.sheet p{text-align:center;color:var(--mut);font-size:15px}
+#toast{position:absolute;z-index:20;top:64px;inset-inline:16px;margin:auto;width:fit-content;background:#0b0b0f;color:#fff;border-radius:22px;padding:10px 18px;font-size:15px}
+#toast:empty{display:none}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .4s var(--spring)}@keyframes up{from{transform:translateY(60px)}}.btn,.pill,.to button{transition:transform .2s}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>بوستك جاهز</h1><button class="pill" id="edit" type="button"></button></header>
+  <div id="stage"><canvas id="cv" role="img"></canvas></div>
+  <div id="ctl">
+    <div class="seg" id="tpl" style="--n:4;--i:0" role="group" aria-label="التمبلت"></div>
+    <div class="row"><div class="seg" id="size" style="--n:2;--i:0" role="group" aria-label="المقاس"></div><button class="pill soft" id="photo" type="button"></button></div>
+    <input id="zoom" type="range" min="1" max="3" step=".01" value="1" aria-label="تكبير الصورة" hidden>
+    <div class="cap"><textarea id="cap" aria-label="الكلام اللي مع البوست"></textarea><button id="next" type="button" aria-label="كلام تاني"></button></div>
+    <button class="btn" id="share" type="button"></button>
+    <div class="to" id="to" role="group" aria-label="شارك على"></div>
+    <button class="btn s" id="link" type="button" hidden></button>
+  </div>
+  <section class="step" id="s-name" hidden><h2>اسمك إيه؟</h2><input id="name0" autocomplete="name" maxlength="40" aria-label="اسمك" enterkeyhint="next"><button class="btn" id="go" type="button">كمّل</button></section>
+  <section class="step" id="s-photo" hidden><h2>اختار صورتك</h2><button class="ph" id="photo0" type="button" aria-label="اختار صورة من الموبايل"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M11 0C14 6 21 12 21 18a10 10 0 0 1-20 0C1 12 8 6 11 0z" fill="#0b57a4"/></svg></button><p style="color:var(--mut)">صورتك بتفضل على موبايلك</p><button class="plain" id="skip" type="button">من غير صورة</button></section>
+  <div class="scrim" id="s-edit" hidden><form class="sheet" role="dialog" aria-label="البيانات">
+    <h2>البيانات</h2>
+    <label class="f">الاسم<input id="f-n" maxlength="40" autocomplete="name"></label>
+    <label class="f">الجامعة أو الجهة<input id="f-c" maxlength="70"></label>
+    <label class="f">اليوم والساعة<input id="f-d" maxlength="50" placeholder="الأحد 10 ص"></label>
+    <label class="f">المكان<input id="f-p" maxlength="60" placeholder="ساحة الجامعة"></label>
+    <label class="f">رابط الحملة<input id="f-u" type="text" inputmode="url" dir="auto" maxlength="300" placeholder="رابط الإيفنت أو التسجيل، وهيظهر QR"></label>
+    <div class="seg" id="sex" style="--n:2;--i:0" role="group" aria-label="الصيغة"></div>
+    <button class="btn">تمام</button></form></div>
+  <div class="scrim" id="s-out" hidden><div class="sheet" role="dialog" aria-label="صورتك جاهزة"><h2>صورتك جاهزة</h2><img id="out" alt="البوست"><p id="outp"></p><a class="btn" id="dl" download="nidaa-post.jpg">نزّل الصورة</a><button class="btn s" id="close" type="button">رجوع</button></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input class="vh" id="file" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
+</div>
+<script>
+/*QR*/
+{
+const IC=/*ICONS*/{},$=i=>document.getElementById(i);
+/* ---------- البيانات: من رابط التطبيق (#t=&n=&c=&p=&d=&u=&g=) أو من المستخدم ---------- */
+const EX='جامعة المنصورة الجديدة'; // مثال للعرض بس، ومن غير لوجو. بيتعلّم عليه "مثال" في الصورة والكلام
+const q=new URLSearchParams(location.hash.slice(1)),KEY='nidaa-post-name';
+let saved='';try{saved=localStorage.getItem(KEY)||''}catch{}
+const T={join:'منضم',vol:'متطوع',org:'بننظّم',done:'اتبرعت'},cut=(k,n)=>(q.get(k)||'').trim().slice(0,n);
+// رابط الحملة: http أو https بس
+function link(s){if(!s)return'';try{const u=new URL(/^[a-z]+:/i.test(s)?s:'https:'+'//'+s);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:''}catch{return''}}
+const S={t:T[q.get('t')]?q.get('t'):'join',size:'post',n:cut('n',40)||saved,c:cut('c',70)||EX,p:cut('p',60),d:cut('d',50),u:link(cut('u',300)),f:q.get('g')=='f',k:0,typed:false,z:1,px:0,py:0};
+let img=null,blob=null,box=null;
+const example=()=>S.c==EX&&!q.get('c');
+
+/* ---------- الكلام الجاهز، وكله يتعدّل قبل المشاركة ---------- */
+const CAPS={
+ join:[(c,w)=>`هكون في حملة التبرع بالدم في ${c}${w}. تعالوا معايا.`,
+  (c,w,m)=>`ساعة من وقتي ممكن تفرق في حياة حد. أنا ${m} لحملة ${c}${w}، مين معايا؟`,
+  (c,w)=>`مكاني محفوظ في حملة ${c}${w}. اللي جاي معايا يكتب لي.`],
+ vol:[(c,w,m,v)=>`أنا ${v} في تنظيم حملة التبرع بالدم في ${c}${w}. تعالوا شاركونا.`,
+  (c,w,m,v)=>`أنا ${v} بوقتي لحملة التبرع بالدم في ${c}. والمكان يساع الكل.`,
+  (c,w)=>`التطوع في حملة ${c}${w} علّمني إن شوية تنظيم يفرقوا مع مريض. مين ينضم لنا؟`],
+ org:[(c,w)=>`بننظّم حملة تبرع بالدم في ${c}${w}. هاتوا صحابكم وتعالوا.`,
+  (c,w)=>`مستنيينكم في ${c}${w}. كيس دم واحد ممكن يفرق مع مريض.`,
+  (c,w)=>`بدل ما حد يدوّر على دم وقت الطوارئ، تعالوا نجهّزه من دلوقتي. حملة ${c}${w}.`],
+ done:[c=>`اتبرعت بالدم في حملة ${c}. الدور على مين؟`,
+  c=>`عملتها، واتبرعت بالدم في ${c}. المرة الجاية نروح سوا.`,
+  c=>`اتبرعت في حملة ${c}. لو كنتوا بتأجلوها، يلا المرة الجاية معايا.`]};
+const caption=()=>{const a=CAPS[S.t],d=S.d.replace(/^يوم\s+/,'');
+ return a[S.k%a.length](S.c,(d?` يوم ${d}`:'')+(S.p?`، ${S.p}`:''),S.f?'منضمة':'منضم',S.f?'متطوعة':'متطوع')+(S.u?`\nالتفاصيل: ${S.u}`:'')+'\n#نداء_مصر #تبرع_بالدم'+(example()?'\n(بوست تجريبي)':'')};
+
+/* ---------- الرسم ---------- */
+const cv=$('cv'),x=cv.getContext('2d'),W=1080,F='Inter,"IBM Plex Sans Arabic",Tahoma,sans-serif';
+const DROP=new Path2D('M11 0C14 6 21 12 21 18a10 10 0 0 1-20 0C1 12 8 6 11 0z'),SHINE=new Path2D('M5 18a6 6 0 0 0 5 6');
+const font=(s,w)=>{x.font=`${w} ${s}px ${F}`};
+function drop(l,t,h,fill,shine){const k=h/28;x.save();x.translate(l,t);x.scale(k,k);x.fillStyle=fill;x.fill(DROP);if(shine){x.strokeStyle=shine;x.lineWidth=2;x.lineCap='round';x.stroke(SHINE)}x.restore()}
+// يقسم النص على سطرين بالكتير ويصغّره لحد ما يدخل
+function lines(s,max,size,w,n=2){for(;;size-=4){font(size,w);const out=[];let cur='';
+  for(const word of s.split(/\s+/)){const t=cur?cur+' '+word:word;if(cur&&x.measureText(t).width>max){out.push(cur);cur=word}else cur=t}
+  out.push(cur);if(out.length<=n&&out.every(l=>x.measureText(l).width<=max)||size<=28)return{out:out.slice(0,n),size,w}}}
+// بلوك نصوص: [نص، مقاس، وزن، لون، مسافة بعده، سطور]
+function block(items,right,max,align){const m=items.filter(i=>i[0]).map(([s,z,w,col,gap,n])=>({...lines(s,max,z,w,n||2),col,gap}));
+ const h=m.reduce((a,b)=>a+b.out.length*b.size*1.3+b.gap,0);
+ return{h,draw(y){x.textAlign=align||'right';x.textBaseline='middle';for(const b of m){font(b.size,b.w);x.fillStyle=b.col;for(const l of b.out){x.fillText(l,right,y+b.size*.65);y+=b.size*1.3}y+=b.gap}}}}
+function photo(l,t,w,h){const s=Math.max(w/img.width,h/img.height)*S.z,sx=(img.width*s-w)/2,sy=(img.height*s-h)/2;box={sx,sy};
+ x.drawImage(img,l-sx+S.px*sx,t-sy+S.py*sy,img.width*s,img.height*s)}
+function logo(y,col,dark){drop(W-80-44,y,56,dark?'#cf1b36':'#fff',dark?'#fff':'#cf1b36');font(42,700);x.fillStyle=col;x.textAlign='right';x.textBaseline='middle';x.fillText('نداء مصر',W-80-60,y+32);
+ if(example()){font(32,600);const w=x.measureText('مثال').width+56;x.fillStyle='#fff';x.beginPath();x.roundRect(80,y-2,w,64,32);x.fill();x.fillStyle='#0b57a4';x.textAlign='center';x.fillText('مثال',80+w/2,y+31)}}
+const blue=(H)=>{const g=x.createLinearGradient(W,0,0,H);g.addColorStop(0,'#2a84de');g.addColorStop(.55,'#0b57a4');g.addColorStop(1,'#083f78');return g};
+// كارت QR أبيض، أركانه وهوامشه ثابتة عشان الكاميرا تقراه
+function qr(l,t,s){const c=qrcode(0,'M');c.addData(S.u);c.make();const n=c.getModuleCount(),k=Math.max(1,Math.floor(s/(n+6))),o=(s-n*k)/2;
+ x.fillStyle='#fff';x.beginPath();x.roundRect(l,t,s,s,28);x.fill();x.fillStyle='#0b0b0f';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(c.isDark(i,j))x.fillRect(l+o+j*k,t+o+i*k,k,k)}
+const QS=()=>S.u?250:0;
+const when=()=>[S.d,S.p].filter(Boolean).join('، ');
+const VIEW={
+ vol(...a){VIEW.join(...a)},
+ join(H,top,bot,st){
+  x.fillStyle=blue(H);x.fillRect(0,0,W,H);
+  if(img)photo(0,0,W,H*(st?.82:.86));else drop(st?60:120,st?250:130,st?960:560,'rgb(255 255 255/.1)');
+  const V=S.t=='vol',Q=QS(),b=block([[S.n,st?56:48,600,'#fff',st?6:0,1],[V?(S.f?'أنا متطوعة':'أنا متطوع'):S.f?'أنا منضمة':'أنا منضم',st?190:160,700,'#fff',st?10:0,1],[V?'في تنظيم حملة التبرع بالدم':'لحملة التبرع بالدم',st?52:46,500,'#dbe9f8',4,1],[S.c,st?72:62,700,'#fff',10],[when(),st?46:42,500,'#dbe9f8',0]],W-80,W-160-(Q&&Q+30));
+  const y=H-bot-b.h;
+  if(img){let g=x.createLinearGradient(0,y-(st?260:170),0,y+b.h*.42);g.addColorStop(0,'rgb(9 70 134/0)');g.addColorStop(1,'rgb(9 70 134/.97)');x.fillStyle=g;x.fillRect(0,0,W,H);
+   g=x.createLinearGradient(0,0,0,top+200);g.addColorStop(0,'rgb(6 40 80/.6)');g.addColorStop(1,'rgb(6 40 80/0)');x.fillStyle=g;x.fillRect(0,0,W,top+200)}
+  b.draw(y);logo(top,'#fff');
+  if(Q)return qr(80,H-bot-Q,Q);
+  const h=st?230:200,l=80,t=y+(st?70:56);drop(l,t,h,'#cf1b36');x.strokeStyle='#fff';x.lineWidth=h*.065;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(l+h*.25,t+h*.64);x.lineTo(l+h*.36,t+h*.75);x.lineTo(l+h*.55,t+h*.52);x.stroke()},
+ org(H,top,bot,st){
+  x.fillStyle=blue(H);x.fillRect(0,0,W,H);logo(top,'#fff');
+  const Q=QS(),rows=[['اليوم',S.d],['المكان',S.p],['المنظّم',S.n]].filter(r=>r[1]),rh=st?100:84,ch=Math.max(rows.length&&rows.length*rh+36,Q&&Q+20);
+  const b=block([['تعالوا نتبرع بالدم',st?124:112,700,'#fff',st?8:0,1],[S.c,st?66:58,600,'#dbe9f8',st?36:22]],W-80,W-160);
+  const pt=top+(st?110:88),cy=H-bot-ch,ph=cy-b.h-pt-(st?36:20);
+  x.save();x.beginPath();x.roundRect(80,pt,W-160,ph,st?72:52);x.clip();
+  if(img)photo(80,pt,W-160,ph);else{x.fillStyle='rgb(255 255 255/.13)';x.fillRect(80,pt,W-160,ph);const h=ph*.66;drop(W/2-h*.393,pt+ph*.17,h,'#cf1b36','#fff')}
+  x.restore();b.draw(cy-b.h);
+  if(ch){x.fillStyle='#fff';x.beginPath();x.roundRect(80,cy,W-160,ch,st?48:38);x.fill();
+   rows.forEach(([k,v],i)=>{const y=cy+(ch-rows.length*rh)/2+rh*(i+.5);x.textBaseline='middle';font(st?38:32,500);x.fillStyle='#66666e';x.textAlign='right';x.fillText(k,W-124,y);
+    const L=lines(v,W-460-Q,st?46:38,600,1);font(L.size,600);x.fillStyle='#0b0b0f';x.fillText(L.out[0],W-300,y)});if(Q)qr(90,cy+(ch-Q)/2,Q)}},
+ done(H,top,bot,st){
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#e4eefa';x.beginPath();x.arc(W/2,st?H*.36:H*.3,st?760:640,0,7);x.fill();
+  logo(top,'#0b57a4',true);
+  const Q=QS(),b=block([['أنا اتبرعت',st?170:140,700,'#cf1b36',0,1],['الدور على مين؟',st?70:60,600,'#0b57a4',st?28:14,1],[[S.n,S.c].filter(Boolean).join('، '),st?50:44,500,'#3c3c43',0]],Q?W-80:W/2,W-160-(Q&&Q+30),Q?'right':'center');
+  const y=H-bot-b.h,t=top+(st?120:70),h=y-t-(st?40:16),k=h/28,l=W/2-11*k;
+  x.save();x.translate(l,t);x.scale(k,k);x.strokeStyle='#cf1b36';x.lineWidth=1.1;x.lineJoin='round';x.stroke(DROP);x.clip(DROP);x.fillStyle='#cf1b36';x.fillRect(0,0,22,28);
+  if(img){x.setTransform(1,0,0,1,0,0);photo(l+k,t,20*k,h)}
+  else{x.fillStyle='#fff';x.font=`700 9px ${F}`;x.textAlign='center';x.textBaseline='middle';x.fillText((S.n||'♥')[0],11,18)}
+  x.restore();b.draw(y);if(Q)qr(80,H-bot-Q,Q)}};
+let raf=0,enc=0;
+function draw(){cancelAnimationFrame(raf);blob=null;raf=requestAnimationFrame(()=>{
+ const st=S.size=='story',H=st?1920:1350;if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
+ x.setTransform(1,0,0,1,0,0);x.direction='rtl';x.clearRect(0,0,W,H);
+ VIEW[S.t](H,st?150:64,st?230:64,st); // هامش الاستوري فوق وتحت بيسيب مكان لأزرار التطبيقات
+ cv.setAttribute('aria-label','معاينة البوست: '+caption().split('\n')[0]);
+ clearTimeout(enc);enc=setTimeout(()=>cv.toBlob(b=>blob=b,'image/jpeg',.92),200)})}
+
+/* ---------- الواجهة ---------- */
+let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3500)};
+function seg(id,opts,cur,on){const el=$(id);if(!el.children.length)opts.forEach(([v])=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{on(v);ui()};el.append(b)});
+ opts.forEach(([v,t],i)=>{el.children[i].textContent=t;el.children[i].setAttribute('aria-pressed',v===cur);if(v===cur)el.style.setProperty('--i',i)})}
+const label=(id,ic,t)=>{$(id).innerHTML=IC[ic];if(t)$(id).append(t)};
+function ui(){
+ seg('tpl',Object.entries(T).map(([k,v])=>[k,S.f&&(k=='join'||k=='vol')?v+'ة':v]),S.t,v=>{S.t=v;S.k=0;S.typed=false});
+ seg('size',[['post','بوست'],['story','استوري']],S.size,v=>S.size=v);
+ seg('sex',[[false,'منضم / متطوع'],[true,'منضمة / متطوعة']],S.f,v=>S.f=v);
+ $('photo').lastChild.data=img?'غيّر الصورة':'صورتك';$('zoom').hidden=!img;
+ $('link').hidden=S.t!='org'||!canLink;
+ if(!S.typed)$('cap').value=caption();draw()}
+label('edit','create-outline','البيانات');label('photo','image-outline','صورتك');label('next','refresh-outline');label('share','logo-facebook','شارك على فيسبوك');label('link','people-outline','ابعت الدعوة لجروبك');
+$('photo0').insertAdjacentHTML('beforeend',IC['image-outline']);
+$('photo').onclick=$('photo0').onclick=()=>$('file').click();
+const steps=()=>{$('s-name').hidden=!!S.n;$('s-photo').hidden=!S.n};
+$('go').onclick=()=>{const v=$('name0').value.trim();if(!v)return $('name0').focus();S.n=v;keep();steps();ui()};
+$('name0').onkeydown=e=>{if(e.key=='Enter')$('go').click()};
+const keep=()=>{try{localStorage.setItem(KEY,S.n)}catch{}};
+$('skip').onclick=()=>{$('s-photo').hidden=true};
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();
+  // نسخة أصغر عشان السحب يفضل سلس مع صور الكاميرا الكبيرة
+  const k=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,im.naturalWidth*k);c.height=Math.max(1,im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  img=c;S.z=1;S.px=0;S.py=.3;$('zoom').value=1;$('s-photo').hidden=true;ui()}catch{toast('الصورة دي ما فتحتش، جرّب صورة تانية')}finally{URL.revokeObjectURL(u)}};
+$('zoom').oninput=e=>{S.z=+e.target.value;draw()};
+const clamp=v=>Math.max(-1,Math.min(1,v));let at=null;
+cv.onpointerdown=e=>{if(!img)return $('file').click();at=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!at||!box)return;const k=cv.width/cv.clientWidth;if(box.sx>1)S.px=clamp(S.px+(e.clientX-at[0])*k/box.sx);if(box.sy>1)S.py=clamp(S.py+(e.clientY-at[1])*k/box.sy);at=[e.clientX,e.clientY];draw()};
+cv.onpointerup=cv.onpointercancel=()=>at=null;
+$('cap').oninput=()=>S.typed=true;
+$('next').onclick=()=>{S.k++;S.typed=false;ui()};
+$('edit').onclick=()=>{for(const k of['n','c','d','p','u'])$('f-'+k).value=S[k];$('s-edit').hidden=false};
+$('s-edit').onsubmit=e=>{e.preventDefault();for(const k of['n','c','d','p'])S[k]=$('f-'+k).value.trim();S.c=S.c||EX;const u=$('f-u').value.trim();S.u=link(u);if(u&&!S.u)toast('الرابط مش مظبوط');S.typed=false;keep();$('s-edit').hidden=true;ui()};
+$('s-edit').onclick=e=>{if(e.target==$('s-edit'))$('s-edit').hidden=true};
+$('close').onclick=()=>$('s-out').hidden=true;
+// زر الرجوع في أندرويد: التطبيق بينادي الدالة دي، وبترجع false لو مفيش حاجة مفتوحة
+self.nidaaPostBack=()=>{for(const i of['s-out','s-edit'])if(!$(i).hidden){$(i).hidden=true;return true}return false};
+
+/* ---------- المشاركة ---------- */
+// فيسبوك هو الزرار الكبير، والباقي بالترتيب ده
+const APPS=[['instagram','إنستجرام','#c13584'],['whatsapp','واتساب','#128c4a'],['x','إكس','#0b0b0f'],['linkedin','لينكدإن','#0a66c2'],['any','تطبيق تاني','#66666e']];
+const framed=self!==top,canLink=/^https?:$/.test(location.protocol)&&!framed;
+function copy(s){const old=()=>{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok};
+ try{return navigator.clipboard.writeText(s).then(()=>true,old)}catch{return Promise.resolve(old())}}
+async function share(id,name){
+ const text=$('cap').value.trim();
+ if(self.NidaaShare){NidaaShare.share(id,cv.toDataURL('image/jpeg',.92).split(',')[1],text);return}
+ const copied=copy(text),b=blob||await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),file=new File([b],'nidaa-post.jpg',{type:'image/jpeg'});
+ if(!framed&&navigator.canShare?.({files:[file]})){
+  if(name)toast(`اختار ${name} من القائمة`);
+  try{await navigator.share({files:[file],text});return}catch(e){if(e.name=='AbortError')return}}
+ const ok=await copied;$('out').src=URL.createObjectURL(b);$('dl').href=$('out').src;$('dl').hidden=framed;
+ $('outp').textContent=(framed?'اضغط ضغطة طويلة على الصورة واحفظها. ':'')+(ok?`الكلام اتنسخ، الصقه في ${name||'البوست'}.`:'');$('s-out').hidden=false}
+$('share').onclick=()=>share('facebook','فيسبوك');
+for(const[id,name,col]of APPS){const b=document.createElement('button');b.type='button';b.style.background=col;b.setAttribute('aria-label',name);b.innerHTML=IC[id=='any'?'share-outline':'logo-'+id];b.onclick=()=>share(id,id=='any'?'':name);$('to').append(b)}
+// المنظّم يبعت رابط، وكل عضو يفتحه يلاقي بوست "أنا منضم" بنفس بيانات الحملة
+$('link').onclick=async()=>{const p=new URLSearchParams({t:'join',c:S.c});if(S.d)p.set('d',S.d);if(S.p)p.set('p',S.p);if(S.u)p.set('u',S.u);const url=location.href.split('#')[0]+'#'+p,text=`اعمل بوست "أنا منضم" لحملة ${S.c} بصورتك:`;
+ if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e.name=='AbortError')return}}
+ toast(await copy(text+'\n'+url)?'الرابط اتنسخ':'ما قدرناش ننسخ الرابط')};
+
+steps();ui();
+Promise.all([400,500,600,700].flatMap(w=>[document.fonts.load(`${w} 40px "IBM Plex Sans Arabic"`,'نداء'),document.fonts.load(`${w} 40px Inter`,'10')])).then(draw,draw);
+}
+</script>
+</body>
+</html>
