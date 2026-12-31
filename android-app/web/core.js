@@ -23,12 +23,12 @@ const MEAN=Object.fromEntries(TYPES.map((t,i)=>[t,SHARE[i]/4]));
 const STOCK={'O+':12,'A+':76,'B+':46,'AB+':20,'O-':3,'A-':7,'B-':5,'AB-':2};
 // رقم عشوائي مش مربوط باسم ولا موبايل
 const rid=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>'0123456789ABCDEFGHJKMNPQRSTVWXYZ'[b%32]).join('');
-const fresh=()=>({v:1,auth:false,off:0,ptl:[['أهلاً بيك في نداء',20]],rem:{},inv:rid(8),uid:rid(16),role:'donor',dt:'home',bt:'stock',sel:'O+',read:0,steps:[0,0,0,0,0],
- me:{name:'كريم حسن',phone:'01000000000',type:'O+',gov:'القاهرة',sex:'m',last:iso(Date.now()-120*DAY),avail:true,consent:true,org:'u1',hist:[120,232]
+const fresh=()=>({v:1,auth:false,off:0,ptl:[['أهلاً بيك في نداء',20]],rem:{},cop:[],amb:'',inv:rid(8),uid:rid(16),role:'donor',dt:'home',bt:'stock',sel:'O+',read:0,steps:[0,0,0,0,0],
+ me:{name:'محمد عبد الحميد',photo:NIDAA_ME,phone:'01000000000',type:'O+',gov:'القاهرة',sex:'m',last:iso(Date.now()-120*DAY),avail:true,consent:true,org:'u1',hist:[120,232]
    .map(d=>({d:iso(Date.now()-d*DAY),s:'reached'}))},
  stock:{...STOCK},ds:2,
  form:{type:'O+',units:4,urg:'24',gov:'القاهرة',scope:'region'},reqs:[],camps:[],live:[],org:null,guest:false,ct:'',given:{},reg:null,sheet:null,
- msgs:[{t:'أهلاً كريم، تسجيلك في نداء تم. هنكلمك بس لما فصيلتك تكون مطلوبة قريب منك.',ts:Date.now()-120*DAY}]});
+ msgs:[{t:'أهلاً محمد، تسجيلك في نداء تم. هنكلمك بس لما فصيلتك تكون مطلوبة قريب منك.',ts:Date.now()-120*DAY}]});
 const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
 /* ---------- حالة التطبيق ---------- */

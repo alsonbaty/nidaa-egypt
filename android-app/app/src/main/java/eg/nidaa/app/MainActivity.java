@@ -7,6 +7,7 @@ import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -17,7 +18,9 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
+import android.provider.ContactsContract;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -28,13 +31,15 @@ import android.webkit.WebViewClient;
 public class MainActivity extends Activity {
     private static final String PAGE = "file:///android_asset/index.html";
     private static final int ASK_LOCATION = 1;
-    private static final int PICK_FILE = 2;
+    private static final int PICK_FILE = 2, PICK_FRIEND = 3, ASK_CAMERA = 4;
     private static final long FRESH_MS = 30 * 60 * 1000L;
     private final Handler main = new Handler(Looper.getMainLooper());
     private WebView web;
     private LocationListener listener;
     private Boolean onFilm;
     private ValueCallback<Uri[]> picked;
+    private PermissionRequest camera;
+    private String inviteText;
     private boolean wantFine, askedFine;
 
     @Override
@@ -51,10 +56,30 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, String url) {
-                return !PAGE.equals(url);
+                return !url.startsWith("file:///android_asset/");
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            /** The page asks for the camera only to read a campaign's QR code. */
+            @Override
+            public void onPermissionRequest(PermissionRequest r) {
+                boolean videoOnly = r.getResources().length == 1 && PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r.getResources()[0]);
+                if (!videoOnly) {
+                    r.deny();
+                } else if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    r.grant(r.getResources());
+                } else {
+                    if (camera != null) camera.deny();
+                    camera = r;
+                    requestPermissions(new String[] {Manifest.permission.CAMERA}, ASK_CAMERA);
+                }
+            }
+
+            @Override
+            public void onPermissionRequestCanceled(PermissionRequest r) {
+                if (camera == r) camera = null;
+            }
+
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> done, FileChooserParams params) {
                 if (picked != null) picked.onReceiveValue(null);
@@ -70,6 +95,7 @@ public class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Bridge(), "NidaaNative");
+        web.addJavascriptInterface(new ShareBridge(this), "NidaaShare");
         setContentView(web);
         web.loadUrl(PAGE);
     }
@@ -101,6 +127,31 @@ public class MainActivity extends Activity {
                         send.setType("text/plain");
                     }
                     startActivity(Intent.createChooser(send, null));
+                }
+            });
+        }
+
+        /** Opens the organiser app, where ambassadors apply. False when it is not installed. */
+        @JavascriptInterface
+        public boolean organizer() {
+            Intent open = getPackageManager().getLaunchIntentForPackage("eg.nidaa.organizer");
+            if (open == null) return false;
+            startActivity(open);
+            return true;
+        }
+
+        /** Android's own contact picker: the app gets the one number the user taps, with no contacts permission. */
+        @JavascriptInterface
+        public void invite(final String text) {
+            main.post(new Runnable() {
+                @Override
+                public void run() {
+                    inviteText = text;
+                    try {
+                        startActivityForResult(new Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI), PICK_FRIEND);
+                    } catch (ActivityNotFoundException e) {
+                        share(text, false);
+                    }
                 }
             });
         }
@@ -145,9 +196,35 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int code, int result, Intent data) {
+        if (code == PICK_FRIEND && result == RESULT_OK && data != null && data.getData() != null) message(data.getData());
         if (code != PICK_FILE || picked == null) return;
         picked.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
         picked = null;
+    }
+
+    /** Opens WhatsApp, or SMS without it, on the one chosen number with the message written. The user presses send. */
+    private void message(Uri friend) {
+        String number = null;
+        try (Cursor c = getContentResolver().query(friend, new String[] {ContactsContract.CommonDataKinds.Phone.NUMBER}, null, null, null)) {
+            if (c != null && c.moveToFirst()) number = c.getString(0);
+        }
+        if (number == null) return;
+        String n = number.replaceAll("[^0-9+]", "");
+        String full = n.startsWith("+") ? n.substring(1) : n.startsWith("00") ? n.substring(2) : n.startsWith("0") ? "20" + n.substring(1) : n;
+        Uri chat = Uri.parse("https://wa.me/" + full + "?text=" + Uri.encode(inviteText));
+        for (String app : new String[] {"com.whatsapp", "com.whatsapp.w4b"}) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, chat).setPackage(app));
+                return;
+            } catch (ActivityNotFoundException e) {
+                // try the next one
+            }
+        }
+        try {
+            startActivity(new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + n)).putExtra("sms_body", inviteText));
+        } catch (ActivityNotFoundException e) {
+            // no messaging app on this device
+        }
     }
 
     private boolean granted() {
@@ -156,6 +233,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        if (code == ASK_CAMERA && camera != null) {
+            if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) camera.grant(camera.getResources());
+            else camera.deny();
+            camera = null;
+        }
         if (code != ASK_LOCATION) return;
         if (granted()) findLocation(wantFine);
         else sendLocation(null);

@@ -18,7 +18,11 @@ Alessa, T. (2022). Evaluation of the Wateen app in the blood-donation process in
 
 Appiah, B., Asamoah-Akuoko, L., Ahmed, M. K., Tancred, T., Dei-Adomakoh, Y., Singh, G., Reilly, C., Olayemi, E., Delaney, M., France, C. R., Benneh-Akwasi Kuma, A., Yawson, A. E., Telke, S., Asiedu-Danso, M., Dei, E. N., Adongo, P., & Bates, I. (2025). Efficacy of communication interventions for promoting blood donation in low- and middle-income countries: A systematic review. *Vox Sanguinis, 120*(5), 432–446. https://doi.org/10.1111/vox.13799
 
+Baert, S., & Vujić, S. (2018). Does it pay to care? Volunteering and employment opportunities. *Journal of Population Economics, 31*, 819–836. https://doi.org/10.1007/s00148-017-0682-8
+
 Brodsky, I. (2018, June 27). *H3: Uber's hexagonal hierarchical spatial index*. Uber Blog. https://www.uber.com/en/blog/h3/
+
+Bryant, J., Woolley, T., Sen Gupta, T., & Chell, K. (2024). Using competition for plasma donor recruitment and retention: An Australian university case study. *Vox Sanguinis, 119*(2), 155–165. https://doi.org/10.1111/vox.13582
 
 Carey, P. M., High, P. M., Schlumpf, K. S., Johnson, B. R., Mast, A. E., Rios, J. A., Simon, T. L., & Wilkinson, S. L. (2012). Donation return time at fixed and mobile donation sites. *Transfusion, 52*(1), 127–133. https://doi.org/10.1111/j.1537-2995.2011.03235.x
 
@@ -66,7 +70,17 @@ Kemp, S. (2026, November 5). *Digital 2027: Egypt*. DataReportal. https://datare
 
 Ministry of Health Malaysia. (2026). *data-darah-public: Blood donation data* [Data set]. GitHub. https://github.com/MoH-Malaysia/data-darah-public
 
+Parker, N., & Keeling, E. (2026, November 18). *Egypt: Personal Data Protection Law grace period ends, and full compliance is required (November 1, 2026)*. A&O Shearman. https://www.aoshearman.com/en/insights/ao-shearman-on-data/egypt-personal-data-protection-law-grace-period-ends-and-full-compliance-is-required
+
+Supabase. (n.d.-a). *Row level security*. https://supabase.com/docs/guides/database/postgres/row-level-security
+
+Supabase. (n.d.-b). *Storage buckets*. https://supabase.com/docs/guides/storage/buckets/fundamentals
+
+Supabase. (n.d.-c). *Security at Supabase*. https://supabase.com/security
+
 WhatsApp. (n.d.). *WhatsApp Business messaging policy*. https://business.whatsapp.com/policy
+
+Won, N. M. (2026, April 20). *Apply to start an AWS Student Builder Group on your campus*. AWS Builder Center. https://builder.aws.com/content/3CdWYQVnCvWSJ1tuASel5VuPIbW/apply-to-start-an-aws-student-builder-group-on-your-campus
 
 World Health Organization. (2012). *Blood donor selection: Guidelines on assessing donor suitability for blood donation*.
 
@@ -85,6 +99,8 @@ Yeh, I. (2008). *Blood Transfusion Service Center* [Data set]. UCI Machine Learn
 عبد العال، ش.، والنجار، إ. (2025، 7 ديسمبر). بعد تحقيق «تليجراف مصر» عن إجبار الأهالي على التبرع بالدم، الصحة العالمية ترد وتكشف أرقامًا صادمة. تليجراف مصر. [الرابط](https://www.egypttelegraph.com/article/202216/%D8%A8%D8%B9%D8%AF-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%AA%D9%84%D9%8A%D8%AC%D8%B1%D8%A7%D9%81-%D9%85%D8%B5%D8%B1-%D8%B9%D9%86-%D8%A5%D8%AC%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D9%87%D8%A7%D9%84%D9%8A)
 
 علي، س. ع. (2026، 1 مايو). «صحة النواب»: مصر تحتاج 4 ملايين كيس دم سنويًا.. وأزمة التبرع «ثقافة وليست تشريعًا». بصراحة الإخباري. [الرابط](https://besraha.com/256226)
+
+قانون رقم 151 لسنة 2020 بإصدار قانون حماية البيانات الشخصية. (2020). [الترجمة الإنجليزية واللائحة، Andersen Egypt](https://eg.andersen.com/wp-content/uploads/2026/02/Law-No.-151-of-2020.pdf)
 
 قانون رقم 8 لسنة 2021 بإصدار قانون تنظيم عمليات الدم وتجميع البلازما لتصنيع مشتقاتها وتصديرها. (2021). [الرابط](https://alberonsy.com/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D9%82%D9%85-%DB%B8-%D9%84%D8%B3%D9%86%D8%A9-%DB%B2%DB%B0%DB%B2%DB%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D9%82%D9%85-8-%D9%84%D8%B3%D9%86%D8%A9-%D9%A2%D9%A0/)
 

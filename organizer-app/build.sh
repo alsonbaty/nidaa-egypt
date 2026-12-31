@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ANDROID_JAR=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 : "${KEYSTORE:?}" "${KEYSTORE_PASS_FILE:?}"
-VERSION_NAME=${VERSION_NAME:-1.0.0} VERSION_CODE=${VERSION_CODE:-1} MIN=24 TARGET=34
+VERSION_NAME=${VERSION_NAME:-1.1.0} VERSION_CODE=${VERSION_CODE:-2} MIN=24 TARGET=34
 B=$(mktemp -d); trap 'rm -rf "$B"' EXIT; mkdir -p "$B/classes" dist
 aapt2 compile --dir res -o "$B/res.zip"
 aapt2 link -I "$ANDROID_JAR" --manifest AndroidManifest.xml -A web \

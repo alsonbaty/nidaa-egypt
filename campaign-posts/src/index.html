@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>بوستات حملات نداء</title>
-<meta name="claude:search" content="Arabic campaign post maker for Nidaa blood donation campaigns. Pick a photo and a template (joining, volunteering, organising, donated), get a feed post or story image with a ready editable caption, then share it. Blue iOS-style interface; also a poster generator or social media card maker.">
+<meta name="claude:search" content="Arabic campaign post maker for Nidaa blood donation campaigns. Pick a photo and a template (joining, volunteering, organising, nearby campaign, ready to donate, donated, ambassador, recruiting, points, certificate), get a feed post or story image with a ready editable caption, then share it. Blue iOS-style interface; also a poster generator or social media card maker.">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -28,6 +28,8 @@ header h1{font-size:28px;font-weight:700;line-height:1.3}
 .seg::before{content:"";position:absolute;inset-block:3px;inset-inline-start:3px;width:calc((100% - 6px)/var(--n));border-radius:19px;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.14);transform:translateX(calc(var(--i)*-100%));transition:transform .38s var(--spring)}
 .seg button{position:relative;min-height:44px;font-size:15px;font-weight:500}.seg [aria-pressed=true]{font-weight:600;color:var(--blue)}
 .row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:22px;background:var(--fill);font-size:15px;font-weight:500}.chips [aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
 .soft{background:var(--tint)}
 #zoom{width:100%;accent-color:var(--blue);height:28px;margin:0}
 .cap{background:var(--bg);border-radius:20px;padding:4px 14px 4px 4px;display:flex;align-items:center}
@@ -50,6 +52,7 @@ header h1{font-size:28px;font-weight:700;line-height:1.3}
 .scrim{position:absolute;inset:0;z-index:10;background:rgb(0 0 0/.32);display:flex;align-items:flex-end;padding:8px}
 .sheet{background:var(--bg);border-radius:36px;width:100%;max-height:100%;overflow-y:auto;padding:20px 16px 16px;display:grid;gap:12px}
 .sheet h2{font-size:20px;text-align:center}.f{display:grid;gap:4px;font-size:15px;color:var(--mut)}.f input{color:var(--ink);font-size:17px}
+.cv{background:#fff;border-radius:20px;padding:12px 16px 6px}.cv b{display:block;font-weight:600}.cv div{white-space:pre-line;font-size:15px;margin-top:4px}.cv button{min-height:44px;color:var(--blue);font-weight:600;display:flex;gap:6px;align-items:center}
 .sheet img{max-width:100%;max-height:46vh;margin:auto;border-radius:18px;display:block}.sheet p{text-align:center;color:var(--mut);font-size:15px}
 #toast{position:absolute;z-index:20;top:64px;inset-inline:16px;margin:auto;width:fit-content;background:#0b0b0f;color:#fff;border-radius:22px;padding:10px 18px;font-size:15px}
 #toast:empty{display:none}
@@ -62,12 +65,13 @@ header h1{font-size:28px;font-weight:700;line-height:1.3}
   <header><h1>بوستك جاهز</h1><button class="pill" id="edit" type="button"></button></header>
   <div id="stage"><canvas id="cv" role="img"></canvas></div>
   <div id="ctl">
-    <div class="seg" id="tpl" style="--n:4;--i:0" role="group" aria-label="التمبلت"></div>
+    <div class="chips" id="tpl" role="group" aria-label="التمبلت"></div>
     <div class="row"><div class="seg" id="size" style="--n:2;--i:0" role="group" aria-label="المقاس"></div><button class="pill soft" id="photo" type="button"></button></div>
     <input id="zoom" type="range" min="1" max="3" step=".01" value="1" aria-label="تكبير الصورة" hidden>
     <div class="cap"><textarea id="cap" aria-label="الكلام اللي مع البوست"></textarea><button id="next" type="button" aria-label="كلام تاني"></button></div>
     <button class="btn" id="share" type="button"></button>
     <div class="to" id="to" role="group" aria-label="شارك على"></div>
+    <button class="btn s" id="cv-b" type="button" hidden></button>
     <button class="btn s" id="link" type="button" hidden></button>
   </div>
   <section class="step" id="s-name" hidden><h2>اسمك إيه؟</h2><input id="name0" autocomplete="name" maxlength="40" aria-label="اسمك" enterkeyhint="next"><button class="btn" id="go" type="button">كمّل</button></section>
@@ -81,24 +85,31 @@ header h1{font-size:28px;font-weight:700;line-height:1.3}
     <label class="f">رابط الحملة<input id="f-u" type="text" inputmode="url" dir="auto" maxlength="300" placeholder="رابط الإيفنت أو التسجيل، وهيظهر QR"></label>
     <div class="seg" id="sex" style="--n:2;--i:0" role="group" aria-label="الصيغة"></div>
     <button class="btn">تمام</button></form></div>
+  <div class="scrim" id="s-cv" hidden><div class="sheet" role="dialog" aria-label="اكتبها في السي في"><h2>اكتبها في السي في</h2><p id="cvp"></p><div id="cvl" style="display:grid;gap:12px"></div><button class="btn" id="cvx" type="button">تمام</button></div></div>
   <div class="scrim" id="s-out" hidden><div class="sheet" role="dialog" aria-label="صورتك جاهزة"><h2>صورتك جاهزة</h2><img id="out" alt="البوست"><p id="outp"></p><a class="btn" id="dl" download="nidaa-post.jpg">نزّل الصورة</a><button class="btn s" id="close" type="button">رجوع</button></div></div>
   <div id="toast" role="status" aria-live="polite"></div>
   <input class="vh" id="file" type="file" accept="image/*" tabindex="-1" aria-hidden="true">
 </div>
 <script>
 /*QR*/
+/*TITLES*/
 {
 const IC=/*ICONS*/{},$=i=>document.getElementById(i);
-/* ---------- البيانات: من رابط التطبيق (#t=&n=&c=&p=&d=&u=&g=) أو من المستخدم ---------- */
+/* ---------- البيانات: من رابط التطبيق (#t=&n=&c=&p=&d=&u=&g=&r=&s=&h=&k=&a=&i=) أو من المستخدم ---------- */
 const EX='جامعة تجريبية'; // مثال للعرض بس، ومن غير لوجو. بيتعلّم عليه "مثال" في الصورة والكلام
 const q=new URLSearchParams(location.hash.slice(1)),KEY='nidaa-post-name';
 let saved='';try{saved=localStorage.getItem(KEY)||''}catch{}
-const T={join:'منضم',vol:'متطوع',org:'بننظّم',done:'اتبرعت'},cut=(k,n)=>(q.get(k)||'').trim().slice(0,n);
+const T={join:'منضم',camp:'حملة قريبة',ready:'جاهز أتبرع',done:'اتبرعت',vol:'متطوع',org:'بننظّم',amb:'لقبي',rec:'انضموا لينا',pts:'نقاطي',cert:'شهادتي'},cut=(k,n)=>(q.get(k)||'').trim().slice(0,n);
 // رابط الحملة: http أو https بس
 function link(s){if(!s)return'';try{const u=new URL(/^[a-z]+:/i.test(s)?s:'https:'+'//'+s);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:''}catch{return''}}
-const S={t:T[q.get('t')]?q.get('t'):'join',size:'post',n:cut('n',40)||saved,c:cut('c',70)||EX,p:cut('p',60),d:cut('d',50),u:link(cut('u',300)),f:q.get('g')=='f',k:0,typed:false,z:1,px:0,py:0};
+const num=k=>Math.max(0,Math.min(99999,Math.round(+q.get(k)*10)/10||0));
+const S={t:T[q.get('t')]?q.get('t'):'join',size:'post',n:cut('n',40)||saved,c:cut('c',70)||EX,p:cut('p',60),d:cut('d',50),u:link(cut('u',300)),f:q.get('g')=='f',r:NIDAA_ROLES[q.get('r')]?q.get('r'):'ambassador',s:num('s'),h:num('h'),ks:num('k'),a:num('a'),i:cut('i',24).replace(/[^\w-]/g,''),k:0,typed:false,z:1,px:0,py:0};
 let img=null,blob=null,box=null;
-const example=()=>S.c==EX&&!q.get('c');
+const example=()=>S.c==EX&&!q.get('c')&&S.t!='ready'&&S.t!='pts';
+// اللقب والنقط والشهادة أرقامهم من السجل بس. من غيره بتتعلّم "نموذج"، والشهادة لازم لها رقم صادر من السيرفر
+const model=()=>S.t=='amb'?!NIDAA_ROLES[q.get('r')]:S.t=='pts'?!S.s:S.t=='cert'&&!(S.i&&NIDAA_ROLES[q.get('r')]);
+if(!S.s)S.sv=120;else S.sv=S.s;const noNum=!(S.h||S.ks||S.a),N=()=>noNum&&model()?{h:12,k:2,a:46}:{h:S.h,k:S.ks,a:S.a};
+const role=()=>NIDAA_ROLES[S.r][S.f?'f':'m'],com=()=>/^كوميونيتي/.test(S.c)?S.c:'كوميونيتي '+S.c,pl=n=>n%100>2&&n%100<11?'نقاط':'نقطة';
 
 /* ---------- الكلام الجاهز، وكله يتعدّل قبل المشاركة ---------- */
 const CAPS={
@@ -113,9 +124,20 @@ const CAPS={
   (c,w)=>`بدل ما حد يدوّر على دم وقت الطوارئ، تعالوا نجهّزه من دلوقتي. حملة ${c}${w}.`],
  done:[c=>`اتبرعت بالدم في حملة ${c}. الدور على مين؟`,
   c=>`عملتها، واتبرعت بالدم في ${c}. المرة الجاية نروح سوا.`,
-  c=>`اتبرعت في حملة ${c}. لو كنتوا بتأجلوها، يلا المرة الجاية معايا.`]};
+  c=>`اتبرعت في حملة ${c}. لو كنتوا بتأجلوها، يلا المرة الجاية معايا.`],
+ camp:[(c,w)=>`في حملة تبرع بالدم في ${c}${w}. اللي قريب يعدّي عليهم.`,
+  (c,w)=>`شاركوا البوست ده، يمكن يوصل لحد يقدر يتبرع. الحملة في ${c}${w}.`],
+ ready:[()=>`${S.f?'جاهزة':'جاهز'} أتبرع بالدم. لو في حملة قريبة، نادوني.`,()=>`حالتي النهارده: ${S.f?'جاهزة':'جاهز'} أتبرع. مين معايا؟`],
+ amb:[()=>`بقيت ${role()} في ${com()}. نداء عمره ما هيتكون إلا بالكوميونيتيز، تعالوا نكبّرها سوا.`,
+  ()=>`بدأت دور تطوعي جديد: ${role()} في ${com()}. اللي عايز ينضم يكتب لي.`],
+ rec:[()=>'نداء فرصة. تنظّموا حملات، وتقودوا فريق، وتكتبوا ده في السي في. لو ما مسكتوهاش إنتم، غيركم هيمسكها.',
+  ()=>`بتقدّموا على شغل أو ماستر؟ احكوا إزاي أفدتوا مجتمعكم. ابدأوا من ${com()}.`,
+  ()=>`هدفنا نداء يغطي مصر كلها خلال سنة، والبداية من الكوميونيتيز. ${com()} مستنياكم.`,
+  ()=>'كل حاجة ديجيتال، من غير ورقة وقلم. إنتم عليكم الناس، والباقي على نداء. التطوع مفتوح.'],
+ pts:[()=>`رصيدي في نداء وصل ${S.sv} ${pl(S.sv)} من الحضور والتطوع. مين يسبقني؟`,()=>`${S.sv} ${pl(S.sv)} في نداء، وكل واحدة منهم وراها حضور أو تطوع. ولسه بكمّل.`],
+ cert:[()=>`استلمت شهادة تقدير من نداء مصر عن تطوعي في ${com()}. شكراً لكل اللي شارك.`,()=>`شهادة تقدير عن دوري التطوعي: ${role()}. اتعلمت كتير من ${com()}.`]};
 const caption=()=>{const a=CAPS[S.t],d=S.d.replace(/^يوم\s+/,'');
- return a[S.k%a.length](S.c,(d?` يوم ${d}`:'')+(S.p?`، ${S.p}`:''),S.f?'منضمة':'منضم',S.f?'متطوعة':'متطوع')+(S.u?`\nالتفاصيل: ${S.u}`:'')+'\n#نداء_مصر #تبرع_بالدم'+(example()?'\n(بوست تجريبي)':'')};
+ return a[S.k%a.length](S.c,(d?` يوم ${d}`:'')+(S.p?`، ${S.p}`:''),S.f?'منضمة':'منضم',S.f?'متطوعة':'متطوع')+(S.u?`\nالتفاصيل: ${S.u}`:'')+'\n#نداء_مصر #تبرع_بالدم'+(example()||model()?'\n(بوست تجريبي)':'')};
 
 /* ---------- الرسم ---------- */
 const cv=$('cv'),x=cv.getContext('2d'),W=1080,F='Inter,"IBM Plex Sans Arabic",Tahoma,sans-serif';
@@ -133,7 +155,7 @@ function block(items,right,max,align){const m=items.filter(i=>i[0]).map(([s,z,w,
 function photo(l,t,w,h){const s=Math.max(w/img.width,h/img.height)*S.z,sx=(img.width*s-w)/2,sy=(img.height*s-h)/2;box={sx,sy};
  x.drawImage(img,l-sx+S.px*sx,t-sy+S.py*sy,img.width*s,img.height*s)}
 function logo(y,col,dark){drop(W-80-44,y,56,dark?'#cf1b36':'#fff',dark?'#fff':'#cf1b36');font(42,700);x.fillStyle=col;x.textAlign='right';x.textBaseline='middle';x.fillText('نداء مصر',W-80-60,y+32);
- if(example()){font(32,600);const w=x.measureText('مثال').width+56;x.fillStyle='#fff';x.beginPath();x.roundRect(80,y-2,w,64,32);x.fill();x.fillStyle='#0b57a4';x.textAlign='center';x.fillText('مثال',80+w/2,y+31)}}
+ const tag=model()?'نموذج':example()?'مثال':'';if(tag){font(32,600);const w=x.measureText(tag).width+56;x.fillStyle='#fff';x.beginPath();x.roundRect(80,y-2,w,64,32);x.fill();x.fillStyle='#0b57a4';x.textAlign='center';x.fillText(tag,80+w/2,y+31)}}
 const blue=(H)=>{const g=x.createLinearGradient(W,0,0,H);g.addColorStop(0,'#2a84de');g.addColorStop(.55,'#0b57a4');g.addColorStop(1,'#083f78');return g};
 // كارت QR أبيض، أركانه وهوامشه ثابتة عشان الكاميرا تقراه
 function qr(l,t,s){const c=qrcode(0,'M');c.addData(S.u);c.make();const n=c.getModuleCount(),k=Math.max(1,Math.floor(s/(n+6))),o=(s-n*k)/2;
@@ -141,11 +163,11 @@ function qr(l,t,s){const c=qrcode(0,'M');c.addData(S.u);c.make();const n=c.getMo
 const QS=()=>S.u?250:0;
 const when=()=>[S.d,S.p].filter(Boolean).join('، ');
 const VIEW={
- vol(...a){VIEW.join(...a)},
+ vol(...a){VIEW.join(...a)},ready(...a){VIEW.join(...a)},amb(...a){VIEW.join(...a)},camp(...a){VIEW.org(...a)},
  join(H,top,bot,st){
   x.fillStyle=blue(H);x.fillRect(0,0,W,H);
   if(img)photo(0,0,W,H*(st?.82:.86));else drop(st?60:120,st?250:130,st?960:560,'rgb(255 255 255/.1)');
-  const V=S.t=='vol',Q=QS(),b=block([[S.n,st?56:48,600,'#fff',st?6:0,1],[V?(S.f?'أنا متطوعة':'أنا متطوع'):S.f?'أنا منضمة':'أنا منضم',st?190:160,700,'#fff',st?10:0,1],[V?'في تنظيم حملة التبرع بالدم':'لحملة التبرع بالدم',st?52:46,500,'#dbe9f8',4,1],[S.c,st?72:62,700,'#fff',10],[when(),st?46:42,500,'#dbe9f8',0]],W-80,W-160-(Q&&Q+30));
+  const f=S.f,[hd,sub,c]={join:[f?'أنا منضمة':'أنا منضم','لحملة التبرع بالدم',S.c],vol:[f?'أنا متطوعة':'أنا متطوع','في تنظيم حملة التبرع بالدم',S.c],ready:[f?'جاهزة أتبرع':'جاهز أتبرع','لو في حملة قريبة، نادوني',''],amb:['أنا '+role(),f?'متطوعة في نداء مصر':'متطوع في نداء مصر',com()]}[S.t],Q=QS(),b=block([[S.n,st?56:48,600,'#fff',st?6:0,1],[hd,S.t=='amb'&&!Q?lines(hd,W-160-230,st?190:160,700,1).size:st?190:160,700,'#fff',st?10:0,1],[sub,st?52:46,500,'#dbe9f8',4,1],[c,st?72:62,700,'#fff',10],[S.t=='amb'||S.t=='ready'?'':when(),st?46:42,500,'#dbe9f8',0]],W-80,W-160-(Q&&Q+30));
   const y=H-bot-b.h;
   if(img){let g=x.createLinearGradient(0,y-(st?260:170),0,y+b.h*.42);g.addColorStop(0,'rgb(9 70 134/0)');g.addColorStop(1,'rgb(9 70 134/.97)');x.fillStyle=g;x.fillRect(0,0,W,H);
    g=x.createLinearGradient(0,0,0,top+200);g.addColorStop(0,'rgb(6 40 80/.6)');g.addColorStop(1,'rgb(6 40 80/0)');x.fillStyle=g;x.fillRect(0,0,W,top+200)}
@@ -154,8 +176,8 @@ const VIEW={
   const h=st?230:200,l=80,t=y+(st?70:56);drop(l,t,h,'#cf1b36');x.strokeStyle='#fff';x.lineWidth=h*.065;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(l+h*.25,t+h*.64);x.lineTo(l+h*.36,t+h*.75);x.lineTo(l+h*.55,t+h*.52);x.stroke()},
  org(H,top,bot,st){
   x.fillStyle=blue(H);x.fillRect(0,0,W,H);logo(top,'#fff');
-  const Q=QS(),rows=[['اليوم',S.d],['المكان',S.p],['المنظّم',S.n]].filter(r=>r[1]),rh=st?100:84,ch=Math.max(rows.length&&rows.length*rh+36,Q&&Q+20);
-  const b=block([['تعالوا نتبرع بالدم',st?124:112,700,'#fff',st?8:0,1],[S.c,st?66:58,600,'#dbe9f8',st?36:22]],W-80,W-160);
+  const Q=QS(),rows=[['اليوم',S.d],['المكان',S.p],['المنظّم',S.t=='camp'?'':S.n]].filter(r=>r[1]),rh=st?100:84,ch=Math.max(rows.length&&rows.length*rh+36,Q&&Q+20);
+  const b=block([[S.t=='camp'?'في حملة تبرع قريبة':'تعالوا نتبرع بالدم',st?124:112,700,'#fff',12,1],[S.c,st?66:58,600,'#dbe9f8',st?36:22]],W-80,W-160);
   const pt=top+(st?110:88),cy=H-bot-ch,ph=cy-b.h-pt-(st?36:20);
   x.save();x.beginPath();x.roundRect(80,pt,W-160,ph,st?72:52);x.clip();
   if(img)photo(80,pt,W-160,ph);else{x.fillStyle='rgb(255 255 255/.13)';x.fillRect(80,pt,W-160,ph);const h=ph*.66;drop(W/2-h*.393,pt+ph*.17,h,'#cf1b36','#fff')}
@@ -171,11 +193,42 @@ const VIEW={
   x.save();x.translate(l,t);x.scale(k,k);x.strokeStyle='#cf1b36';x.lineWidth=1.1;x.lineJoin='round';x.stroke(DROP);x.clip(DROP);x.fillStyle='#cf1b36';x.fillRect(0,0,22,28);
   if(img){x.setTransform(1,0,0,1,0,0);photo(l+k,t,20*k,h)}
   else{x.fillStyle='#fff';x.font=`700 9px ${F}`;x.textAlign='center';x.textBaseline='middle';x.fillText((S.n||'♥')[0],11,18)}
-  x.restore();b.draw(y);if(Q)qr(80,H-bot-Q,Q)}};
+  x.restore();b.draw(y);if(Q)qr(80,H-bot-Q,Q)},
+ rec(H,top,bot,st){
+  const g=x.createLinearGradient(W,0,0,H);g.addColorStop(0,'#e23a52');g.addColorStop(.6,'#cf1b36');g.addColorStop(1,'#9e0f26');x.fillStyle=g;x.fillRect(0,0,W,H);
+  drop(st?-260:-230,st?420:150,st?1500:1180,'rgb(255 255 255/.07)');logo(top,'#fff');
+  const Q=QS(),R=['تنظّم حملات','تقود فريق','تكتبها في السي في'],rh=st?96:80,ch=R.length*rh+36,cy=H-bot-ch;
+  const b=block([['الفرصة دي ليك',st?170:150,700,'#fff',14,1],['لو ما مسكتهاش إنت، غيرك هيمسكها',st?58:52,600,'#fff',st?26:16,2],[com(),st?46:42,500,'#ffe3e7',st?40:26]],W-80,W-160),y=cy-b.h;
+  const t=top+(st?120:84),d=y-t-(st?40:14);round(W-80-d,t,d);b.draw(y);
+  x.fillStyle='#fff';x.beginPath();x.roundRect(80,cy,W-160,ch,st?48:40);x.fill();x.textBaseline='middle';
+  R.forEach((v,i)=>{const yy=cy+18+rh*(i+.5);x.strokeStyle='#cf1b36';x.lineWidth=8;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(W-150,yy);x.lineTo(W-138,yy+13);x.lineTo(W-114,yy-13);x.stroke();font(st?44:40,600);x.fillStyle='#0b0b0f';x.textAlign='right';x.fillText(v,W-184,yy)});
+  if(Q)qr(90,cy+(ch-Q)/2,Q)},
+ pts(H,top,bot,st){
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#e4eefa';x.fillRect(0,0,W,H*.5);logo(top,'#0b57a4',true);
+  const Q=QS(),b=block([['من الحضور والتطوع في نداء',st?58:50,600,'#0b57a4',st?16:8,1],[S.n,st?56:48,600,'#0b0b0f',0,1]],Q?W-80:W/2,W-160-(Q&&Q+30),Q?'right':'center'),y=H-bot-Math.max(b.h,Q);
+  const t=top+(st?150:100),d=Math.min(y-t-(st?60:36),W-200),cx=W/2,cy=t+d/2,g=x.createLinearGradient(cx+d/2,t,cx-d/2,t+d);g.addColorStop(0,'#2a84de');g.addColorStop(1,'#0b57a4');
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,d/2,0,7);x.fill();x.strokeStyle='#cf1b36';x.lineWidth=26;x.beginPath();x.arc(cx,cy,d/2-34,-2.2,1.4);x.lineCap='round';x.stroke();
+  const L=lines(String(S.sv),d*.66,d*.4,700,1);font(L.size,700);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(L.out[0],cx,cy-d*.04);font(d*.1,600);x.fillText(pl(S.sv),cx,cy+d*.22);
+  if(img){const s=d*.3;round(cx+d*.26,t+d*.7,s)}
+  b.draw(y);if(Q)qr(80,H-bot-Q,Q)},
+ cert(H){const W=1600,Q=S.i&&S.u?180:0,f=S.f,n=N();
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);let g=x.createLinearGradient(W,0,0,0);g.addColorStop(0,'#2a84de');g.addColorStop(1,'#0b57a4');x.fillStyle=g;x.fillRect(0,0,W,210);
+  drop(W-140,46,72,'#fff','#cf1b36');font(46,700);x.fillStyle='#fff';x.textAlign='right';x.textBaseline='middle';x.fillText('نداء مصر',W-160,86);
+  if(model()){font(36,600);x.fillStyle='#fff';x.beginPath();x.roundRect(80,52,190,70,35);x.fill();x.fillStyle='#0b57a4';x.textAlign='center';x.fillText('نموذج',175,87)}
+  const d=250;x.fillStyle='#fff';x.beginPath();x.arc(W/2,190,d/2+12,0,7);x.fill();round(W/2-d/2,190-d/2,d);
+  const T=[[n.h,'ساعة تطوع'],[n.k,'حملات'],[n.a,'متبرع تم استقباله']].filter(a=>a[0]);
+  const b=block([['شهادة تقدير',84,700,'#0b0b0f',0,1],['يشهد فريق نداء مصر أن',34,500,'#66666e',0,1],[S.n||'الاسم',86,700,'#0b57a4',4,1],[`${f?'شاركت متطوعة':'شارك متطوعًا'} بصفة ${role()}`,44,600,'#0b0b0f',0,1],[com()+(S.d?`، ${S.d}`:''),36,500,'#3c3c43',0,1]],W/2,W-260,'center');b.draw(T.length?338:400);
+  const tw=330,gap=36,l0=(W-T.length*tw-(T.length-1)*gap)/2;T.forEach(([v,k],i)=>{const l=W-l0-tw-i*(tw+gap);x.fillStyle='#e4eefa';x.beginPath();x.roundRect(l,784,tw,166,36);x.fill();font(74,700);x.fillStyle='#0b57a4';x.textAlign='center';x.fillText(v,l+tw/2,845);font(30,500);x.fillStyle='#3c3c43';x.fillText(k,l+tw/2,912)});
+  font(27,500);x.fillStyle='#66666e';x.textAlign='center';x.fillText('صادرة عن مبادرة نداء مصر التطوعية، وليست من جهة حكومية أو جامعة',W/2,1012);
+  font(27,600);x.fillText(model()?'نموذج للعرض، بلا رقم':`رقم الشهادة \u2066${S.i}\u2069`,W/2,1062);
+  if(Q)qr(50,H-Q-50,Q)}};
+// صورة في دايرة، ومن غير صورة أول حرف من الاسم
+function round(l,t,d){x.save();x.beginPath();x.arc(l+d/2,t+d/2,d/2,0,7);x.closePath();x.fillStyle='#0b57a4';x.fill();x.lineWidth=d*.05;x.strokeStyle='#fff';x.stroke();x.clip();
+ if(img)photo(l,t,d,d);else{font(d*.46,700);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText((S.n||'ن')[0],l+d/2,t+d/2)}x.restore()}
 let raf=0,enc=0;
 function draw(){cancelAnimationFrame(raf);blob=null;raf=requestAnimationFrame(()=>{
- const st=S.size=='story',H=st?1920:1350;if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
- x.setTransform(1,0,0,1,0,0);x.direction='rtl';x.clearRect(0,0,W,H);
+ const ce=S.t=='cert',st=S.size=='story'&&!ce,H=ce?1131:st?1920:1350,w=ce?1600:W;if(cv.width!=w||cv.height!=H){cv.width=w;cv.height=H}
+ x.setTransform(1,0,0,1,0,0);x.direction='rtl';x.clearRect(0,0,w,H);
  VIEW[S.t](H,st?150:64,st?230:64,st); // هامش الاستوري فوق وتحت بيسيب مكان لأزرار التطبيقات
  cv.setAttribute('aria-label','معاينة البوست: '+caption().split('\n')[0]);
  clearTimeout(enc);enc=setTimeout(()=>cv.toBlob(b=>blob=b,'image/jpeg',.92),200)})}
@@ -185,14 +238,16 @@ let tt;const toast=s=>{$('toast').textContent=s;clearTimeout(tt);tt=setTimeout((
 function seg(id,opts,cur,on){const el=$(id);if(!el.children.length)opts.forEach(([v])=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{on(v);ui()};el.append(b)});
  opts.forEach(([v,t],i)=>{el.children[i].textContent=t;el.children[i].setAttribute('aria-pressed',v===cur);if(v===cur)el.style.setProperty('--i',i)})}
 const label=(id,ic,t)=>{$(id).innerHTML=IC[ic];if(t)$(id).append(t)};
+// التطبيق بيبعت t، فاللقب والنقط والشهادة يظهروا بس لو بعت أرقامهم
+const TABS=Object.keys(T).filter(k=>!q.get('t')||k==S.t||({amb:q.get('r'),pts:S.s,cert:S.i&&q.get('r')}[k]??true));
 function ui(){
- seg('tpl',Object.entries(T).map(([k,v])=>[k,S.f&&(k=='join'||k=='vol')?v+'ة':v]),S.t,v=>{S.t=v;S.k=0;S.typed=false});
+ seg('tpl',TABS.map(k=>[k,S.f&&(k=='join'||k=='vol')?T[k]+'ة':S.f&&k=='ready'?'جاهزة أتبرع':T[k]]),S.t,v=>{S.t=v;S.k=0;S.typed=false});
  seg('size',[['post','بوست'],['story','استوري']],S.size,v=>S.size=v);
  seg('sex',[[false,'منضم / متطوع'],[true,'منضمة / متطوعة']],S.f,v=>S.f=v);
- $('photo').lastChild.data=img?'غيّر الصورة':'صورتك';$('zoom').hidden=!img;
- $('link').hidden=S.t!='org'||!canLink;
+ $('tpl').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});$('photo').lastChild.data=img?'غيّر الصورة':'صورتك';$('zoom').hidden=!img;
+ $('size').hidden=S.t=='cert';$('link').hidden=S.t!='org'||!canLink;$('cv-b').hidden=S.t!='amb'&&S.t!='cert';
  if(!S.typed)$('cap').value=caption();draw()}
-label('edit','create-outline','البيانات');label('photo','image-outline','صورتك');label('next','refresh-outline');label('share','logo-facebook','شارك على فيسبوك');label('link','people-outline','ابعت الدعوة لجروبك');
+label('edit','create-outline','البيانات');label('photo','image-outline','صورتك');label('next','refresh-outline');label('share','logo-facebook','شارك على فيسبوك');label('cv-b','ribbon-outline','اكتبها في السي في');label('link','people-outline','ابعت الدعوة لجروبك');
 $('photo0').insertAdjacentHTML('beforeend',IC['image-outline']);
 $('photo').onclick=$('photo0').onclick=()=>$('file').click();
 const steps=()=>{$('s-name').hidden=!!S.n;$('s-photo').hidden=!S.n};
@@ -215,9 +270,13 @@ $('next').onclick=()=>{S.k++;S.typed=false;ui()};
 $('edit').onclick=()=>{for(const k of['n','c','d','p','u'])$('f-'+k).value=S[k];$('s-edit').hidden=false};
 $('s-edit').onsubmit=e=>{e.preventDefault();for(const k of['n','c','d','p'])S[k]=$('f-'+k).value.trim();S.c=S.c||EX;const u=$('f-u').value.trim();S.u=link(u);if(u&&!S.u)toast('الرابط مش مظبوط');S.typed=false;keep();$('s-edit').hidden=true;ui()};
 $('s-edit').onclick=e=>{if(e.target==$('s-edit'))$('s-edit').hidden=true};
+$('cv-b').onclick=()=>{const n=N();$('cvp').textContent=model()?'الأرقام هنا نموذج. اكتب أرقامك الحقيقية بس.':'اكتب اللي عملته فعلًا بس.';$('cvl').textContent='';
+ for(const[h,t]of nidaaCv({role:S.r,f:S.f,c:com().replace(/^كوميونيتي/,'مجتمع'),d:S.d,...n})){const d=document.createElement('div'),b=document.createElement('b'),p=document.createElement('div'),k=document.createElement('button');d.className='cv';b.textContent=h;p.textContent=t;k.type='button';k.innerHTML=IC['copy-outline'];k.append('انسخ');k.onclick=async()=>toast(await copy(t)?'اتنسخ':'ما قدرناش ننسخه');d.append(b,p,k);$('cvl').append(d)}
+ $('s-cv').hidden=false};
+$('cvx').onclick=()=>$('s-cv').hidden=true;$('s-cv').onclick=e=>{if(e.target==$('s-cv'))$('s-cv').hidden=true};
 $('close').onclick=()=>$('s-out').hidden=true;
 // زر الرجوع في أندرويد: التطبيق بينادي الدالة دي، وبترجع false لو مفيش حاجة مفتوحة
-self.nidaaPostBack=()=>{for(const i of['s-out','s-edit'])if(!$(i).hidden){$(i).hidden=true;return true}return false};
+self.nidaaPostBack=()=>{for(const i of['s-out','s-cv','s-edit'])if(!$(i).hidden){$(i).hidden=true;return true}return false};
 
 /* ---------- المشاركة ---------- */
 // فيسبوك هو الزرار الكبير، والباقي بالترتيب ده

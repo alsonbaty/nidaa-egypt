@@ -18,11 +18,14 @@ const model = `const NIDAA_MODEL=(()=>{\n${body}\n})();\nconst NIDAA_CENTERS=${J
 const icons = Object.fromEntries(readdirSync(new URL('icons/', web)).filter(f => f.endsWith('.svg')).map(f => [f.slice(0, -4), read('icons/' + f).replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '').replace(/<metadata>[\s\S]*?<\/metadata>/g, '')]));
 const put = (s, tag, text) => { if (s.split(tag).length !== 2) throw new Error('missing ' + tag); return s.replace(tag, () => text); };
 let html = read('index.html');
-for (const [tag, text] of [['/*CSS*/', read('style.css')], ['/*CORE*/', read('core.js')], ['/*UI*/', `const NIDAA_ICONS=${JSON.stringify(icons)};const NIDAA_MAP=${read('model/map.json')};const NIDAA_POSTER='data:image/jpeg;base64,${readFileSync(new URL('media/poster.jpg', web)).toString('base64')}';\n${read('ui.js').replace('/*MAP*/',()=>read('map.js'))}`]]) html = put(html, tag, text);
+for (const [tag, text] of [['/*CSS*/', read('style.css')], ['/*CORE*/', `const NIDAA_ME='data:image/jpeg;base64,${readFileSync(new URL('media/me.jpg', web)).toString('base64')}';\n` + read('core.js')], ['/*UI*/', `const NIDAA_ICONS=${JSON.stringify(icons)};const NIDAA_MAP=${read('model/map.json')};const NIDAA_POSTER='data:image/jpeg;base64,${readFileSync(new URL('media/poster.jpg', web)).toString('base64')}';\n${read('ui.js').replace('/*MAP*/',()=>read('map.js')).replace('/*CODE*/',()=>read('code.js'))}`]]) html = put(html, tag, text);
 html = html.replace('/*FONTS*/', () => fonts).replace('/*MODEL*/', () => model);
 if (/https?:\/\/(?!www\.w3\.org|tiles\.openfreemap\.org|shawky\.arabautomators\.com)/.test(html.replace(/data:[^)]*/g, ''))) throw new Error('network URL left in the page');
 html = put(html, '/*GLJS*/', read('vendor/maplibre-gl.js').replace(/\/\/# sourceMappingURL.*/, ''));
 html = put(html, '/*QR*/', read('vendor/qrcode.js'));
+html = put(html, '/*JSQR*/', read('vendor/jsQR.js'));
 html = put(html, '/*RTL*/', read('vendor/mapbox-gl-rtl-text.min.js'));
 writeFileSync(process.argv[2], html);
-copyFileSync(new URL('media/intro.mp4', web), new URL('intro.mp4', new URL(process.argv[2], `file://${process.cwd()}/`)));
+const out = new URL(process.argv[2], `file://${process.cwd()}/`);
+copyFileSync(new URL('media/intro.mp4', web), new URL('intro.mp4', out));
+copyFileSync(new URL('posts/index.html', web), new URL('posts.html', out)); // من ثريد البوستات: /mnt/project-files/nidaa-posts
