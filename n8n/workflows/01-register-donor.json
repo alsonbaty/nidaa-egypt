@@ -1,0 +1,461 @@
+{
+  "name": "نداء 01 - تسجيل متبرع",
+  "nodes": [
+    {
+      "id": "ea961341-59d7-45f2-ad83-de574e10d46f",
+      "name": "Sticky Note 727c9c2d",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -330
+      ],
+      "parameters": {
+        "content": "## نداء 01: تسجيل متبرع\nمنين بتيجي الداتا؟ المتبرع يسجّل بنفسه وبموافقته. من غير موافقة **مفيش صف بيتضاف لجدول المتبرعين**.\n\nواتساب هنا **محاكاة**: الرسالة بتتسجل في جدول nidaa_messages ومش بتتبعت لحد.",
+        "color": 5,
+        "width": 760,
+        "height": 200
+      }
+    },
+    {
+      "id": "5c7bd821-cf6d-4891-a81e-dc26afc148ef",
+      "name": "نموذج تسجيل متبرع",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "نداء: سجّل كمتبرع",
+        "formDescription": "نموذج تجريبي. من فضلك ما تكتبش بيانات حقيقية.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "فصيلة الدم",
+              "fieldName": "blood_group",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "A+"
+                  },
+                  {
+                    "option": "A-"
+                  },
+                  {
+                    "option": "O+"
+                  },
+                  {
+                    "option": "O-"
+                  },
+                  {
+                    "option": "B+"
+                  },
+                  {
+                    "option": "B-"
+                  },
+                  {
+                    "option": "AB+"
+                  },
+                  {
+                    "option": "AB-"
+                  },
+                  {
+                    "option": "مش عارف"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "النوع",
+              "fieldName": "sex",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "ذكر"
+                  },
+                  {
+                    "option": "أنثى"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "السن",
+              "fieldName": "age",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "المحافظة",
+              "fieldName": "governorate",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "القاهرة"
+                  },
+                  {
+                    "option": "الجيزة"
+                  },
+                  {
+                    "option": "القليوبية"
+                  },
+                  {
+                    "option": "الدقهلية"
+                  },
+                  {
+                    "option": "الإسكندرية"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "تاريخ آخر تبرع (سيبه فاضي لو أول مرة)",
+              "fieldName": "last_donation_date",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "موافق إن نداء يحفظ بياناتي ويكلمني لما فصيلتي تكون مطلوبة قريب مني",
+              "fieldName": "consent",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "موافق"
+                  },
+                  {
+                    "option": "مش موافق"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "سجّلني",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "وصلنا طلبك. شكراً ليك."
+            }
+          }
+        }
+      },
+      "webhookId": "00705c4c-fafc-4db8-a3e1-1e26ffb6e4b8"
+    },
+    {
+      "id": "c6c5db7b-7420-4569-9520-c2aedf4e123b",
+      "name": "مراجعة البيانات والموافقة",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const GOV = { 'القاهرة': [30.04, 31.24], 'الجيزة': [30.01, 31.21], 'القليوبية': [30.46, 31.18], 'الدقهلية': [31.04, 31.38], 'الإسكندرية': [31.2, 29.92] };\nconst GROUPS = ['A+', 'A-', 'O+', 'O-', 'B+', 'B-', 'AB+', 'AB-'];\nconst today = $now.toFormat('yyyy-MM-dd');\nreturn $input.all().map(({ json: f }, i) => {\n  const errors = [], last = String(f.last_donation_date || '').slice(0, 10), age = Number(f.age);\n  if (f.consent !== 'موافق') errors.push('مفيش موافقة، فمش هنضيفك للمتبرعين');\n  if (!(age >= 18 && age <= 65)) errors.push('السن لازم يكون من 18 لـ 65');\n  if (!GOV[f.governorate]) errors.push('المحافظة مش موجودة في النسخة التجريبية');\n  if (last && !(last <= today)) errors.push('تاريخ آخر تبرع في المستقبل');\n  if (errors.length) return { json: { ok: false, errors: errors.join('، ') } };\n  return { json: { ok: true, errors: '', donor: {\n    donor_id: 'FORM-' + $now.toMillis() + '-' + i, sex: f.sex === 'أنثى' ? 'f' : 'm', age,\n    blood_group: GROUPS.includes(f.blood_group) ? f.blood_group : '', // الفصيلة غير المعروفة يستبعدها الموديل\n    governorate: f.governorate, lat: GOV[f.governorate][0], lon: GOV[f.governorate][1], consent: true,\n    previous_donations: last ? 1 : 0, last_donation_date: last, last_contact_date: '', contacts_count: 0, accepts_count: 0, source: 'FORM' } } };\n});"
+      }
+    },
+    {
+      "id": "af3a6fae-ec9f-4789-b1ea-2be58d0c0059",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "8f37398c-439c-4285-8ce2-f8914daf24d9",
+      "name": "متبرع تجريبي",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{ \"blood_group\": \"O+\", \"sex\": \"ذكر\", \"age\": 24, \"governorate\": \"الدقهلية\", \"last_donation_date\": \"\", \"consent\": \"موافق\" }"
+      }
+    },
+    {
+      "id": "55c9e090-fc0d-445d-ac8c-093c21852a18",
+      "name": "موافق وبياناته سليمة؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "7d10a2b7-96d9-4ee3-a00f-1b797891cf34",
+      "name": "صف المتبرع",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        860,
+        -90
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json.donor }}"
+      }
+    },
+    {
+      "id": "cee8e1b2-7e39-4318-b5b6-e0dfee31fc56",
+      "name": "حفظ المتبرع",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1060,
+        -90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2e21b644-52d4-4fc8-9ad8-253f01b9f8fe",
+      "name": "تجهيز رسالة الترحيب",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        -90
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return $input.all().map(({ json: d }) => {\n  const body = 'أهلاً بيك في نداء. هنكلمك لما فصيلتك' + (d.blood_group ? ' ' + d.blood_group : '') + ' تكون مطلوبة قريب منك. لو حبيت توقف الرسائل ابعت: إلغاء';\n  return { json: { request_id: '', donor_id: d.donor_id, direction: 'out', intent: 'welcome', body,\n    payload: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: d.donor_id, type: 'text', text: { body } }),\n    status: 'SIMULATED', at: $now.toISO() } };\n});"
+      }
+    },
+    {
+      "id": "84b5c8a3-5a45-43ce-826a-3055f3359ddf",
+      "name": "WhatsApp Cloud API (متوقف)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1460,
+        -90
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v26.0/PHONE_NUMBER_ID/messages",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.payload }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "id": "7d4d1149-e70b-424b-88a0-da5207045b9b",
+      "name": "تسجيل الرسالة (محاكاة)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1660,
+        -90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_messages"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4548e7df-ab25-46f2-a8a4-4da10dc30ba1",
+      "name": "مرفوض: مش هيتضاف للمتبرعين",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        860,
+        120
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r",
+              "name": "reason",
+              "value": "={{ $json.errors }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "نموذج تسجيل متبرع": {
+      "main": [
+        [
+          {
+            "node": "مراجعة البيانات والموافقة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مراجعة البيانات والموافقة": {
+      "main": [
+        [
+          {
+            "node": "موافق وبياناته سليمة؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "متبرع تجريبي",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "متبرع تجريبي": {
+      "main": [
+        [
+          {
+            "node": "مراجعة البيانات والموافقة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "موافق وبياناته سليمة؟": {
+      "main": [
+        [
+          {
+            "node": "صف المتبرع",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "مرفوض: مش هيتضاف للمتبرعين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "صف المتبرع": {
+      "main": [
+        [
+          {
+            "node": "حفظ المتبرع",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حفظ المتبرع": {
+      "main": [
+        [
+          {
+            "node": "تجهيز رسالة الترحيب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز رسالة الترحيب": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Cloud API (متوقف)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Cloud API (متوقف)": {
+      "main": [
+        [
+          {
+            "node": "تسجيل الرسالة (محاكاة)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "active": false
+}

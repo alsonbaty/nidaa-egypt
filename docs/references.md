@@ -18,6 +18,10 @@ Alessa, T. (2022). Evaluation of the Wateen app in the blood-donation process in
 
 Appiah, B., Asamoah-Akuoko, L., Ahmed, M. K., Tancred, T., Dei-Adomakoh, Y., Singh, G., Reilly, C., Olayemi, E., Delaney, M., France, C. R., Benneh-Akwasi Kuma, A., Yawson, A. E., Telke, S., Asiedu-Danso, M., Dei, E. N., Adongo, P., & Bates, I. (2025). Efficacy of communication interventions for promoting blood donation in low- and middle-income countries: A systematic review. *Vox Sanguinis, 120*(5), 432–446. https://doi.org/10.1111/vox.13799
 
+Brodsky, I. (2018, June 27). *H3: Uber's hexagonal hierarchical spatial index*. Uber Blog. https://www.uber.com/en/blog/h3/
+
+Carey, P. M., High, P. M., Schlumpf, K. S., Johnson, B. R., Mast, A. E., Rios, J. A., Simon, T. L., & Wilkinson, S. L. (2012). Donation return time at fixed and mobile donation sites. *Transfusion, 52*(1), 127–133. https://doi.org/10.1111/j.1537-2995.2011.03235.x
+
 Eid, M. M. A., Bakir, H. M., Taha, M. A., Ashry, O. M. M., & Abdelaziz, H. M. (2022). Distribution of ABO blood groups and rhesus factor in Fayoum City, Egypt. *Global Scientific Journal, 10*(3). https://www.globalscientificjournal.com/researchpaper/Distribution_of_ABO_Blood_Groups_and_Rhesus_Factor_in_Fayoum_City_Egypt.pdf
 
 El-Beshlawy, A., Salama, A. A., El-Masry, M. R., El Husseiny, N. M., & Abdelhameed, A. M. (2020). A study of red blood cell alloimmunization and autoimmunization among 200 multitransfused Egyptian β thalassemia patients. *Scientific Reports, 10*, Article 21079. https://doi.org/10.1038/s41598-020-78333-y

@@ -1,0 +1,139 @@
+{
+  "name": "نداء 06 - لوحة الحملات الشغالة",
+  "nodes": [
+    {
+      "id": "5a76ea99-44da-4b26-a409-54f5e76c2144",
+      "name": "Sticky Note 49e191c2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -230
+      ],
+      "parameters": {
+        "content": "## نداء 06: لوحة الحملات الشغالة\nكل مستخدم فاتح نداء بيشوف نفس اللوحة. الحملة اللي وقتها خلص بتختفي لوحدها. **الحملات تجريبية.**",
+        "color": 5,
+        "width": 720,
+        "height": 160
+      }
+    },
+    {
+      "id": "4e3c9258-7640-4429-a714-d8dd36802edf",
+      "name": "التطبيق بيسأل (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "nidaa-campaigns-live",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "af5bc9d6-32b9-459e-9565-7ea7051a6232"
+    },
+    {
+      "id": "bb0c61ae-3dcb-4a88-b55b-05f7819fb607",
+      "name": "الحملات الشغالة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_campaigns"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "live"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "68d667fc-8dee-4ed1-95dc-74b95fe1517f",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "5d8c144d-effc-4952-b298-b28114b74743",
+      "name": "لوحة الحملات",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// بيرجّع مكان كل حملة بس. الموبايل هو اللي يحسب المسافة، فمكان المستخدم ما بيخرجش من جهازه.\nconst now = $now.toUTC().toISO();\nconst campaigns = $input.all().map((i) => i.json).filter((c) => c.campaign_id && c.ends_at > now)\n  .sort((a, b) => (a.started_at < b.started_at ? 1 : -1))\n  .map((c) => ({ id: c.campaign_id, name: c.name, type: c.type, lat: c.lat, lon: c.lon, started_at: c.started_at, ends_at: c.ends_at }));\nreturn [{ json: { ok: true, count: campaigns.length, campaigns } }];"
+      }
+    }
+  ],
+  "connections": {
+    "التطبيق بيسأل (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "الحملات الشغالة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الحملات الشغالة": {
+      "main": [
+        [
+          {
+            "node": "لوحة الحملات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "الحملات الشغالة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none"
+  },
+  "active": false
+}

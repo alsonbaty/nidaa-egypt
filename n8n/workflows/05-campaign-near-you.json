@@ -1,0 +1,673 @@
+{
+  "name": "نداء 05 - حملة قريبة منك",
+  "nodes": [
+    {
+      "id": "98904804-acb8-4a82-b876-06fed31e26d0",
+      "name": "Sticky Note be1b35f4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -330
+      ],
+      "parameters": {
+        "content": "## نداء 05: حملة قريبة منك\nمنظم الحملة يدوس زرار واحد من مكانه. نداء يتأكد إنه معتمد، ينشر الحملة على اللوحة، يحسب بُعدها عن كل مستخدم، ويجهّز إشعار \"على بُعد كذا كم\" للقريبين.\n\nالحملة بتقفل لوحدها بعد 6 ساعات، أو بزرار الإنهاء. **المستخدمين والمنظمين اصطناعيين، ومفيش إشعار بيخرج.**",
+        "color": 5,
+        "width": 800,
+        "height": 230
+      }
+    },
+    {
+      "id": "16776eb5-4050-427c-a822-c02ab7588d73",
+      "name": "زرار: إحنا موجودين (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-campaign-publish",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "4ffb4a38-d9e9-40ad-aec5-b9198dacc61d"
+    },
+    {
+      "id": "6ea32219-4bd2-472f-ba3f-500bdaba60cf",
+      "name": "طلب نشر",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"publish\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "64e826ea-611b-4da8-95d5-96183a685236",
+      "name": "المنظمين المعتمدين",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_organizers"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "ba891502-c546-4d66-a74d-d991666d6ae1",
+      "name": "زرار: الحملة خلصت (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-campaign-end",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "d8b6f8b5-d045-4802-b89d-925dbcefb43f"
+    },
+    {
+      "id": "e95c1d8f-817f-4e0b-8a6e-a32a4cae4613",
+      "name": "طلب إنهاء",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"end\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "68f8e1b8-0f24-4e15-a3a9-6b142455304d",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b8f71c05-b93e-4c91-8a42-a026206d6152",
+      "name": "حملة صيدلة (تجريبية)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{ \"action\": \"publish\", \"input\": { \"code\": \"DEMO-PHARMA\", \"name\": \"حملة كلية الصيدلة (تجريبية)\", \"type\": \"جامعة\", \"lat\": 30.027, \"lon\": 31.209 } }"
+      }
+    },
+    {
+      "id": "df1071f9-d875-44c2-9d39-627a72d8749b",
+      "name": "الحملات المسجلة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        200
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_campaigns"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "8a3f5c56-0e85-4634-a5da-a62da7459837",
+      "name": "مراجعة المنظم والموقع",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        200
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// منظم معتمد بس هو اللي ينشر. ولكل منظم حملة واحدة شغالة، فالضغطة التانية بتحدّث الموقع مش بتعمل حملة جديدة.\nconst HOURS = 6, RADIUS_KM = 15;\nconst TYPES = ['جامعة', 'مستشفى', 'مؤسسة', 'أخرى'];\nconst src = ['طلب نشر', 'طلب إنهاء', 'حملة صيدلة (تجريبية)'].find((n) => $(n).isExecuted);\nconst { action, input } = $(src).first().json;\nconst f = input && typeof input === 'object' ? input : {};\nconst org = $('المنظمين المعتمدين').all().map((i) => i.json).find((o) => o.code && o.code === String(f.code || '').trim());\nconst live = org && $input.all().map((i) => i.json).find((c) => c.organizer_id === org.organizer_id && c.status === 'live' && c.ends_at > $now.toUTC().toISO());\nconst no = (error) => [{ json: { ok: false, error } }];\nif (!org) return no('كود المنظم غير صحيح');\nif (org.verified !== true) return no('حساب المنظم لسه تحت المراجعة');\nif (action === 'end') {\n  if (!live || (f.id && f.id !== live.campaign_id)) return no('مفيش حملة شغالة بالكود ده');\n  return [{ json: { ok: true, campaign: { campaign_id: live.campaign_id, organizer_id: org.organizer_id, name: live.name, type: live.type, lat: live.lat, lon: live.lon, radius_km: live.radius_km, started_at: live.started_at, ends_at: $now.toUTC().toISO(), status: 'ended', notified: live.notified } } }];\n}\nconst good = (v, a, b) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;\nif (!good(f.lat, 21.5, 32) || !good(f.lon, 24.5, 37.5)) return no('الموقع مش واضح أو بره مصر');\nconst name = String(f.name || '').replace(/[<>]/g, '').trim().slice(0, 80) || 'حملة ' + org.name;\nconst round = (v) => Math.round(v * 1000) / 1000; // تقريب لحوالي 100 متر\nreturn [{ json: { ok: true, campaign: {\n  campaign_id: live ? live.campaign_id : 'CMP-' + $now.toFormat('yyMMdd-HHmmss-SSS'), organizer_id: org.organizer_id, name, type: TYPES.includes(f.type) ? f.type : 'أخرى',\n  lat: round(f.lat), lon: round(f.lon), radius_km: RADIUS_KM, started_at: live ? live.started_at : $now.toUTC().toISO(),\n  ends_at: $now.plus({ hours: HOURS }).toUTC().toISO(), status: 'live', notified: live ? live.notified : 0 } } }];"
+      }
+    },
+    {
+      "id": "17d2ba12-6d34-42f5-ba5f-7100400740a2",
+      "name": "معتمد وسليم؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        200
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "eb181040-5594-4089-95ea-bd67388256b1",
+      "name": "صف الحملة",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1240,
+        100
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json.campaign }}"
+      }
+    },
+    {
+      "id": "4944e7bc-e371-4e22-9c17-86da8a4f88e5",
+      "name": "نشر على لوحة الحملات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_campaigns"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "campaign_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.campaign_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4e11eaf7-bea2-475b-aade-0485bf63914f",
+      "name": "قراءة المستخدمين",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1640,
+        100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "323897cf-f331-4454-9415-ba576a499cdd",
+      "name": "مين اتبلّغ قبل كده",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1840,
+        100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_notifications"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "campaign_id",
+              "condition": "eq",
+              "keyValue": "={{ $('صف الحملة').first().json.campaign_id }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "6a1ec40b-a6db-476c-b9ce-405ce38e2aa5",
+      "name": "حساب المسافة لكل مستخدم",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// المسافة بخط مستقيم (haversine) بين الحملة ومنطقة كل مستخدم. دي مش مسافة الطريق.\nconst GAP = { m: 84, f: 112 }; // WHO (2012): 12 أسبوع للرجال و16 للسيدات\nconst c = $('صف الحملة').first().json;\nconst seen = new Set($input.all().map((i) => i.json.donor_id).filter(Boolean));\nconst today = $now.toFormat('yyyy-MM-dd');\nconst days = (d) => Math.round((Date.parse(today) - Date.parse(d)) / 864e5);\nconst distance = (u) => {\n  const r = Math.PI / 180, dLat = (u.lat - c.lat) * r, dLon = (u.lon - c.lon) * r;\n  const h = Math.sin(dLat / 2) ** 2 + Math.cos(c.lat * r) * Math.cos(u.lat * r) * Math.sin(dLon / 2) ** 2;\n  return 12742 * Math.asin(Math.sqrt(h));\n};\nconst users = $('قراءة المستخدمين').all().map((i) => i.json).filter((u) => u.donor_id);\nconst skipped = {}, notify = [];\nconst skip = (why) => { skipped[why] = (skipped[why] || 0) + 1; };\nif (c.status === 'live') for (const u of users) {\n  const km = distance(u);\n  if (u.consent !== true) skip('بدون موافقة');\n  else if (km > c.radius_km) skip('أبعد من ' + c.radius_km + ' كم (بيشوفها على اللوحة بس)');\n  else if (u.last_donation_date && days(u.last_donation_date) < (GAP[u.sex] || GAP.f)) skip('لسه ما عداش ميعاد التبرع');\n  else if (seen.has(u.donor_id)) skip('اتبلّغ قبل كده');\n  else notify.push({ donor_id: u.donor_id, distance_km: Math.round(km * 10) / 10 });\n}\nnotify.sort((a, b) => a.distance_km - b.distance_km);\nreturn [{ json: { campaign_id: c.campaign_id, status: c.status, users_checked: c.status === 'live' ? users.length : 0, new_notifications: notify.length, notified: seen.size + notify.length, skipped, notify } }];"
+      }
+    },
+    {
+      "id": "d4e98cdc-3ac2-4016-8f66-ba36579bec2d",
+      "name": "مرفوض: مفيش حاجة هتتنشر",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1240,
+        400
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { ok: false, error: $json.error } }}"
+      }
+    },
+    {
+      "id": "3709a8ef-aec1-4536-b06f-e0b3fac4268f",
+      "name": "تجهيز إشعار لكل واحد",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const c = $('صف الحملة').first().json;\nreturn $input.first().json.notify.map((u) => ({ json: {\n  campaign_id: c.campaign_id, donor_id: u.donor_id, distance_km: u.distance_km,\n  title: u.distance_km < 1 ? 'حملة تبرع بالدم أقل من كيلو منك' : 'حملة تبرع بالدم على بُعد ' + u.distance_km + ' كم منك',\n  body: c.name + '. شغالة دلوقتي، افتح نداء وشوف المكان.', status: 'SIMULATED', at: $now.toISO() } }));"
+      }
+    },
+    {
+      "id": "d526064f-0e43-4ff8-a8ea-09f24fe8c832",
+      "name": "إشعار الموبايل FCM (متوقف)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        2460,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://fcm.googleapis.com/v1/projects/PROJECT_ID/messages:send",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: { token: \"DEVICE_TOKEN\", notification: { title: $json.title, body: $json.body }, data: { campaign_id: $json.campaign_id } } }) }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "id": "a1184609-6d27-43b9-9d3c-164cc5b1c6f9",
+      "name": "تسجيل الإشعارات (محاكاة)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2660,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_notifications"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {
+          "optimizeBulk": true
+        }
+      }
+    },
+    {
+      "id": "fd147604-c132-4fd7-8018-cd73ec0488cd",
+      "name": "تحديث عدد اللي اتبلّغوا",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2260,
+        260
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_campaigns"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "campaign_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.campaign_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "notified": "={{ $json.notified }}"
+          },
+          "schema": [
+            {
+              "id": "notified",
+              "displayName": "notified",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e5aa7892-679a-435e-bdc6-95cbe68bda28",
+      "name": "الرد على المنظم",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2460,
+        260
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const c = $('صف الحملة').first().json, r = $('حساب المسافة لكل مستخدم').first().json;\nreturn [{ json: { ok: true, id: c.campaign_id, status: c.status, name: c.name, lat: c.lat, lon: c.lon, ends_at: c.ends_at, users_checked: r.users_checked, new_notifications: r.new_notifications, notified: r.notified } }];"
+      }
+    }
+  ],
+  "connections": {
+    "زرار: إحنا موجودين (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "طلب نشر",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلب نشر": {
+      "main": [
+        [
+          {
+            "node": "المنظمين المعتمدين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "المنظمين المعتمدين": {
+      "main": [
+        [
+          {
+            "node": "الحملات المسجلة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "زرار: الحملة خلصت (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "طلب إنهاء",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلب إنهاء": {
+      "main": [
+        [
+          {
+            "node": "المنظمين المعتمدين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "حملة صيدلة (تجريبية)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حملة صيدلة (تجريبية)": {
+      "main": [
+        [
+          {
+            "node": "المنظمين المعتمدين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الحملات المسجلة": {
+      "main": [
+        [
+          {
+            "node": "مراجعة المنظم والموقع",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مراجعة المنظم والموقع": {
+      "main": [
+        [
+          {
+            "node": "معتمد وسليم؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "معتمد وسليم؟": {
+      "main": [
+        [
+          {
+            "node": "صف الحملة",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "مرفوض: مفيش حاجة هتتنشر",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "صف الحملة": {
+      "main": [
+        [
+          {
+            "node": "نشر على لوحة الحملات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نشر على لوحة الحملات": {
+      "main": [
+        [
+          {
+            "node": "قراءة المستخدمين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قراءة المستخدمين": {
+      "main": [
+        [
+          {
+            "node": "مين اتبلّغ قبل كده",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مين اتبلّغ قبل كده": {
+      "main": [
+        [
+          {
+            "node": "حساب المسافة لكل مستخدم",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حساب المسافة لكل مستخدم": {
+      "main": [
+        [
+          {
+            "node": "تجهيز إشعار لكل واحد",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "تحديث عدد اللي اتبلّغوا",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز إشعار لكل واحد": {
+      "main": [
+        [
+          {
+            "node": "إشعار الموبايل FCM (متوقف)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "إشعار الموبايل FCM (متوقف)": {
+      "main": [
+        [
+          {
+            "node": "تسجيل الإشعارات (محاكاة)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تحديث عدد اللي اتبلّغوا": {
+      "main": [
+        [
+          {
+            "node": "الرد على المنظم",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "active": false
+}

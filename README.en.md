@@ -26,7 +26,7 @@ Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of
 4. **Confirm** the donation at the blood bank.
 5. **Return**: thank the donor, tell them when the unit reaches a patient, and remind them when they are eligible again.
 
-**Coordinated campaigns.** Instead of open drives at arbitrary dates, a forecast shortage becomes a plan (which groups, how many donors, when) that a licensed blood bank approves and a university or community hosts. This part is designed, not built. No partnership exists yet.
+**Coordinated campaigns.** Instead of open drives at arbitrary dates, a forecast shortage becomes a plan (which groups, how many donors, when) that a licensed blood bank approves and a university or community hosts. During a drive, the organiser logs in and shares its location with one tap; users are notified with their distance and see it on a live board. Campaign publishing and distance matching run in n8n on synthetic data with simulated notifications; forecast-driven planning is designed, not built. No partnership exists yet.
 
 ![Architecture](docs/images/architecture.png)
 
