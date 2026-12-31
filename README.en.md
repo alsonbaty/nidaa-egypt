@@ -34,7 +34,18 @@ Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of
 
 **Product and business model (in progress or planned).** Two apps (donors, organisers), QR check-in instead of paper sheets, volunteer ambassadors, and points for volunteering, inviting and attending, never for blood, funded by partners such as labs. Points need legal review and no partner exists yet.
 
-![Architecture](docs/images/architecture.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/architecture-dark.svg">
+  <img src="docs/images/diagrams/architecture-light.svg" alt="Nidaa architecture (labels in Arabic): communities, apps, n8n and Supabase back end, AI models, planned integrations" width="100%">
+</picture>
+
+*Labels are in Arabic. Filled dot: works now. Half dot: simulated or sample. Dashed: planned.* More diagrams (use cases, before and after, security, roadmap) are in the [Arabic README](README.md).
+
+**AI.** Two models work on synthetic Egyptian data: a 7-day shortage forecast per blood group and blood bank, and donor ranking. For critical emergencies we plan voice calls to donors who agreed in advance and did not answer the notification. No one is called today. Calls stay rare because in one study they raised donation at the next drive but lowered regular donors' later donation (Bruhin et al., 2015).
+
+**Data protection.** HTTPS in transit, AES-256 at rest (provided by Supabase), Row Level Security with no public access, SHA-256 hashes for secrets. The live database stores no phone number, national ID or blood group. Real sign-in, access logs, rate limits and a data protection licence are required before any real donor.
+
+**Roadmap.** APKs are available now. Next come testing and a licensed blood bank partner, then the WhatsApp API after Meta's approval, then Google Play and the App Store (which needs a new iOS version), then AI emergency calls.
 
 ## Results
 

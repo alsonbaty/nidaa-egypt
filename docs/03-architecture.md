@@ -6,9 +6,10 @@
 
 ## 3.1 الصورة الكاملة
 
-الإطار المتصل موجود في النموذج التجريبي، والإطار المتقطع مرحلة ربط تالية.
-
-![الأركتكتشر](images/architecture.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/diagrams/architecture-dark.svg">
+  <img src="images/diagrams/architecture-light.svg" alt="أركتكتشر نداء: مجتمعات الجامعات، ثم التطبيقات، ثم n8n وSupabase، ثم موديلات التوقع والترتيب، ثم الربط القادم" width="100%">
+</picture>
 
 ## 3.2 المكونات والأدوات
 

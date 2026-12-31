@@ -22,6 +22,8 @@ Baert, S., & Vujić, S. (2018). Does it pay to care? Volunteering and employment
 
 Brodsky, I. (2018, June 27). *H3: Uber's hexagonal hierarchical spatial index*. Uber Blog. https://www.uber.com/en/blog/h3/
 
+Bruhin, A., Goette, L., Roethlisberger, A., Markovic, A., & Buchli, R. (2015). Call of duty: The effects of phone calls on blood donor motivation. *Transfusion, 55*(11), 2645–2652. https://doi.org/10.1111/trf.13236
+
 Bryant, J., Woolley, T., Sen Gupta, T., & Chell, K. (2024). Using competition for plasma donor recruitment and retention: An Australian university case study. *Vox Sanguinis, 119*(2), 155–165. https://doi.org/10.1111/vox.13582
 
 Carey, P. M., High, P. M., Schlumpf, K. S., Johnson, B. R., Mast, A. E., Rios, J. A., Simon, T. L., & Wilkinson, S. L. (2012). Donation return time at fixed and mobile donation sites. *Transfusion, 52*(1), 127–133. https://doi.org/10.1111/j.1537-2995.2011.03235.x
