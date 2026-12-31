@@ -1,0 +1,26 @@
+{
+ "data": "SYNTHETIC",
+ "from": "2026-06-01",
+ "to": "2026-11-30",
+ "no_transfers": {
+  "requested": 86668,
+  "unmet": 6492,
+  "moved": 0,
+  "shipments": 0,
+  "unit_km": 0
+ },
+ "weekly": {
+  "requested": 86668,
+  "unmet": 5872,
+  "moved": 2654,
+  "shipments": 707,
+  "unit_km": 205263
+ },
+ "daily": {
+  "requested": 86668,
+  "unmet": 5784,
+  "moved": 3715,
+  "shipments": 1579,
+  "unit_km": 294482
+ }
+}

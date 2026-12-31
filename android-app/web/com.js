@@ -14,17 +14,18 @@ const findSheet=()=>{const r=findAll(U.find);return sheet('find','عاوز تر�
 /* ---------- الطريق للحملة ---------- */
 const minText=m=>m<60?cnt(m,'دقيقة','دقيقتين','دقايق','دقيقة'):`${cnt(m/60|0,'ساعة','ساعتين','ساعات','ساعة')}${m%60?` و${m%60} د`:''}`;
 function goTo(loc,name,id=''){U.dest={loc,name,id,mode:kmTo(loc,myLoc())<1.2?'walk':'car',rt:null,st:'wait'};U.find=null;U.com=null;U.info=null;S.role='donor';S.dt='home';U.follow=false;GL.line(null);peek(false);$('view').scrollTo({top:0});setTimeout(()=>{GL.pad();route(true)},60)}
+const fitDest=()=>{const d=U.dest,me=myLoc();GL.fit([[me[1],me[0]],[d.loc[1],d.loc[0]],...(d.rt?.path||[])])};
 let rseq=0;async function route(fit){const d=U.dest,n=++rseq,me=myLoc();if(!d)return;d.st='wait';
- if(fit)GL.fit([[me[1],me[0]],[d.loc[1],d.loc[0]]]);let r=null,off=false;try{r=await findRoute(me,d.loc,d.mode)}catch{off=true}
- if(n!=rseq||U.dest!=d)return;d.rt=r;d.st=r?'ok':off?'net':'no';d.at=me;d.left=r?.min;d.lkm=r?.km;GL.line(r?.path,r?.mode);if(r&&fit)GL.fit([[me[1],me[0]],...r.path]);act()}
+ if(fit)fitDest();let r=null,off=false;try{r=await findRoute(me,d.loc,d.mode)}catch{off=true}
+ if(n!=rseq||U.dest!=d)return;d.rt=r;d.st=r?'ok':off?'net':'no';d.at=me;d.left=r?.min;d.lkm=r?.km;GL.line(r?.path,r?.mode);if(r&&fit)fitDest();act()}
 function destCard(){const d=U.dest,live=onAir().find(c=>c.id==d.id),t=d.left&&new Date(Date.now()+d.left*6e4);
  return`<div class="card dest" data-key="dest"><div class="li"><span class="ico ${live?'r':''}">${ic(live?live.icon:'location')}</span><span class="g"><b>${esc(d.name)}</b><small>${live?'حملة تبرع دلوقتي':'من مكانك'}</small></span><button class="x2" data-a="unroute" aria-label="اقفل الطريق">${ic('close')}</button></div>
  <div class="eta">${d.st=='wait'?'<span class="sk"></span>':d.st=='ok'?`<b>${minText(d.left)}</b><span>${d.lkm<1?Math.round(d.lkm*100)*10+' متر':d.lkm.toFixed(1)+' كم'}، توصل ${fd(t,{hour:'numeric',minute:'2-digit'})}</span>`:`<b>${kmText(kmTo(d.loc,myLoc()))}</b><span>${d.st=='net'?'الطريق محتاج إنترنت':'خط مستقيم، مفيش طريق كامل على الخريطة'}</span>`}</div>
  ${seg('mode',[['car',ic('car')+'عربية'],['walk',ic('walk')+'مشي']],d.mode,'','md')}
  <div class="row">${live?live.me?`<p class="btn soft ok">${live.me=='go'?ic('walk')+'مستنيينك':ic('checkmark')+'سجلنا حضورك'}</p>`:left()?'':`<button class="btn red" data-a="golive" data-v="${live.id}">أنا جاي</button>`:''}<button class="btn ${live&&!live.me?'soft':''} ok" data-a="nav">${ic('navigate')}ابدأ</button></div>${live?.me=='go'?`<button class="btn soft ok" data-a="scan">${ic('scan')}وصلت، امسح الكود</button>`:''}
  <p class="foot">الوقت تقديري من غير زحمة، واتحسب على موبايلك. "ابدأ" بيفتح تطبيق الخرائط اللي عندك.</p></div>`}
-const GO={goto(v){const[l,n,id]=v.split('|');goTo(l.split(',').map(Number),n,id)},mode(v){U.dest.mode=v;route(true)},unroute(){U.dest=null;rseq++;GL.line(null);cam.key='-'},find(){U.find=''},
- nav(){const d=U.dest;U.follow=true;follow(true);try{NidaaNative.nav(d.loc[0],d.loc[1],d.mode=='walk');}catch{window.open(`geo:${d.loc}?q=${d.loc}`)}}};
+const GO={goto(v){const[l,n,id]=v.split('|');goTo(l.split(',').map(Number),n,id)},mode(v){U.dest.mode=v;route(true)},unroute(){U.dest=null;rseq++;GL.line(null);GL.fp=null;cam.key='-'},find(){U.find=''},
+ nav(){const d=U.dest;U.follow=true;GL.fp=null;follow(true);try{NidaaNative.nav(d.loc[0],d.loc[1],d.mode=='walk');}catch{window.open(`geo:${d.loc}?q=${d.loc}`)}}};
 /* موقعك بيتحرك مع حركتك طول ما الخريطة مفتوحة */
 let fid=null,mv=0,lastRe=0;
 function follow(on){try{NidaaNative.follow(on);return}catch{}if(!navigator.geolocation)return;if(on&&fid==null)fid=navigator.geolocation.watchPosition(p=>nidaaMove(p.coords.latitude,p.coords.longitude,p.coords.speed>1?p.coords.heading:null),()=>{},{enableHighAccuracy:true,maximumAge:2000});else if(!on&&fid!=null){navigator.geolocation.clearWatch(fid);fid=null}}

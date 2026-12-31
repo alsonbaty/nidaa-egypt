@@ -1,14 +1,16 @@
 # موديلات نداء
 
-موديلان يعملان داخل أي سيرفر Node 22 (ES modules) بلا مكتبات إضافية. `weights.json` متدرب على **داتا اصطناعية**، فأرقامه مناسبة للعرض فقط ولا تصف مصر.
+موديلان ومحرك لاقتراح النقل، تعمل داخل أي سيرفر Node 22 (ES modules) بلا مكتبات إضافية. `weights.json` متدرب على **داتا اصطناعية**، فأرقامه مناسبة للعرض فقط ولا تصف مصر.
 
 | الملف | المحتوى |
 | --- | --- |
 | `nidaa-models.mjs` | الموديلان وقواعد الأمان |
+| `transfers.mjs` | اقتراح نقل الأكياس بين بنوك الدم |
+| `replay-transfers.mjs`, `transfers-metrics.json` | إعادة تشغيل البيانات الاصطناعية مع النقل وبدونه، والنتيجة |
 | `weights.json` | الأوزان وتواريخ رمضان |
 | `metrics.json` | نتائج الاختبار كاملة |
 | `train.py` | التدريب: `python3 train.py ../data <output_dir>` |
-| `test.mjs`, `test_fixtures.json` | الاختبارات: `node --test test.mjs` |
+| `test.mjs`, `test-transfers.mjs`, `test_fixtures.json` | الاختبارات: `node --test` |
 
 ```js
 import { rankDonors, forecastDemand } from './nidaa-models.mjs';
@@ -36,6 +38,18 @@ forecastDemand({ history: [/* المطلوب كل يوم، الأقدم أولً
 ## التوقع
 
 Poisson regression يتوقع المطلوب في 7 أيام لبنك واحد وفصيلة واحدة. يحتاج 91 يومًا من السجل. من 14 إلى 90 يومًا يستخدم متوسط آخر 28 يومًا، وأقل من 14 لا يعطي رقمًا.
+
+## النقل بين بنوك الدم
+
+```js
+import { suggestTransfers } from './transfers.mjs';
+
+suggestTransfers({ date: '2026-12-24', maxKm: 200, banks: [
+  { bank_id: 'B1', lat: 30.04, lon: 31.24, groups: { 'O+': { stock: 3, history: [/* المطلوب كل يوم */] } } },
+] }); // { transfers: [{ blood_group, from, to, units, distance_km }], still_missing: [{ bank_id, blood_group, units }] }
+```
+
+البنك يعطي ما يزيد على الحد الأعلى لاحتياجه خلال 7 أيام فقط، ويستقبل حتى احتياجه المتوقع. نفس الفصيلة فقط. يغطي أكبر عدد من الأكياس، ثم أقصر المسافات (min-cost flow). `still_missing` هو ما ندعو له المتبرعين. **اقتراح فقط، والقرار لطبيب بنك الدم.** على 26 أسبوعًا من البيانات الاصطناعية انخفضت الأكياس غير المتوفرة من 6,492 إلى 5,872 (9.6%) باقتراح أسبوعي.
 
 ## النتائج
 

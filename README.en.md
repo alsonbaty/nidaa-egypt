@@ -1,16 +1,17 @@
 # 🩸 Nidaa Egypt
 
-**Nidaa forecasts blood shortages, invites suitable nearby donors, and follows up until they return.**
-
-<p align="center"><img src="docs/images/team/muhammad.png" alt="Muhammad Abdelhammed" width="240"></p>
-
-<p align="center"><b><a href="https://github.com/alsonbaty">Muhammad Abdelhammed</a></b><br>Team Nidaa, with <a href="https://github.com/mohamedwaell">Mohamed Wael</a></p>
+**Nidaa forecasts blood shortages, suggests moving nearby spare units, then invites suitable donors and follows up until they return. Student communities lead it in each university.**
 
 Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of Youth and Sports, December 2026. [العربية](README.md)
 
-![The full journey in the Android app](docs/screenshots/app/donor-map.png)
-
 > All donors, stock and replies in the demo are fictional. Nidaa gives no medical advice; the blood bank physician decides.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/architecture-dark.svg">
+  <img src="docs/images/diagrams/architecture-light.svg" alt="Nidaa architecture (labels in Arabic): communities, apps, n8n and Supabase back end, AI models, planned integrations" width="100%">
+</picture>
+
+*Labels are in Arabic. Filled dot: works now. Half dot: simulated or sample. Dashed: planned.* More diagrams (use cases, before and after, security, roadmap) are in the [Arabic README](README.md).
 
 ## Problem
 
@@ -21,10 +22,11 @@ Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of
 ## How it works
 
 1. **Forecast** each blood group's demand for the next 7 days.
-2. **Match**: fixed rules exclude ineligible donors, then a model ranks the rest by the chance they accept.
-3. **Call** a limited number of donors, who self-check and book a slot.
-4. **Confirm** the donation at the blood bank.
-5. **Return**: thank the donor, tell them when the unit reaches a patient, and remind them when they are eligible again.
+2. **Transfer**: suggest moving spare units from nearby blood banks first.
+3. **Match**: fixed rules exclude ineligible donors, then a model ranks the rest by the chance they accept.
+4. **Call** a limited number of donors, who self-check and book a slot.
+5. **Confirm** the donation at the blood bank.
+6. **Return**: thank the donor, tell them when the unit reaches a patient, and remind them when they are eligible again.
 
 **University communities are the core.** A student-led community in each university organises drives and keeps donors engaged. Communities, roles and points run on n8n with a Supabase database; a person reviews each new community. The listed communities are examples, and no university is a partner yet ([Arabic page](docs/12-communities.md)).
 
@@ -34,18 +36,13 @@ Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of
 
 **Product and business model (in progress or planned).** Two apps (donors, organisers), QR check-in instead of paper sheets, volunteer ambassadors, and points for volunteering, inviting and attending, never for blood, funded by partners such as labs. Points need legal review and no partner exists yet.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/diagrams/architecture-dark.svg">
-  <img src="docs/images/diagrams/architecture-light.svg" alt="Nidaa architecture (labels in Arabic): communities, apps, n8n and Supabase back end, AI models, planned integrations" width="100%">
-</picture>
-
-*Labels are in Arabic. Filled dot: works now. Half dot: simulated or sample. Dashed: planned.* More diagrams (use cases, before and after, security, roadmap) are in the [Arabic README](README.md).
-
-**AI.** Two models work on synthetic Egyptian data: a 7-day shortage forecast per blood group and blood bank, and donor ranking. For critical emergencies the donor app simulates a call: donors who opted in and did not answer the notification see a ringing screen and hear a fixed script in the phone's own voice, while the app is open. No phone number is dialled and no AI listens or replies; an AI voice agent is planned. Calls stay rare because in one study they raised donation at the next drive but lowered regular donors' later donation (Bruhin et al., 2015).
+**AI.** Three steps work on synthetic Egyptian data: a 7-day shortage forecast per blood group and blood bank, recommended transfers from banks with spare units to nearby banks that lack them, and donor ranking. In a 26-week replay of the synthetic data, weekly transfers cut unmet units by 9.6% (6,492 to 5,872). They run in [`model/`](model/README.md), not in the app yet, and a blood bank physician decides. For critical emergencies the donor app simulates a call: donors who opted in and did not answer the notification see a ringing screen and hear a fixed script in the phone's own voice, while the app is open. No phone number is dialled and no AI listens or replies; an AI voice agent is planned. Calls stay rare because in one study they raised donation at the next drive but lowered regular donors' later donation (Bruhin et al., 2015).
 
 **Data protection.** HTTPS in transit, AES-256 at rest (provided by Supabase), Row Level Security with no public access, SHA-256 hashes for secrets. The live database stores no phone number, national ID or blood group. Real sign-in, access logs, rate limits and a data protection licence are required before any real donor.
 
 **Roadmap.** APKs are available now. Next come testing and a licensed blood bank partner, then the WhatsApp API after Meta's approval, then Google Play and the App Store (which needs a new iOS version), then AI emergency calls.
+
+![The full journey in the Android app](docs/screenshots/app/donor-map.png)
 
 ## Results
 
@@ -60,11 +57,18 @@ No open record-level Egyptian data was found. The method was tested on real fore
 ## Run it
 
 - Prototype: open `prototype/index.html` in a browser.
-- Donor app: install [`nidaa-2.4.0.apk`](android-app/dist/nidaa-2.4.0.apk) (Android 7+).
+- Donor app: install [`nidaa-2.4.1.apk`](android-app/dist/nidaa-2.4.1.apk) (Android 7+).
 - Organiser app: install [`nidaa-organizer-1.3.2.apk`](organizer-app/dist/nidaa-organizer-1.3.2.apk), then choose the option without a code.
 - WhatsApp bot and blood bank console (Node.js 22.13+): `cd whatsapp-bot`, copy `.env.example` to `.env`, set `ADMIN_TOKEN`, then `npm test` and `npm start`.
-- Models: `cd model && node --test test.mjs`
+- Models: `cd model && node --test`
 
 ## Status
 
 The demo runs end to end on fictional data. It is not connected to a live WhatsApp number or a blood bank, and its effect on donation has not been tested. Full documentation is in Arabic under [`docs/`](docs/01-problem-and-research.md), with [APA 7 references](docs/references.md).
+
+## Team
+
+<p align="center">
+  <a href="https://github.com/alsonbaty"><img src="docs/images/team/muhammad.png" alt="Muhammad Abdelhammed, Team Nidaa" width="240"></a>
+  <a href="https://github.com/mohamedwaell"><img src="docs/images/team/mohamed-wael.png" alt="Mohamed Wael, Team Nidaa" width="240"></a>
+</p>

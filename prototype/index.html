@@ -13164,7 +13164,9 @@ const GL={map:null,ok:false,el:null,bad:0,want:null,
    GL.map=new maplibregl.Map({container:GL.el,style:mapStyle(),center:LX([cam.x,cam.y]),zoom:Z(cam.w),minZoom:5,maxZoom:19,attributionControl:false,maxPitch:65,fadeDuration:150,maxBounds:[[19,18],[42,36]],refreshExpiredTiles:false})}
   catch(e){GL.el.remove();GL.map=null;GL.boot=()=>{};return} // جهاز من غير WebGL يكمّل على الخريطة البسيطة
   // أي لمسة من المستخدم بتوقف متابعة مكانه، وبتنزّل اللوحة عشان الخريطة تبان
-  for(const t of['dragstart','zoomstart','rotatestart','pitchstart'])GL.map.on(t,e=>{if(!e.originalEvent)return;U.follow=false;if(t=='dragstart'&&S.role=='donor')peek(true);ctl()});
+  for(const t of['dragstart','zoomstart','rotatestart','pitchstart'])GL.map.on(t,e=>{if(!e.originalEvent)return;U.follow=false;GL.fp=null;if(t=='dragstart'&&S.role=='donor')peek(true);ctl()});
+  // الكيبورد لما يقفل بيغيّر مقاس الخريطة ويوقف حركتها في النص، فبنظبط الطريق تاني على المقاس الجديد
+  GL.map.on('resize',()=>{clearTimeout(GL.rz);GL.rz=setTimeout(()=>{GL.pad();GL.again()},160)});
   GL.map.on('click','dn-c',async e=>{const f=e.features[0],s=GL.map.getSource('dn');try{GL.map.easeTo({center:f.geometry.coordinates,zoom:await s.getClusterExpansionZoom(f.properties.cluster_id)+.3})}catch{}});
   GL.map.on('move',()=>{if(!GL.ok)return;const c=GL.map.getCenter();ctl();[cam.x,cam.y]=XY([c.lat,c.lng]);cam.w=WOF(GL.map.getZoom(),GL.el.clientWidth||390);place()});
   GL.map.on('sourcedata',e=>{if(e.tile&&e.tile.state=='loaded'){GL.bad=0;if(!GL.ok)GL.show(true)}});
@@ -13172,13 +13174,14 @@ const GL={map:null,ok:false,el:null,bad:0,want:null,
   // النت رجع؟ نجرب تاني كل شوية طول ما الخريطة قدام المستخدم
   setInterval(()=>{if(!GL.ok&&GL.el.isConnected&&!document.hidden)GL.map.getSource('omt')?.setTiles([TILES+'/planet/latest/{z}/{x}/{y}.pbf'])},9000)},
  host(w){const h=w.querySelector('.glh');if(h&&GL.el.parentNode!==h){h.append(GL.el);GL.map?.resize()}},
- show(on){GL.ok=on;document.body.classList.toggle('glon',on);if(on){const t=GL.want||cam;cancelAnimationFrame(fly);GL.map.jumpTo({center:LX([t.x,t.y]),zoom:t.z??Z(t.w,GL.el.clientWidth||390)})}else{cam.w=Math.max(18,cam.w);place()}},
+ show(on){GL.ok=on;document.body.classList.toggle('glon',on);if(on){const t=GL.want||cam;cancelAnimationFrame(fly);GL.map.jumpTo({center:LX([t.x,t.y]),zoom:t.z??Z(t.w,GL.el.clientWidth||390)});GL.again()}else{cam.w=Math.max(18,cam.w);place()}},
  // الجزء اللي اللوحة مغطياه من تحت، عشان المركز يبقى في نص اللي باين
- pad(ms=0){const b=padB();if(GL.map&&GL.pb!==b){GL.pb=b;const p={top:b?60:0,bottom:b,left:0,right:0};ms&&slow()?GL.map.easeTo({padding:p,duration:ms}):GL.map.setPadding(p)}},
+ pad(ms=0){const b=padB();if(GL.map&&GL.pb!==b){GL.pb=b;const p={top:b?60:0,bottom:b,left:0,right:0};if(GL.fp){GL.map.setPadding(p);GL.again()}else ms&&slow()?GL.map.easeTo({padding:p,duration:ms}):GL.map.setPadding(p)}},
+ again(){if(GL.fp)GL.fit(GL.fp)},
  set(id,f){const k=JSON.stringify(f);if(!GL.map||GL['k'+id]===k)return;const go=()=>{GL['k'+id]=k;GL.map.getSource(id).setData(FC(f))};GL.map.getSource(id)?go():GL.map.once('styledata',()=>GL.map.getSource(id)&&go())},
  line(path,m){cancelAnimationFrame(GL.ra);if(!path)return GL.set('rt',[]);const mk=n=>[{type:'Feature',properties:{m},geometry:{type:'LineString',coordinates:path.slice(0,Math.max(2,n))}}],t0=performance.now();if(!slow())return GL.set('rt',mk(path.length));
   const f=t=>{const p=Math.min(1,(t-t0)/800);GL.set('rt',mk(Math.ceil(path.length*p)));if(p<1)GL.ra=requestAnimationFrame(f)};f(t0)},
- fit(pts){if(!GL.ok)return;const b=new maplibregl.LngLatBounds;for(const p of pts)b.extend(p);GL.want=null;GL.map.fitBounds(b,{padding:{top:90,bottom:36,left:46,right:76},maxZoom:16.5,pitch:0,bearing:0,duration:slow()?1100:0})}};
+ fit(pts){GL.fp=pts;if(!GL.ok)return;const b=new maplibregl.LngLatBounds;for(const p of pts)b.extend(p);GL.want=null;const k=GL.pb=padB();GL.map.setPadding({top:k?60:0,bottom:k,left:0,right:0});GL.map.fitBounds(b,{padding:{top:90,bottom:54,left:88,right:40},maxZoom:16.5,pitch:0,bearing:0,duration:slow()?1100:0})}};
 
 /* الطريق ووقت الوصول: بيتحسبوا على الموبايل نفسه من شوارع الخريطة، فمكان المتبرع مش بيروح لأي سيرفر طرق */
 // قارئ قطع الخريطة (Mapbox Vector Tile 2.1)، الطبقات المطلوبة بس
@@ -13255,11 +13258,11 @@ function dTop(){const m=S.me;const all=around(),top=all.slice(0,3),my=m.hist.len
 function place(){const w=document.querySelector('.mapw');if(!w)return;const W=w.clientWidth,H=w.clientHeight-padB(),k=W/cam.w,FH=w.clientHeight,h=cam.w*FH/W,m=GL.ok;
  if(!m)$('map').setAttribute('viewBox',`${cam.x-cam.w/2} ${cam.y-cam.w*H/W/2} ${cam.w} ${h}`);
  for(const e of w.querySelectorAll(m&&S.role=='donor'?'.pin:not(.d):not(.lb)':'.pin')){let x,y;if(m){const p=GL.map.project(LX([+e.dataset.x,+e.dataset.y]));x=p.x;y=p.y}else{x=(e.dataset.x-cam.x)*k+W/2;y=(e.dataset.y-cam.y)*k+H/2}e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}}
-let fly=0;function flyTo(x,y,w,ms=700,z){cancelAnimationFrame(fly);GL.want={x,y,w,z};if(GL.ok){GL.pad();GL.map.flyTo({center:LX([x,y]),zoom:z??Z(w),pitch:U.tilt?55:0,duration:slow()?ms:0});return}w=Math.max(18,w);const a={...cam},t0=performance.now();if(!slow())ms=0;const f=t=>{const p=ms?Math.min(1,(t-t0)/ms):1,e=1-(1-p)**4;cam.x=a.x+(x-a.x)*e;cam.y=a.y+(y-a.y)*e;cam.w=a.w*(w/a.w)**e;place();if(p<1)fly=requestAnimationFrame(f)};f(t0)}
+let fly=0;function flyTo(x,y,w,ms=700,z){cancelAnimationFrame(fly);GL.fp=null;GL.want={x,y,w,z};if(GL.ok){GL.pad();GL.map.flyTo({center:LX([x,y]),zoom:z??Z(w),pitch:U.tilt?55:0,duration:slow()?ms:0});return}w=Math.max(18,w);const a={...cam},t0=performance.now();if(!slow())ms=0;const f=t=>{const p=ms?Math.min(1,(t-t0)/ms):1,e=1-(1-p)**4;cam.x=a.x+(x-a.x)*e;cam.y=a.y+(y-a.y)*e;cam.w=a.w*(w/a.w)**e;place();if(p<1)fly=requestAnimationFrame(f)};f(t0)}
 function mapCam(){const mw=document.querySelector('.mapw');if(!S.auth||!mw){cam.key='';return}const org=S.role=='org',at=org?mine()?.loc||S.org.loc||myLoc():myLoc(),near=!org&&!!liveCard(),key=S.role+(org?at+!!mine():S.me.gov)+near;
  GL.boot(mw);if(GL.map)GL.host(mw);GL.pad(350);
  if(!org)GL.set('dn',around().map(d=>({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[d.loc[1],d.loc[0]]}})));else GL.set('dn',[]);if(org)GL.line(null);else if(U.dest?.rt&&!GL.krt)GL.line(U.dest.rt.path,U.dest.rt.mode);
- if(cam.key!=key){const[x,y]=XY(at),first=!cam.key||!(cam.w>0);cam.key=key;if(first&&!GL.ok)Object.assign(cam,{x,y,w:420});if(U.dest&&!org&&!first)place();else flyTo(x,y,org?mine()?58:26:62,1100,org?mine()?10.6:15.4:near?12.8:13.2)}else place()}
+ if(cam.key!=key){const[x,y]=XY(at),first=!cam.key||!(cam.w>0);cam.key=key;if(first&&!GL.ok)Object.assign(cam,{x,y,w:420});if(U.dest&&!org){if(first)fitDest();place()}else flyTo(x,y,org?mine()?58:26:62,1100,org?mine()?10.6:15.4:near?12.8:13.2)}else place()}
 // لوحة الرئيسية: تنزل لما تمسك الخريطة، وتطلع لما تسحبها لفوق
 function peek(on){if(!!U.peek==on)return;U.peek=on;document.body.classList.toggle('peek',on);if(on)$('view').scrollTo({top:0,behavior:'smooth'});GL.ok?0:place()}
 const ctl=()=>{const w=document.querySelector('.mctl');if(!w)return;w.querySelector('.tl')?.classList.toggle('on',!!U.tilt||GL.ok&&(Math.abs(GL.map.getBearing())>3||GL.map.getPitch()>8));w.querySelector('.lc')?.classList.toggle('on',!!U.follow)};
@@ -13538,17 +13541,18 @@ const findSheet=()=>{const r=findAll(U.find);return sheet('find','عاوز تر�
 /* ---------- الطريق للحملة ---------- */
 const minText=m=>m<60?cnt(m,'دقيقة','دقيقتين','دقايق','دقيقة'):`${cnt(m/60|0,'ساعة','ساعتين','ساعات','ساعة')}${m%60?` و${m%60} د`:''}`;
 function goTo(loc,name,id=''){U.dest={loc,name,id,mode:kmTo(loc,myLoc())<1.2?'walk':'car',rt:null,st:'wait'};U.find=null;U.com=null;U.info=null;S.role='donor';S.dt='home';U.follow=false;GL.line(null);peek(false);$('view').scrollTo({top:0});setTimeout(()=>{GL.pad();route(true)},60)}
+const fitDest=()=>{const d=U.dest,me=myLoc();GL.fit([[me[1],me[0]],[d.loc[1],d.loc[0]],...(d.rt?.path||[])])};
 let rseq=0;async function route(fit){const d=U.dest,n=++rseq,me=myLoc();if(!d)return;d.st='wait';
- if(fit)GL.fit([[me[1],me[0]],[d.loc[1],d.loc[0]]]);let r=null,off=false;try{r=await findRoute(me,d.loc,d.mode)}catch{off=true}
- if(n!=rseq||U.dest!=d)return;d.rt=r;d.st=r?'ok':off?'net':'no';d.at=me;d.left=r?.min;d.lkm=r?.km;GL.line(r?.path,r?.mode);if(r&&fit)GL.fit([[me[1],me[0]],...r.path]);act()}
+ if(fit)fitDest();let r=null,off=false;try{r=await findRoute(me,d.loc,d.mode)}catch{off=true}
+ if(n!=rseq||U.dest!=d)return;d.rt=r;d.st=r?'ok':off?'net':'no';d.at=me;d.left=r?.min;d.lkm=r?.km;GL.line(r?.path,r?.mode);if(r&&fit)fitDest();act()}
 function destCard(){const d=U.dest,live=onAir().find(c=>c.id==d.id),t=d.left&&new Date(Date.now()+d.left*6e4);
  return`<div class="card dest" data-key="dest"><div class="li"><span class="ico ${live?'r':''}">${ic(live?live.icon:'location')}</span><span class="g"><b>${esc(d.name)}</b><small>${live?'حملة تبرع دلوقتي':'من مكانك'}</small></span><button class="x2" data-a="unroute" aria-label="اقفل الطريق">${ic('close')}</button></div>
  <div class="eta">${d.st=='wait'?'<span class="sk"></span>':d.st=='ok'?`<b>${minText(d.left)}</b><span>${d.lkm<1?Math.round(d.lkm*100)*10+' متر':d.lkm.toFixed(1)+' كم'}، توصل ${fd(t,{hour:'numeric',minute:'2-digit'})}</span>`:`<b>${kmText(kmTo(d.loc,myLoc()))}</b><span>${d.st=='net'?'الطريق محتاج إنترنت':'خط مستقيم، مفيش طريق كامل على الخريطة'}</span>`}</div>
  ${seg('mode',[['car',ic('car')+'عربية'],['walk',ic('walk')+'مشي']],d.mode,'','md')}
  <div class="row">${live?live.me?`<p class="btn soft ok">${live.me=='go'?ic('walk')+'مستنيينك':ic('checkmark')+'سجلنا حضورك'}</p>`:left()?'':`<button class="btn red" data-a="golive" data-v="${live.id}">أنا جاي</button>`:''}<button class="btn ${live&&!live.me?'soft':''} ok" data-a="nav">${ic('navigate')}ابدأ</button></div>${live?.me=='go'?`<button class="btn soft ok" data-a="scan">${ic('scan')}وصلت، امسح الكود</button>`:''}
  <p class="foot">الوقت تقديري من غير زحمة، واتحسب على موبايلك. "ابدأ" بيفتح تطبيق الخرائط اللي عندك.</p></div>`}
-const GO={goto(v){const[l,n,id]=v.split('|');goTo(l.split(',').map(Number),n,id)},mode(v){U.dest.mode=v;route(true)},unroute(){U.dest=null;rseq++;GL.line(null);cam.key='-'},find(){U.find=''},
- nav(){const d=U.dest;U.follow=true;follow(true);try{NidaaNative.nav(d.loc[0],d.loc[1],d.mode=='walk');}catch{window.open(`geo:${d.loc}?q=${d.loc}`)}}};
+const GO={goto(v){const[l,n,id]=v.split('|');goTo(l.split(',').map(Number),n,id)},mode(v){U.dest.mode=v;route(true)},unroute(){U.dest=null;rseq++;GL.line(null);GL.fp=null;cam.key='-'},find(){U.find=''},
+ nav(){const d=U.dest;U.follow=true;GL.fp=null;follow(true);try{NidaaNative.nav(d.loc[0],d.loc[1],d.mode=='walk');}catch{window.open(`geo:${d.loc}?q=${d.loc}`)}}};
 /* موقعك بيتحرك مع حركتك طول ما الخريطة مفتوحة */
 let fid=null,mv=0,lastRe=0;
 function follow(on){try{NidaaNative.follow(on);return}catch{}if(!navigator.geolocation)return;if(on&&fid==null)fid=navigator.geolocation.watchPosition(p=>nidaaMove(p.coords.latitude,p.coords.longitude,p.coords.speed>1?p.coords.heading:null),()=>{},{enableHighAccuracy:true,maximumAge:2000});else if(!on&&fid!=null){navigator.geolocation.clearWatch(fid);fid=null}}
@@ -13672,7 +13676,7 @@ const A={
  more1(){A.reg();Object.assign(S.reg,{up:1,name:S.me.name,gov:S.me.gov,loc:S.me.loc})},reg(){S.reg={st:1,name:'',phone:'',type:'',sex:'',ago:'',org:'',gov:'القاهرة',loc:null,last:'',ok:false,err:''}},regno(){S.reg=null},char(v){S.me.ch=+v;S.me.photo=''},scan(){U.info=null;U.camErr='';lastBad='';U.scan=true},post(v){const[t,id]=v.split('|'),c=id&&S.live.find(c=>c.id==id);U.info=null;U.post=Object.entries({t,n:S.me.name,...(c?{c:c.name,d:'النهارده'}:{}),...(S.me.sex=='f'?{g:'f'}:{}),...(invite()?{u:invite()}:{})}).map(([k,x])=>k+'='+encodeURIComponent(x)).join('&')},apply(){try{if(NidaaNative.organizer())return}catch{}S.amb='wait';S.ambAt=Date.now()+5000},invite(){const u=invite(),t='أنا متبرع على نداء مصر. لو حد محتاج دم قريب منك، التطبيق بيقولك. تنضم لينا؟'+(u?' '+u:'');try{NidaaNative.invite(t)}catch{navigator.share?.({text:t}).catch(()=>{})}},redeem(v){const[n,t]=OFFERS[v];if(pts()<n)return;S.ptl.push([t,-n]);S.cop.push([t,rid(6)]);toast('الكوبون التجريبي في رصيدك')},
  sendapp(){const u=invite(),t='انضم لنداء مصر، ونقطة منك تبقى حياة لغيرك.'+(u?' '+u:'');try{NidaaNative.share(t,!u)}catch{navigator.share?.({text:t}).catch(()=>{})}},
  guest(){S.auth=S.guest=true;U.mute=true;toast('أهلاً بيك في نداء مصر')},sound(){U.mute=!U.mute},info(v){U.info=v},gocamp(){S.ct=S.sel;S.bt='camp'},chkall(){S.sheet.chk=CHECK.map(()=>true)},
- zoom(v){if(GL.ok)GL.map.easeTo({zoom:GL.map.getZoom()-Math.log2(v)*1.4,duration:300});else flyTo(cam.x,cam.y,Math.min(1300,Math.max(18,cam.w*v)),350)},
+ zoom(v){GL.fp=null;if(GL.ok)GL.map.easeTo({zoom:GL.map.getZoom()-Math.log2(v)*1.4,duration:300});else flyTo(cam.x,cam.y,Math.min(1300,Math.max(18,cam.w*v)),350)},
  orgin(){U.info=null;if(!S.auth)S.guest=true;S.auth=true;U.mute=true;S.role='org'},porg(v){U.org=v},orglog(){const[id,name,icon]=ORGS.find(o=>o[0]==U.org);S.org={id,name,icon,loc:null,code:U.code.trim()};U.org=U.code='';A.locate()},orgout(){S.org=null},
  // زرار واحد: الحملة بتتنشر فوراً من مكان المؤشر على الخريطة
  onair(){if(mine())return;const o=S.org,loc=[+(32-cam.y/100).toFixed(4),+(cam.x/MAP.k+24.5).toFixed(4)];o.loc=loc;S.live.push({id:'l'+Date.now(),org:o.id,name:o.name,icon:o.icon,loc,at:Date.now(),s:'on',me:null,seen:false,...(o.code?{wait:1}:{})});if(o.code)publish(S.live.at(-1),o.code);
@@ -13682,9 +13686,9 @@ const A={
  golive(v){{const c=S.live.find(c=>c.id==v);goTo(c.loc,c.name,c.id)}S.live.find(c=>c.id==v).me='go';if(S.live.find(c=>c.id==v).remote)toast('مستنيينك هناك');else toast('المنظّم عرف إنك جاي','org')},nogo(v){S.live.find(c=>c.id==v).me=null},
  arrive(v){arrived(S.live.find(c=>c.id==v))},
  came(v){const c=S.live.find(c=>c.id==v),t=S.me.type;c.me='done';if(t!='?')S.stock[t]++;S.me.last=iso(now());S.me.hist.push({d:S.me.last,s:'done',q:c.id});channel.send(T.done());toast('اتسجل، والمتبرع وصلته رسالة شكر','donor')},
- peek(){peek(!U.peek);GL.pad(350)},tilt(){U.tilt=!(U.tilt||GL.ok&&(GL.map.getPitch()>8||Math.abs(GL.map.getBearing())>3));if(!GL.ok)return toast('المباني المجسمة محتاجة إنترنت');GL.map.easeTo({pitch:U.tilt?58:0,bearing:U.tilt?-20:0,zoom:U.tilt?Math.max(16.2,GL.map.getZoom()):GL.map.getZoom(),duration:900});ctl()},
+ peek(){peek(!U.peek);GL.pad(350)},tilt(){GL.fp=null;U.tilt=!(U.tilt||GL.ok&&(GL.map.getPitch()>8||Math.abs(GL.map.getBearing())>3));if(!GL.ok)return toast('المباني المجسمة محتاجة إنترنت');GL.map.easeTo({pitch:U.tilt?58:0,bearing:U.tilt?-20:0,zoom:U.tilt?Math.max(16.2,GL.map.getZoom()):GL.map.getZoom(),duration:900});ctl()},
  ...GO,...COM_ACT,...Q,...CALL,
- locate(){if(S.role=='donor'&&!S.reg){U.follow=true;follow(true)}try{NidaaNative.locate(S.role=='org'||!S.reg);return}catch{}if(S.role=='org'){cam.key='-';return}if(S.reg)toast('اختار المحافظة من القايمة');else{cam.key='-'}},
+ locate(){if(S.role=='donor'&&!S.reg){U.follow=true;GL.fp=null;follow(true)}try{NidaaNative.locate(S.role=='org'||!S.reg);return}catch{}if(S.role=='org'){cam.key='-';return}if(S.reg)toast('اختار المحافظة من القايمة');else{cam.key='-'}},
  regnext(){const r=S.reg,ph=r.phone.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
   r.err=r.st==1?(r.name.trim().length<2?'اكتب اسمك.':!/^01[0125]\d{8}$/.test(ph)?'رقم الموبايل 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.':''):r.st==3?(!r.type?'اختار فصيلتك، أو "مش عارف".':!r.sex?'اختار النوع، عشان نحسب ميعادك.':''):r.st==4&&!r.ok?'محتاجين موافقتك الأول.':'';
   if(r.err)return;if(r.st<4){r.st++;return}

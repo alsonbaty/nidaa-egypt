@@ -52,7 +52,9 @@ const GL={map:null,ok:false,el:null,bad:0,want:null,
    GL.map=new maplibregl.Map({container:GL.el,style:mapStyle(),center:LX([cam.x,cam.y]),zoom:Z(cam.w),minZoom:5,maxZoom:19,attributionControl:false,maxPitch:65,fadeDuration:150,maxBounds:[[19,18],[42,36]],refreshExpiredTiles:false})}
   catch(e){GL.el.remove();GL.map=null;GL.boot=()=>{};return} // جهاز من غير WebGL يكمّل على الخريطة البسيطة
   // أي لمسة من المستخدم بتوقف متابعة مكانه، وبتنزّل اللوحة عشان الخريطة تبان
-  for(const t of['dragstart','zoomstart','rotatestart','pitchstart'])GL.map.on(t,e=>{if(!e.originalEvent)return;U.follow=false;if(t=='dragstart'&&S.role=='donor')peek(true);ctl()});
+  for(const t of['dragstart','zoomstart','rotatestart','pitchstart'])GL.map.on(t,e=>{if(!e.originalEvent)return;U.follow=false;GL.fp=null;if(t=='dragstart'&&S.role=='donor')peek(true);ctl()});
+  // الكيبورد لما يقفل بيغيّر مقاس الخريطة ويوقف حركتها في النص، فبنظبط الطريق تاني على المقاس الجديد
+  GL.map.on('resize',()=>{clearTimeout(GL.rz);GL.rz=setTimeout(()=>{GL.pad();GL.again()},160)});
   GL.map.on('click','dn-c',async e=>{const f=e.features[0],s=GL.map.getSource('dn');try{GL.map.easeTo({center:f.geometry.coordinates,zoom:await s.getClusterExpansionZoom(f.properties.cluster_id)+.3})}catch{}});
   GL.map.on('move',()=>{if(!GL.ok)return;const c=GL.map.getCenter();ctl();[cam.x,cam.y]=XY([c.lat,c.lng]);cam.w=WOF(GL.map.getZoom(),GL.el.clientWidth||390);place()});
   GL.map.on('sourcedata',e=>{if(e.tile&&e.tile.state=='loaded'){GL.bad=0;if(!GL.ok)GL.show(true)}});
@@ -60,10 +62,11 @@ const GL={map:null,ok:false,el:null,bad:0,want:null,
   // النت رجع؟ نجرب تاني كل شوية طول ما الخريطة قدام المستخدم
   setInterval(()=>{if(!GL.ok&&GL.el.isConnected&&!document.hidden)GL.map.getSource('omt')?.setTiles([TILES+'/planet/latest/{z}/{x}/{y}.pbf'])},9000)},
  host(w){const h=w.querySelector('.glh');if(h&&GL.el.parentNode!==h){h.append(GL.el);GL.map?.resize()}},
- show(on){GL.ok=on;document.body.classList.toggle('glon',on);if(on){const t=GL.want||cam;cancelAnimationFrame(fly);GL.map.jumpTo({center:LX([t.x,t.y]),zoom:t.z??Z(t.w,GL.el.clientWidth||390)})}else{cam.w=Math.max(18,cam.w);place()}},
+ show(on){GL.ok=on;document.body.classList.toggle('glon',on);if(on){const t=GL.want||cam;cancelAnimationFrame(fly);GL.map.jumpTo({center:LX([t.x,t.y]),zoom:t.z??Z(t.w,GL.el.clientWidth||390)});GL.again()}else{cam.w=Math.max(18,cam.w);place()}},
  // الجزء اللي اللوحة مغطياه من تحت، عشان المركز يبقى في نص اللي باين
- pad(ms=0){const b=padB();if(GL.map&&GL.pb!==b){GL.pb=b;const p={top:b?60:0,bottom:b,left:0,right:0};ms&&slow()?GL.map.easeTo({padding:p,duration:ms}):GL.map.setPadding(p)}},
+ pad(ms=0){const b=padB();if(GL.map&&GL.pb!==b){GL.pb=b;const p={top:b?60:0,bottom:b,left:0,right:0};if(GL.fp){GL.map.setPadding(p);GL.again()}else ms&&slow()?GL.map.easeTo({padding:p,duration:ms}):GL.map.setPadding(p)}},
+ again(){if(GL.fp)GL.fit(GL.fp)},
  set(id,f){const k=JSON.stringify(f);if(!GL.map||GL['k'+id]===k)return;const go=()=>{GL['k'+id]=k;GL.map.getSource(id).setData(FC(f))};GL.map.getSource(id)?go():GL.map.once('styledata',()=>GL.map.getSource(id)&&go())},
  line(path,m){cancelAnimationFrame(GL.ra);if(!path)return GL.set('rt',[]);const mk=n=>[{type:'Feature',properties:{m},geometry:{type:'LineString',coordinates:path.slice(0,Math.max(2,n))}}],t0=performance.now();if(!slow())return GL.set('rt',mk(path.length));
   const f=t=>{const p=Math.min(1,(t-t0)/800);GL.set('rt',mk(Math.ceil(path.length*p)));if(p<1)GL.ra=requestAnimationFrame(f)};f(t0)},
- fit(pts){if(!GL.ok)return;const b=new maplibregl.LngLatBounds;for(const p of pts)b.extend(p);GL.want=null;GL.map.fitBounds(b,{padding:{top:90,bottom:36,left:46,right:76},maxZoom:16.5,pitch:0,bearing:0,duration:slow()?1100:0})}};
+ fit(pts){GL.fp=pts;if(!GL.ok)return;const b=new maplibregl.LngLatBounds;for(const p of pts)b.extend(p);GL.want=null;const k=GL.pb=padB();GL.map.setPadding({top:k?60:0,bottom:k,left:0,right:0});GL.map.fitBounds(b,{padding:{top:90,bottom:54,left:88,right:40},maxZoom:16.5,pitch:0,bearing:0,duration:slow()?1100:0})}};

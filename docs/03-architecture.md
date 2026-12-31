@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# 3. الأركتكتشر
+# 3. المعمارية
 
 [الرئيسية](../README.md) · السابق: [إثبات الفكرة](02-proof-of-concept.md) · التالي: [البيانات والموديل](04-data-and-model.md)
 
@@ -8,14 +8,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/diagrams/architecture-dark.svg">
-  <img src="images/diagrams/architecture-light.svg" alt="أركتكتشر نداء: مجتمعات الجامعات، ثم التطبيقات، ثم n8n وSupabase، ثم موديلات التوقع والترتيب، ثم الربط القادم" width="100%">
+  <img src="images/diagrams/architecture-light.svg" alt="معمارية نداء: مجتمعات الجامعات، ثم التطبيقات، ثم n8n وSupabase، ثم موديلات التوقع والترتيب، ثم الربط القادم" width="100%">
 </picture>
 
 ## 3.2 المكونات والأدوات
 
 | المكون | التقنية | لماذا؟ | المسار |
 | --- | --- | --- | --- |
-| اللاندنج بيج | React 19 وTypeScript وVite 8 وTailwind CSS 4، مع three.js وGSAP وFramer Motion وLenis | عرض الفكرة بمشهد ثلاثي الأبعاد وحركة | `src/` و`public/` |
+| صفحة التعريف | React 19 وTypeScript وVite 8 وTailwind CSS 4، مع three.js وGSAP وFramer Motion وLenis | عرض الفكرة بمشهد ثلاثي الأبعاد وحركة | `src/` و`public/` |
 | البروتوتايب | تطبيق المتبرع نفسه في ملف HTML واحد | يفتح على أي جهاز دون تثبيت | [`prototype/`](../prototype/index.html) |
 | تطبيق المتبرع | Java وWebView، من أندرويد 7 | واجهة واحدة للتطبيق والمتصفح | [`android-app/`](../android-app/README.md) |
 | تطبيق المنظمين | Java وWebView، وjsQR للكاميرا | مستقل، حتى لا تختلط صلاحيات المنظم بتطبيق المتبرع | [`organizer-app/`](../organizer-app/README.md) |
@@ -30,7 +30,7 @@
 
 ## 3.3 دور n8n
 
-يعرض n8n منطق نداء في **ثلاث عشرة ورك فلو مرئية**، يستطيع غير المبرمج متابعتها خطوة خطوة. الملفات جاهزة للاستيراد، وخطوات التشغيل في [`n8n/`](../n8n/README.md).
+يعرض n8n منطق نداء في **13 مسار عمل مرئيًا**، يستطيع غير المبرمج متابعتها خطوة خطوة. الملفات جاهزة للاستيراد، وخطوات التشغيل في [`n8n/`](../n8n/README.md).
 
 | # | الورك فلو | ما يدخل | ما يحدث | ما يخرج |
 | --- | --- | --- | --- | --- |

@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ANDROID_JAR=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 : "${KEYSTORE:?}" "${KEYSTORE_PASS_FILE:?}"
-VERSION_NAME=${VERSION_NAME:-2.4.0} VERSION_CODE=${VERSION_CODE:-7} MIN=24 TARGET=34
+VERSION_NAME=${VERSION_NAME:-2.4.1} VERSION_CODE=${VERSION_CODE:-8} MIN=24 TARGET=34
 B=build; rm -rf "$B"; mkdir -p "$B/classes" dist
 node tools/build-web.mjs app/src/main/assets/index.html
 aapt2 compile --dir app/src/main/res -o "$B/res.zip"
