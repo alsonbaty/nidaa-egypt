@@ -8,7 +8,7 @@
 
 Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of Youth and Sports, December 2026. [العربية](README.md)
 
-![The full journey in the Android app](android-app/screenshots/n-to-n.png)
+![The full journey in the Android app](docs/screenshots/app/donor-map.png)
 
 > All donors, stock and replies in the demo are fictional. Nidaa gives no medical advice; the blood bank physician decides.
 
@@ -26,9 +26,9 @@ Proof of concept for the "Digital Future Makers" hackathon, Egyptian Ministry of
 4. **Confirm** the donation at the blood bank.
 5. **Return**: thank the donor, tell them when the unit reaches a patient, and remind them when they are eligible again.
 
-**Coordinated campaigns.** Instead of open drives at arbitrary dates, a forecast shortage becomes a plan (which groups, how many donors, when) that a licensed blood bank approves and a university or community hosts. During a drive, the organiser logs in and shares its location with one tap; users are notified with their distance and see it on a live board. Campaign publishing and distance matching run in n8n on synthetic data with simulated notifications; forecast-driven planning is designed, not built. No partnership exists yet.
+**Coordinated campaigns.** Instead of open drives at arbitrary dates, a forecast shortage becomes a plan (which groups, how many donors, when) that a licensed blood bank approves and a university or community hosts. During a drive, the organiser logs in and shares its location with one tap; users are notified with their distance and see it on a live board. Publishing a drive and showing it by distance work as a prototype between the two apps through n8n; forecast-driven planning is designed, not built. No partnership exists yet.
 
-**Why Nidaa?** It fits habits people already have (ready-made Facebook and Instagram posts), gives ambassadors volunteer work they can list on a CV, and replaces pen and paper with QR codes. The [post maker](campaign-posts/README.md) works in a browser; the rest is in progress or planned.
+**Why Nidaa?** It fits habits people already have (ready-made Facebook and Instagram posts), gives ambassadors volunteer work they can list on a CV, and replaces pen and paper with QR codes. The [post maker](campaign-posts/README.md) and QR check-in work as prototypes; the volunteering certificate is a sample that no body has endorsed.
 
 **Product and business model (in progress or planned).** Two apps (donors, organisers), QR check-in instead of paper sheets, volunteer ambassadors, and points for volunteering, inviting and attending, never for blood, funded by partners such as labs. Points need legal review and no partner exists yet.
 
@@ -47,7 +47,8 @@ No open record-level Egyptian data was found. The method was tested on real fore
 ## Run it
 
 - Prototype: open `prototype/index.html` in a browser.
-- Android: install [`nidaa-1.0.0.apk`](android-app/dist/nidaa-1.0.0.apk) (Android 7+).
+- Donor app: install [`nidaa-2.1.0.apk`](android-app/dist/nidaa-2.1.0.apk) (Android 7+).
+- Organiser app: install [`nidaa-organizer-1.0.0.apk`](organizer-app/dist/nidaa-organizer-1.0.0.apk), then choose the option without a code.
 - WhatsApp bot and blood bank console (Node.js 22.13+): `cd whatsapp-bot`, copy `.env.example` to `.env`, set `ADMIN_TOKEN`, then `npm test` and `npm start`.
 - Models: `cd model && node --test test.mjs`
 

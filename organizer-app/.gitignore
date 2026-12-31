@@ -1,0 +1,7 @@
+# keep the APK even if the root ignores dist
+!dist/
+!dist/*.apk
+build/
+*.jks
+*.idsig
+keystore.pass

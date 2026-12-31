@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نداء للمنظمين</title>
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: https://shawky.arabautomators.com https://tiles.openfreemap.org; frame-src 'self'">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+<div id="map" aria-label="خريطة الحملات"></div>
+<div id="home"></div>
+<main id="view"></main>
+<nav id="tabs" class="glass" aria-label="الأقسام"></nav>
+<div id="auth"></div>
+<div id="layer"></div>
+<div id="scan" hidden></div>
+<div id="banner" role="status" aria-live="polite"></div>
+</div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

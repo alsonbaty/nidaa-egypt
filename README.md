@@ -12,7 +12,7 @@
 
 [English](README.en.md) · [المشكلة والبحث](docs/01-problem-and-research.md) · [إثبات الفكرة](docs/02-proof-of-concept.md) · [الأركتكتشر](docs/03-architecture.md) · [البيانات والموديل](docs/04-data-and-model.md) · [الإحصائيات](docs/05-statistics.md) · [رحلة N إلى N](docs/06-end-to-end.md) · [تنسيق الحملات](docs/08-coordinated-campaigns.md) · [المنتج ونموذج العمل](docs/09-product-and-business.md) · [المراجع](docs/references.md)
 
-![رحلة نداء داخل التطبيق](android-app/screenshots/n-to-n.png)
+![تطبيق المتبرع: الخريطة والحملات والأبطال](docs/screenshots/app/donor-map.png)
 
 > **كل المتبرعين والمخزون في العرض بيانات تجريبية.** لا يقدم نداء نصيحة طبية، والقرار النهائي لطبيب بنك الدم.
 
@@ -37,7 +37,7 @@
 
 ![قوالب بوستات الحملات، بأمثلة غير حقيقية](docs/screenshots/posts/templates.png)
 
-في مصر نحو 51 مليون مستخدم على فيسبوك و22 مليونًا على إنستجرام وفق أدوات إعلانات Meta في أواخر 2026 (Kemp, 2026). أداة البوستات تعمل في المتصفح، والباقي **قيد التنفيذ أو مخطط**، وحالة كل منها في [المنتج ونموذج العمل](docs/09-product-and-business.md).
+في مصر نحو 51 مليون مستخدم على فيسبوك و22 مليونًا على إنستجرام وفق أدوات إعلانات Meta في أواخر 2026 (Kemp, 2026). تعمل أداة البوستات وتسجيل الحضور بالـ QR كنموذج تجريبي، أما شهادة التطوع فنموذج لم تعتمده جهة. حالة كل جزء في [المنتج ونموذج العمل](docs/09-product-and-business.md).
 
 الجديد في نداء ليس دليل متبرعين آخر، بل **إغلاق الحلقة بعد التبرع**. من 37 دراسة عن تطبيقات التبرع، تناولت 8.8% فقط الاحتفاظ بالمتبرع (Li et al., 2023).
 
@@ -51,7 +51,7 @@
 
 **وأثناء الحملة نفسها:** يدخل المنظم بحسابه، ويشارك موقعه بضغطة واحدة، فيصل إشعار إلى المستخدمين بالمسافة، وتظهر الحملة على لوحة مباشرة للجميع.
 
-نشر الحملة وحساب المسافات يعملان الآن على n8n ببيانات اصطناعية وإشعارات محاكاة، أما ربط الحملة بتوقع النقص واعتماد بنك الدم فتصميم للمرحلة التالية. ولا توجد شراكات قائمة بعد. التفاصيل في [تنسيق الحملات](docs/08-coordinated-campaigns.md).
+نشر الحملة وظهورها بالمسافة يعملان كنموذج تجريبي، أما ربط الحملة بتوقع النقص واعتماد بنك الدم فتصميم للمرحلة التالية. ولا توجد شراكات قائمة بعد. التفاصيل في [تنسيق الحملات](docs/08-coordinated-campaigns.md).
 
 ## المنتج ونموذج العمل
 
@@ -63,14 +63,24 @@
 
 ## نداء بالصور
 
-| المخزون والتوقع | النداء والمطابقة |
+**1. بنك الدم يتوقع النقص ويرسل النداء**
+
+![توقع ونداء وترتيب وردود](docs/screenshots/app/call-1.png)
+
+**2. المتبرع يراجع نفسه ويحجز**
+
+![النداء والمراجعة والحجز](docs/screenshots/app/call-2.png)
+
+**3. الأثر ثم العودة**
+
+![وصول الكيس والعد والتذكير](docs/screenshots/app/call-3.png)
+
+**4. منظم الحملة ينشر موقعه ويسجل الحضور بلا ورق**
+
+![تطبيق المنظمين](docs/screenshots/app/organiser-1.png)
+
+| التسجيل على واتساب (محاكاة) | لوحة بنك الدم على السيرفر |
 | --- | --- |
-| ![توقع النقص](docs/screenshots/01-stock-forecast.png) | ![المطابقة](docs/screenshots/02-new-request-matching.png) |
-| **النداء يصل للمتبرع** | **مراجعة ذاتية وموعد** |
-| ![النداء](docs/screenshots/03-donor-alert.png) | ![الموعد](docs/screenshots/04-screening-and-slot.png) |
-| **بنك الدم يؤكد** | **المتبرع يعود** |
-| ![التأكيد](docs/screenshots/06-donation-confirmed.png) | ![التذكير](docs/screenshots/08-reminder.png) |
-| **التسجيل على واتساب (محاكاة)** | **لوحة بنك الدم على السيرفر** |
 | ![واتساب](docs/screenshots/10-whatsapp-registration.png) | ![اللوحة](docs/screenshots/12-bank-admin-server.png) |
 
 **اللاندنج بيج**
@@ -118,7 +128,8 @@
 | --- | --- |
 | البروتوتايب | نزّل المستودع وافتح `prototype/index.html` في المتصفح |
 | بوستات الحملات | افتح `campaign-posts/index.html` في المتصفح |
-| تطبيق أندرويد | [`nidaa-1.0.0.apk`](android-app/dist/nidaa-1.0.0.apk)، أندرويد 7 أو أحدث |
+| تطبيق المتبرع | [`nidaa-2.1.0.apk`](android-app/dist/nidaa-2.1.0.apk)، أندرويد 7 أو أحدث |
+| تطبيق المنظمين | [`nidaa-organizer-1.0.0.apk`](organizer-app/dist/nidaa-organizer-1.0.0.apk)، ثم «جرّب من غير كود» |
 | سيرفر واتساب ولوحة البنك | الأوامر التالية، ثم `http://localhost:3000/admin` |
 | الموديل | `cd model && node --test test.mjs` |
 
@@ -145,8 +156,9 @@ npm run dev
 | --- | --- |
 | [`docs/`](docs/01-problem-and-research.md) | البحث والأركتكتشر والإحصائيات والصور والمراجع |
 | `src/` و`public/` و`index.html` | اللاندنج بيج: React 19 وTypeScript وVite 8 وTailwind CSS 4، والمشهد ثلاثي الأبعاد بـ three.js |
-| [`prototype/`](prototype/index.html) | البروتوتايب التفاعلي في ملف واحد |
-| [`android-app/`](android-app/README.md) | سورس التطبيق وملف الـ APK |
+| [`prototype/`](prototype/index.html) | تطبيق المتبرع نفسه، يفتح في المتصفح |
+| [`android-app/`](android-app/README.md) | سورس تطبيق المتبرع وملف الـ APK |
+| [`organizer-app/`](organizer-app/README.md) | سورس تطبيق المنظمين والسفراء وملف الـ APK |
 | [`campaign-posts/`](campaign-posts/README.md) | أداة بوستات الحملات لفيسبوك وإنستجرام |
 | [`whatsapp-bot/`](whatsapp-bot/README.md) | سيرفر المحادثة ولوحة بنك الدم والاختبارات |
 | [`model/`](model/README.md) | تدريب الموديلات وتشغيلها ونتائجها |

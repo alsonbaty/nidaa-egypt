@@ -5,11 +5,11 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ANDROID_JAR=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 : "${KEYSTORE:?}" "${KEYSTORE_PASS_FILE:?}"
-VERSION_NAME=${VERSION_NAME:-1.0.0} VERSION_CODE=${VERSION_CODE:-1} MIN=24 TARGET=34
+VERSION_NAME=${VERSION_NAME:-2.1.0} VERSION_CODE=${VERSION_CODE:-3} MIN=24 TARGET=34
 B=build; rm -rf "$B"; mkdir -p "$B/classes" dist
 node tools/build-web.mjs app/src/main/assets/index.html
 aapt2 compile --dir app/src/main/res -o "$B/res.zip"
-aapt2 link -I "$ANDROID_JAR" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets \
+aapt2 link -0 mp4 -I "$ANDROID_JAR" --manifest app/src/main/AndroidManifest.xml -A app/src/main/assets \
   --min-sdk-version $MIN --target-sdk-version $TARGET --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
   -o "$B/app.apk" "$B/res.zip"
 javac -Xlint:-options -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$B/classes" app/src/main/java/eg/nidaa/app/*.java
