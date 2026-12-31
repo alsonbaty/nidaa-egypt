@@ -30,13 +30,9 @@ const { chromium } = require("playwright-core");
     await p.waitForTimeout(1600);
     assert.equal(await p.getAttribute("html", "lang"), "ar");
     await snap("ar");
-    await p.click(".lang");
-    await snap("desktop");
-    await p.click(".lang");
+    assert.equal(await p.locator(".lang").count(), 0);
     await p.setViewportSize({ width: 390, height: 844 });
     await snap("mobile");
-    await p.click(".lang");
-    await snap("mobileEn");
     await p.click(".base button");
     await p.waitForSelector("video");
     await p.keyboard.press("Escape");
@@ -58,7 +54,7 @@ const { chromium } = require("playwright-core");
     await snap("network");
     await p.click("#network .map button:nth-of-type(3)");
     assert.ok(
-      (await p.textContent("#network .mapInfo")).includes("Potential donor"),
+      (await p.textContent("#network .mapInfo")).includes("متبرع محتمل"),
     );
     await p.click(".groups button:last-child");
     await p

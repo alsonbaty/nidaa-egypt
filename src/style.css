@@ -80,7 +80,6 @@ header,
 .eyebrow,
 .kicker,
 nav,
-.lang,
 .base button,
 .links,
 .stores,
@@ -125,13 +124,8 @@ nav a:last-child,
 }
 nav a:hover,
 .links :is(a, button):hover,
-.lang:hover,
 .base a:hover {
   color: #ff6679;
-}
-.lang {
-  font-size: 14px;
-  gap: 8px;
 }
 .pill {
   border-radius: 60px;

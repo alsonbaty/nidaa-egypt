@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   ArrowUp,
-  Globe2,
   Play,
   Menu,
   X,
@@ -160,11 +159,7 @@ function useEffects(ar: boolean) {
   }, [reduce]);
 }
 function App() {
-  const [ar, setAr] = useState(
-    () =>
-      // Arabic first: English only for a visitor who chose it here
-      localStorage.getItem("nidaa-language") !== "en",
-  );
+  const ar: boolean = true; // the site is Arabic only
   const t: Tr = (en, arabic) => (ar ? arabic : en);
   const [menu, setMenu] = useState(false),
     [scrolled, setScrolled] = useState(false);
@@ -223,8 +218,8 @@ function App() {
     privacy: [
       t("Privacy Policy", "سياسة الخصوصية"),
       t(
-        "This introduction stores your language preference in this browser. Blood group selections and the app demo stay in memory only. This site does not accept medical records or enroll donors. External sharing services have their own privacy policies.",
-        "يحفظ الموقع اختيار اللغة في المتصفح فقط. لا نحفظ اختيار الفصيلة أو إعدادات العرض التجريبي بعد إعادة التحميل. لا يستقبل الموقع سجلات طبية أو يسجّل متبرعين. تخضع خدمات المشاركة الخارجية لسياساتها الخاصة.",
+        "Blood group selections and the app demo stay in memory only. This site does not accept medical records or enroll donors. External sharing services have their own privacy policies.",
+        "لا نحفظ اختيار الفصيلة أو إعدادات العرض التجريبي بعد إعادة التحميل. لا يستقبل الموقع سجلات طبية أو يسجّل متبرعين. تخضع خدمات المشاركة الخارجية لسياساتها الخاصة.",
       ),
     ],
     terms: [
@@ -295,17 +290,6 @@ function App() {
               ))}
             </nav>
             <div className="flex items-center gap-6">
-              <button
-                className="lang"
-                onClick={() => {
-                  localStorage.setItem("nidaa-language", ar ? "en" : "ar");
-                  setAr(!ar);
-                  setMenu(false);
-                }}
-              >
-                <Globe2 size={17} />
-                {ar ? "English" : "العربية"}
-              </button>
               <a className="pill outlineBtn appLink magnet" href="#download">
                 {labels[5]}
                 <Download size={16} />
