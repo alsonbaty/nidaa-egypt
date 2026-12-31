@@ -1,0 +1,758 @@
+{
+  "name": "نداء 02 - طلب دم ومطابقة بالموديل",
+  "nodes": [
+    {
+      "id": "0737e8a1-619d-4676-97dc-87ca273d3d25",
+      "name": "Sticky Note 951e7609",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -240
+      ],
+      "parameters": {
+        "content": "## نداء 02: طلب دم ومطابقة بالموديل\nبنك الدم يبعت الطلب، والموديل يستبعد غير المناسب ثم يرتّب الباقي باحتمال الموافقة، ويحسب نكلم كام واحد.\n\nالمتبرعين **اصطناعيين**، وواتساب **محاكاة**. النود المتوقف يتفعّل لما يبقى فيه رقم Meta معتمد.",
+        "color": 5,
+        "width": 760,
+        "height": 200
+      }
+    },
+    {
+      "id": "e8076be4-334e-46ba-b96a-475fbc84bd96",
+      "name": "نموذج بنك الدم",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "نداء: طلب دم",
+        "formDescription": "نموذج تجريبي لبنك الدم. كل المتبرعين اصطناعيين ومفيش رسايل بتتبعت.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "المحافظة",
+              "fieldName": "governorate",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "القاهرة"
+                  },
+                  {
+                    "option": "الجيزة"
+                  },
+                  {
+                    "option": "القليوبية"
+                  },
+                  {
+                    "option": "الدقهلية"
+                  },
+                  {
+                    "option": "الإسكندرية"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "الفصيلة المطلوبة",
+              "fieldName": "blood_group",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "A+"
+                  },
+                  {
+                    "option": "A-"
+                  },
+                  {
+                    "option": "O+"
+                  },
+                  {
+                    "option": "O-"
+                  },
+                  {
+                    "option": "B+"
+                  },
+                  {
+                    "option": "B-"
+                  },
+                  {
+                    "option": "AB+"
+                  },
+                  {
+                    "option": "AB-"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "عدد الأكياس",
+              "fieldName": "units_needed",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "مطلوب خلال كام ساعة",
+              "fieldName": "urgency_hours",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "3"
+                  },
+                  {
+                    "option": "24"
+                  },
+                  {
+                    "option": "72"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "ابعت النداء",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "الطلب وصل، والموديل بيرتب المتبرعين دلوقتي."
+            }
+          }
+        }
+      },
+      "webhookId": "9c7fb8ff-08de-4888-a1da-17b933071ecf"
+    },
+    {
+      "id": "d5817b82-eaeb-4599-9621-ba15cd972a18",
+      "name": "مراجعة الطلب",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        190
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const GOVS = ['القاهرة', 'الجيزة', 'القليوبية', 'الدقهلية', 'الإسكندرية'];\nconst GROUPS = ['A+', 'A-', 'O+', 'O-', 'B+', 'B-', 'AB+', 'AB-'];\nconst first = $input.first().json, f = first.body || first;\nconst units = Number(f.units_needed), hours = Number(f.urgency_hours), errors = [];\nif (!GOVS.includes(f.governorate)) errors.push('المحافظة غير معروفة');\nif (!GROUPS.includes(f.blood_group)) errors.push('الفصيلة غير صحيحة');\nif (!(Number.isInteger(units) && units >= 1 && units <= 12)) errors.push('عدد الأكياس لازم يكون من 1 لـ 12');\nif (!(hours >= 1 && hours <= 168)) errors.push('المدة لازم تكون من ساعة لـ 168 ساعة');\nreturn [{ json: { ok: !errors.length, errors: errors.join('، '), request: {\n  request_id: 'REQ-' + $now.toFormat('yyMMdd-HHmmss-SSS'), created_at: $now.toISO(), bank: 'بنك دم تجريبي - ' + f.governorate, governorate: f.governorate || '',\n  blood_group: f.blood_group || '', units_needed: units || 0, urgency_hours: hours || 0, status: 'open', contacted: 0, accepted: 0, source: first.body ? 'WEBHOOK' : first.formMode ? 'FORM' : 'DEMO' } } }];"
+      }
+    },
+    {
+      "id": "5e85dc23-b26b-43b2-8c17-8b8e8a456ae2",
+      "name": "طلب من التطبيق (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        190
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-request",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "3b21133b-d8a7-43e0-baf1-e4fc52bbf78c"
+    },
+    {
+      "id": "19335de9-b679-4bb1-ad7b-917e06e782e7",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        380
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "8d521c11-f8a0-476f-8f91-976161d4fbff",
+      "name": "طلب تجريبي",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        380
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{ \"governorate\": \"الدقهلية\", \"blood_group\": \"O+\", \"units_needed\": 3, \"urgency_hours\": 24 }"
+      }
+    },
+    {
+      "id": "b181ffa7-99f3-4ccf-a9d5-21b1b0eb10df",
+      "name": "الطلب سليم؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        190
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "55d36d72-e78b-4646-946c-41ce9a946862",
+      "name": "صف الطلب",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        860,
+        90
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json.request }}"
+      }
+    },
+    {
+      "id": "d322b69f-7c18-4c8d-b631-defd179987e8",
+      "name": "حفظ الطلب",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1060,
+        90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_requests"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ac5cdbfa-98c4-49d9-b36d-ecff37476978",
+      "name": "قراءة المتبرعين",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1260,
+        90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "398f9642-8a08-4da2-8527-a1d570788d7c",
+      "name": "الموديل: ترتيب المتبرعين",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1460,
+        90
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// موديل نداء للمطابقة: قواعد أمان تستبعد، ثم logistic regression يرتّب باحتمال الموافقة.\n// الأوزان متدربة على داتا اصطناعية (nidaa-models/weights.json)، فهي للعرض فقط.\nconst M = { intercept: -1.7108824585465192, base: 0.1673328312962212, prior: 4, km: -0.019015878640581536, prev5: 0.13983057747018787, since: -0.13838724417882522, first: -0.5107198793654786, past: 3.6380288032329653, h3: -0.5298418750593343, h24: 0.300008520195462, ramadan: -0.2573378245854492 };\nconst RAMADAN = [['2026-02-18', '2026-03-20'], ['2027-02-08', '2027-03-09'], ['2028-01-28', '2028-02-26']];\nconst GAP = { m: 84, f: 112 }; // WHO (2012): 12 أسبوع للرجال و16 للسيدات\nconst MAX_KM = 60, COOLDOWN = 7, SHOW_UP = 0.75, CONFIDENCE = 0.9, MAX_WAVE = 60;\nconst req = $('صف الطلب').first().json;\nconst CENTER = { 'القاهرة': [30.04, 31.24], 'الجيزة': [30.01, 31.21], 'القليوبية': [30.46, 31.18], 'الدقهلية': [31.04, 31.38], 'الإسكندرية': [31.2, 29.92] }[req.governorate];\nconst today = $now.toFormat('yyyy-MM-dd');\nconst days = (d) => Math.round((Date.parse(today) - Date.parse(d)) / 864e5);\nconst ramadan = RAMADAN.some(([a, b]) => today >= a && today < b) ? 1 : 0;\nconst antigens = (g) => g.slice(0, -1).replace('O', '').split('').concat(g.endsWith('+') ? 'D' : []);\nconst canGive = (d, p) => antigens(d).every((a) => antigens(p).includes(a));\nconst distance = (d) => {\n  const r = Math.PI / 180, dLat = (d.lat - CENTER[0]) * r, dLon = (d.lon - CENTER[1]) * r;\n  const h = Math.sin(dLat / 2) ** 2 + Math.cos(CENTER[0] * r) * Math.cos(d.lat * r) * Math.sin(dLon / 2) ** 2;\n  return 12742 * Math.asin(Math.sqrt(h));\n};\nconst excludedWhy = (d, km) => {\n  if (d.consent !== true) return 'بدون موافقة';\n  if (!d.blood_group) return 'فصيلة غير معروفة';\n  if (!canGive(d.blood_group, req.blood_group)) return 'فصيلة غير متوافقة';\n  if (km > MAX_KM) return 'أبعد من 60 كم';\n  if (d.previous_donations > 0 && !d.last_donation_date) return 'تاريخ آخر تبرع ناقص';\n  if (d.last_donation_date && days(d.last_donation_date) < (GAP[d.sex] || GAP.f)) return 'لسه ما عداش ميعاد التبرع';\n  if (d.last_contact_date && days(d.last_contact_date) < COOLDOWN) return 'اتكلم خلال آخر 7 أيام';\n  return '';\n};\nconst probability = (d, km) => {\n  const since = d.last_donation_date ? days(d.last_donation_date) : 0;\n  const z = M.intercept + M.km * km + M.prev5 * Math.min(d.previous_donations, 5) + M.since * Math.min(since, 700) / 100\n    + M.first * (d.previous_donations === 0 ? 1 : 0) + M.past * (d.accepts_count + M.prior * M.base) / (d.contacts_count + M.prior)\n    + M.h3 * (req.urgency_hours <= 3 ? 1 : 0) + M.h24 * (req.urgency_hours > 3 && req.urgency_hours <= 24 ? 1 : 0) + M.ramadan * ramadan;\n  return 1 / (1 + Math.exp(-z));\n};\nconst excluded = {}, ranked = [];\nconst donors = $input.all().map((i) => i.json).filter((d) => d.donor_id);\nfor (const d of donors) {\n  const km = distance(d), why = excludedWhy(d, km);\n  if (why) { excluded[why] = (excluded[why] || 0) + 1; continue; }\n  ranked.push({ donor_id: d.donor_id, blood_group: d.blood_group, distance_km: Math.round(km * 10) / 10, probability: probability(d, km), contacts_count: d.contacts_count, last_contact_date: d.last_contact_date || '' });\n}\n// نفس الفصيلة الأول، بعدها المتوافقة، وO- في الآخر للحفاظ عليها\nconst tier = (g) => g === req.blood_group ? 0 : g === 'O-' ? 2 : 1;\nranked.sort((a, b) => tier(a.blood_group) - tier(b.blood_group) || b.probability - a.probability || (a.last_contact_date < b.last_contact_date ? -1 : 1));\n// كام متبرع نكلمه عشان نوصل لاحتمال 90% إن العدد يكتمل\nlet short = [1].concat(Array(req.units_needed - 1).fill(0)), suggested = null;\nfor (let i = 0; i < ranked.length && suggested === null; i++) {\n  const p = ranked[i].probability * SHOW_UP;\n  short = short.map((v, j) => v * (1 - p) + (j ? short[j - 1] * p : 0));\n  if (1 - short.reduce((a, b) => a + b, 0) >= CONFIDENCE) suggested = i + 1;\n}\nconst picked = ranked.slice(0, Math.min(suggested || ranked.length, MAX_WAVE)).map((d, i) => ({ rank: i + 1, ...d, probability: Math.round(d.probability * 1000) / 1000 }));\nreturn [{ json: { request_id: req.request_id, donors_checked: donors.length, eligible: ranked.length, suggested_contacts: suggested, enough_for_90_percent: suggested !== null && suggested <= MAX_WAVE, contacting: picked.length, excluded, picked } }];"
+      }
+    },
+    {
+      "id": "03c103ef-c3c8-48f0-967b-e04c513300e5",
+      "name": "فيه متبرعين مناسبين؟",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        90
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.contacting }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "rightValue": 0
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "ef8e74dc-1cfb-4946-9599-5384414ffd56",
+      "name": "تجهيز رسائل واتساب",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        860,
+        480
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// بصيغة WhatsApp Cloud API، قالب nidaa_call. الرقم هنا كود متبرع اصطناعي وليس موبايل.\nconst r = $('صف الطلب').first().json, when = r.urgency_hours <= 3 ? 'حالا' : 'خلال ' + r.urgency_hours + ' ساعة';\nconst button = (index, payload) => ({ type: 'button', sub_type: 'quick_reply', index, parameters: [{ type: 'payload', payload }] });\nreturn $input.first().json.picked.map((d) => ({ json: {\n  request_id: r.request_id, donor_id: d.donor_id, direction: 'out', intent: 'call',\n  body: 'نداء من ' + r.bank + '، ' + r.governorate + ': محتاجين متبرع ' + r.blood_group + ' ' + when + '. تقدر تتبرع؟',\n  payload: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: d.donor_id, type: 'template', template: { name: 'nidaa_call', language: { code: 'ar' }, components: [\n    { type: 'body', parameters: [r.bank, r.governorate, r.blood_group, when].map((text) => ({ type: 'text', text })) },\n    button('0', 'call:yes:' + r.request_id), button('1', 'call:no:' + r.request_id)] } }),\n  status: 'SIMULATED', probability: d.probability, distance_km: d.distance_km, at: $now.toISO() } }));"
+      }
+    },
+    {
+      "id": "41501b0b-82ed-47a0-b8fb-69ae10cc3db0",
+      "name": "WhatsApp Cloud API (متوقف)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1060,
+        480
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v26.0/PHONE_NUMBER_ID/messages",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.payload }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "id": "df2f62c7-f9df-44e9-95ee-5d962458239d",
+      "name": "تسجيل الرسائل (محاكاة)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1260,
+        480
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_messages"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d431bf1d-cbbf-4456-91e0-6e2802154953",
+      "name": "تحديث آخر تواصل",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1460,
+        480
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "donor_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.donor_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "last_contact_date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "contacts_count": "={{ $('الموديل: ترتيب المتبرعين').first().json.picked[$itemIndex].contacts_count + 1 }}"
+          },
+          "schema": [
+            {
+              "id": "last_contact_date",
+              "displayName": "last_contact_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contacts_count",
+              "displayName": "contacts_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "9f53f0c4-9b3f-4990-8019-647970cccca8",
+      "name": "تحديث الطلب",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        480
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_requests"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "request_id",
+              "condition": "eq",
+              "keyValue": "={{ $('صف الطلب').first().json.request_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "contacted": "={{ $('الموديل: ترتيب المتبرعين').first().json.contacting }}"
+          },
+          "schema": [
+            {
+              "id": "contacted",
+              "displayName": "contacted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "379b4e1d-7c1f-4080-a28a-615abad39488",
+      "name": "ملخص النداء",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1900,
+        480
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { request_id: $('صف الطلب').first().json.request_id, donors_checked: $('الموديل: ترتيب المتبرعين').first().json.donors_checked, eligible: $('الموديل: ترتيب المتبرعين').first().json.eligible, contacted: $('الموديل: ترتيب المتبرعين').first().json.contacting, enough_for_90_percent: $('الموديل: ترتيب المتبرعين').first().json.enough_for_90_percent, whatsapp: 'SIMULATED' } }}"
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "235a9776-84cb-419d-81a2-323d89859a18",
+      "name": "مفيش متبرعين: بلّغ بنك الدم",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1900,
+        190
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a",
+              "name": "alert",
+              "value": "مفيش متبرعين مناسبين دلوقتي. محتاجين تنسيق مع بنك دم تاني.",
+              "type": "string"
+            },
+            {
+              "id": "b",
+              "name": "excluded",
+              "value": "={{ $json.excluded }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a8b30429-f1e1-44d3-9a69-70fbf0b35e0a",
+      "name": "طلب مرفوض",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        860,
+        280
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r",
+              "name": "reason",
+              "value": "={{ $json.errors }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "نموذج بنك الدم": {
+      "main": [
+        [
+          {
+            "node": "مراجعة الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مراجعة الطلب": {
+      "main": [
+        [
+          {
+            "node": "الطلب سليم؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلب من التطبيق (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "مراجعة الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "طلب تجريبي",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلب تجريبي": {
+      "main": [
+        [
+          {
+            "node": "مراجعة الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الطلب سليم؟": {
+      "main": [
+        [
+          {
+            "node": "صف الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "طلب مرفوض",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "صف الطلب": {
+      "main": [
+        [
+          {
+            "node": "حفظ الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حفظ الطلب": {
+      "main": [
+        [
+          {
+            "node": "قراءة المتبرعين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قراءة المتبرعين": {
+      "main": [
+        [
+          {
+            "node": "الموديل: ترتيب المتبرعين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الموديل: ترتيب المتبرعين": {
+      "main": [
+        [
+          {
+            "node": "فيه متبرعين مناسبين؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "فيه متبرعين مناسبين؟": {
+      "main": [
+        [
+          {
+            "node": "تجهيز رسائل واتساب",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "مفيش متبرعين: بلّغ بنك الدم",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز رسائل واتساب": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Cloud API (متوقف)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Cloud API (متوقف)": {
+      "main": [
+        [
+          {
+            "node": "تسجيل الرسائل (محاكاة)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تسجيل الرسائل (محاكاة)": {
+      "main": [
+        [
+          {
+            "node": "تحديث آخر تواصل",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تحديث آخر تواصل": {
+      "main": [
+        [
+          {
+            "node": "تحديث الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تحديث الطلب": {
+      "main": [
+        [
+          {
+            "node": "ملخص النداء",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "active": false
+}

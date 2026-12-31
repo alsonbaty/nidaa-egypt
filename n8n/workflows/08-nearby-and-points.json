@@ -1,0 +1,413 @@
+{
+  "name": "نداء 08 - المستخدمين القريبين والنقط",
+  "nodes": [
+    {
+      "id": "5d8bf0fd-c757-4206-b233-9494e6edd118",
+      "name": "Sticky Note b82358e9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ],
+      "parameters": {
+        "content": "## نداء 08: المستخدمين القريبين والنقط\nكل موبايل بيحفظ نفسه بموافقة صاحبه، ويشوف الناس القريبة منه ونقطهم. المكان بيتقرّب لمربع حوالي 2 كم، واللي مش عاوز يظهر ما بيظهرش.\n\nالنقط من سجلات السيرفر: انضمام وحضور حملات ودعوات وتطوع. **مفيش نقط على التبرع نفسه.** لا موبايل ولا رقم قومي ولا فصيلة.",
+        "color": 5,
+        "width": 820,
+        "height": 230
+      }
+    },
+    {
+      "id": "d85b0e72-d038-4a19-b065-326763390307",
+      "name": "حفظ المستخدم (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-user-save",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "1c792eab-b960-4cf2-8e11-23368b0f5ff0"
+    },
+    {
+      "id": "693b7e3f-1f45-4c95-b93a-05f96caa0ab6",
+      "name": "نوع الطلب: حفظ",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"save\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "84d57f42-ff49-48f4-a6e9-bbce6cfd0906",
+      "name": "الطلب",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        360
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json }}"
+      }
+    },
+    {
+      "id": "c7a92862-ae2e-4150-acfd-46e9341a92d1",
+      "name": "مين جنبي؟ (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-nearby",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "cfaa259c-1a42-4dce-a021-c92c38d7cbc7"
+    },
+    {
+      "id": "0cdf74ad-a307-456d-8a97-9dcec64dea39",
+      "name": "نوع الطلب: القريبين",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"nearby\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "0091ea75-5082-4b0e-9eba-8e36905bd479",
+      "name": "صور القريبين (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        360
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-photos",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "6ff77828-2953-44bb-a0d9-1eb691f2dfed"
+    },
+    {
+      "id": "54d5b3ae-bfcd-4e69-98fe-e47e05baaa53",
+      "name": "نوع الطلب: الصور",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        360
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"photos\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "baae18fb-3bf5-4d76-8b61-6b50316e9fbe",
+      "name": "امسح بياناتي (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        540
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-user-delete",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "750214db-960d-486b-8d3e-44384249b201"
+    },
+    {
+      "id": "ed602216-83dd-423d-8894-e2d690fca1ca",
+      "name": "نوع الطلب: مسح",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        540
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"delete\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "07351f85-76ac-4e3d-aae2-3174c8350640",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        720
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "22af0633-912e-49ae-b9cc-5fa2523f6181",
+      "name": "مستخدم تجريبي",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        720
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"save\", demo: true, input: { id: \"DEM0TESTER000001\", secret: \"demo-device-secret-not-real-000000001\", nickname: \"محمد (تجريبي)\", lat: 31.04, lon: 31.38, visible: true, invite: \"DEM0TEST\", consent: true } } }}"
+      }
+    },
+    {
+      "id": "222a411a-b433-420c-b609-3ef6aa7fbc6c",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        360
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "0feb0510-17e3-49b3-aa87-e42a9c836392",
+      "name": "نداء على Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        900,
+        360
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: $(\"الطلب\").first().json.action, p_input: $(\"الطلب\").first().json.input ?? {}, p_demo: $(\"الطلب\").first().json.demo === true }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "871f45c3-a83c-4231-9e1b-0668e0241229",
+      "name": "الرد",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        360
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ typeof $json.ok === \"boolean\" ? $json : { ok: false, error: \"السيرفر مش متاح دلوقتي\" } }}"
+      }
+    }
+  ],
+  "connections": {
+    "حفظ المستخدم (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: حفظ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: حفظ": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الطلب": {
+      "main": [
+        [
+          {
+            "node": "عنوان القاعدة ومفتاحها",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مين جنبي؟ (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: القريبين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: القريبين": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "صور القريبين (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: الصور",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: الصور": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "امسح بياناتي (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: مسح",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: مسح": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "مستخدم تجريبي",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مستخدم تجريبي": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عنوان القاعدة ومفتاحها": {
+      "main": [
+        [
+          {
+            "node": "نداء على Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نداء على Supabase": {
+      "main": [
+        [
+          {
+            "node": "الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "active": false
+}

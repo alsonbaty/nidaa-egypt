@@ -1,0 +1,11 @@
+[
+  { "name": "nidaa_call", "language": "ar", "category": "UTILITY", "components": [
+    { "type": "BODY", "text": "نداء من {{1}}، {{2}}: محتاجين متبرع {{3}} {{4}}. تقدر تتبرع؟", "example": { "body_text": [["بنك دم تجريبي", "القاهرة", "O+", "خلال 24 ساعة"]] } },
+    { "type": "BUTTONS", "buttons": [{ "type": "QUICK_REPLY", "text": "أقدر أتبرع" }, { "type": "QUICK_REPLY", "text": "مش دلوقتي" }] } ] },
+  { "name": "nidaa_thanks", "language": "ar", "category": "UTILITY", "components": [
+    { "type": "BODY", "text": "شكراً على تبرعك النهارده يا {{1}}. ميعادك الجاي يوم {{2}}، وهنفكرك.", "example": { "body_text": [["كريم", "18 مارس 2027"]] } } ] },
+  { "name": "nidaa_reached", "language": "ar", "category": "UTILITY", "components": [
+    { "type": "BODY", "text": "أهلاً {{1}}، الكيس اللي اتبرعت بيه وصل لمريض. شكراً ليك.", "example": { "body_text": [["كريم"]] } } ] },
+  { "name": "nidaa_reminder", "language": "ar", "category": "UTILITY", "components": [
+    { "type": "BODY", "text": "أهلاً {{1}}، عدّت الفترة المطلوبة من آخر تبرع، وتقدر تتبرع تاني لو صحتك تسمح. هنكلمك أول ما فصيلتك تتطلب.", "example": { "body_text": [["كريم"]] } } ] }
+]

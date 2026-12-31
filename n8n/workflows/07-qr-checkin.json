@@ -1,0 +1,301 @@
+{
+  "name": "نداء 07 - وصول المتبرع بالـ QR",
+  "nodes": [
+    {
+      "id": "f96e207a-ee65-499c-a795-7e61642293a9",
+      "name": "Sticky Note b32be979",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ],
+      "parameters": {
+        "content": "## نداء 07: وصول المتبرع بالـ QR\nالمتبرع يمسح QR الحملة بدل ما يمضي في كشف، والمنظم يشوف مين وصل. بيتسجل رقم عشوائي ووقت الوصول بس: **من غير اسم ولا موبايل ولا فصيلة.**\n\nتسجيل الوصول مش معناه إن التبرع تم، ده قرار الدكتور.",
+        "color": 5,
+        "width": 820,
+        "height": 230
+      }
+    },
+    {
+      "id": "1d6d899e-3338-4c55-b472-a14640956baa",
+      "name": "المتبرع مسح QR الحملة (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-checkin",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "2e88a24e-e3c3-456e-aa58-a17035f7f0bb"
+    },
+    {
+      "id": "3b7996a3-9c69-490c-95fd-fb1301913394",
+      "name": "نوع الطلب: تسجيل وصول",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"checkin\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "73d6934c-6fe7-4888-9a95-43fc3babb9cb",
+      "name": "الطلب",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        180
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json }}"
+      }
+    },
+    {
+      "id": "d98bbffa-94aa-4533-9db0-cba6a194d2cc",
+      "name": "المنظم بيشوف اللي وصلوا (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-checkins",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "a76c3b4f-715c-4d23-aea3-a57e2f289c74"
+    },
+    {
+      "id": "bbc9e3d0-e6e3-4115-b64d-a414c1c9739f",
+      "name": "نوع الطلب: قايمة الوصول",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"checkins\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "6991b133-5785-47f5-906b-2e8481db9f66",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        360
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "27e6c4e7-05ea-480a-a01f-a285f771c685",
+      "name": "متبرع تجريبي وصل",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        360
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"checkin\", demo: true, input: { campaign: \"LATEST\", donor: Array.from({ length: 16 }, () => \"0123456789ABCDEFGHJKMNPQRSTVWXYZ\"[Math.floor(Math.random() * 32)]).join(\"\") } } }}"
+      }
+    },
+    {
+      "id": "33b28b45-4008-4ada-a622-1282934b21de",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        180
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "1a2b02ca-1200-49e4-af27-99a3535833b8",
+      "name": "نداء على Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        900,
+        180
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: $(\"الطلب\").first().json.action, p_input: $(\"الطلب\").first().json.input ?? {}, p_demo: $(\"الطلب\").first().json.demo === true }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "633fe6b0-450b-4e6c-bf99-a51d1eb2a0ee",
+      "name": "الرد",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        180
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ typeof $json.ok === \"boolean\" ? $json : { ok: false, error: \"السيرفر مش متاح دلوقتي\" } }}"
+      }
+    }
+  ],
+  "connections": {
+    "المتبرع مسح QR الحملة (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: تسجيل وصول",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: تسجيل وصول": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الطلب": {
+      "main": [
+        [
+          {
+            "node": "عنوان القاعدة ومفتاحها",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "المنظم بيشوف اللي وصلوا (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: قايمة الوصول",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: قايمة الوصول": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "متبرع تجريبي وصل",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "متبرع تجريبي وصل": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عنوان القاعدة ومفتاحها": {
+      "main": [
+        [
+          {
+            "node": "نداء على Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نداء على Supabase": {
+      "main": [
+        [
+          {
+            "node": "الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "active": false
+}

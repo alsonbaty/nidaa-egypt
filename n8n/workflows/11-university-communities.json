@@ -1,0 +1,523 @@
+{
+  "name": "نداء 11 - كوميونيتيز الجامعات",
+  "nodes": [
+    {
+      "id": "f4f66474-59ba-4f08-82b2-75977a81a8c9",
+      "name": "Sticky Note e2839c42",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ],
+      "parameters": {
+        "content": "## نداء 11: كوميونيتيز الجامعات\nكل كوميونيتي تبع جامعة، وله تصنيف وقائد وأعضاء. الجديد بيستنى المراجعة في ورك فلو 10 قبل ما يظهر للناس.\n\nنقاط الكوميونيتي: 20 لكل عضو، 100 لكل حملة وصلها متبرعين، 10 لكل وصول. أسماء الأعضاء بيشوفها القائد بس.",
+        "color": 5,
+        "width": 820,
+        "height": 230
+      }
+    },
+    {
+      "id": "6b895230-3108-4e01-a0b0-164419e074e3",
+      "name": "دوّر على كوميونيتي (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-communities",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "277bec59-2ba3-4df7-8b6a-bb1c426da856"
+    },
+    {
+      "id": "99dc7b0b-e82c-440e-a572-ff40aadf40e1",
+      "name": "نوع الطلب: القايمة",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"communities\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "5c706574-4eec-4c49-a936-0ca0e8e3c83e",
+      "name": "الطلب",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        540
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json }}"
+      }
+    },
+    {
+      "id": "de5eb8f5-462f-4772-ad71-8dc0990d9994",
+      "name": "اعمل كوميونيتي (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-community-create",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "fcd3df83-816d-43a9-a52d-3e4827b0f003"
+    },
+    {
+      "id": "7144e5bf-129a-41a5-b636-4c1bbbbb5318",
+      "name": "نوع الطلب: إنشاء",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"community_create\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "d64f472c-977b-4dff-bd2e-54c51b1cf17d",
+      "name": "انضم (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        360
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-community-join",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "4d53b712-e56f-4dc2-8e9e-5e758da1da02"
+    },
+    {
+      "id": "914a7de8-d517-44ae-b41c-b154c4f22c5b",
+      "name": "نوع الطلب: انضمام",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        360
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"join\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "ccdd60fc-a3b8-4686-950f-664bb7171f15",
+      "name": "اخرج (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        540
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-community-leave",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "8741089f-58f4-4db0-8760-921c6c3e3b55"
+    },
+    {
+      "id": "be7d665c-4dee-453d-be67-81dbbaca0de4",
+      "name": "نوع الطلب: خروج",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        540
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"leave\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "9bac9566-3bd3-495e-80ac-a1b858381a1c",
+      "name": "الكوميونيتي بتاعي (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        720
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-community-mine",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "ce6d48e9-07b7-41c1-8265-31b9a78df1ee"
+    },
+    {
+      "id": "05b3edc6-c022-4b0e-be92-439c7bbdac43",
+      "name": "نوع الطلب: بتاعي",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        720
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"community_mine\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "70633320-1daf-4673-b73d-a5bf6752fce9",
+      "name": "غيّر دور عضو (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        900
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-community-role",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "2fedaefb-80e0-44ce-9ece-339ddd8f2ee4"
+    },
+    {
+      "id": "c433e9a6-7ce2-4deb-91ad-8e2490964dbf",
+      "name": "نوع الطلب: الأدوار",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        900
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"community_role\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "50499bca-24eb-468c-a370-c96a7250a294",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1080
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "82b32712-3d2b-46f9-bbcf-c3c37fabff58",
+      "name": "قايمة تجريبية",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        1080
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"communities\", demo: true, input: { q: \"\", category: \"\" } } }}"
+      }
+    },
+    {
+      "id": "e84dc467-8814-4e65-9bc6-61696ce45073",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        540
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "8d5acd83-103e-4f5b-80c4-5796ac90e714",
+      "name": "نداء على Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        900,
+        540
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: $(\"الطلب\").first().json.action, p_input: $(\"الطلب\").first().json.input ?? {}, p_demo: $(\"الطلب\").first().json.demo === true }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "95563a4a-6d91-49a7-a21e-5086a654f3e1",
+      "name": "الرد",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        540
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ typeof $json.ok === \"boolean\" ? $json : { ok: false, error: \"السيرفر مش متاح دلوقتي\" } }}"
+      }
+    }
+  ],
+  "connections": {
+    "دوّر على كوميونيتي (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: القايمة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: القايمة": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الطلب": {
+      "main": [
+        [
+          {
+            "node": "عنوان القاعدة ومفتاحها",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اعمل كوميونيتي (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: إنشاء",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: إنشاء": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "انضم (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: انضمام",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: انضمام": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اخرج (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: خروج",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: خروج": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الكوميونيتي بتاعي (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: بتاعي",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: بتاعي": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "غيّر دور عضو (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: الأدوار",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: الأدوار": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "قايمة تجريبية",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قايمة تجريبية": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عنوان القاعدة ومفتاحها": {
+      "main": [
+        [
+          {
+            "node": "نداء على Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نداء على Supabase": {
+      "main": [
+        [
+          {
+            "node": "الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "active": false
+}

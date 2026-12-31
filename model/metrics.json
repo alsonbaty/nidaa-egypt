@@ -1,0 +1,79 @@
+{
+ "forecast_malaysia_real_donations": {
+  "train_rows": 355836,
+  "test_rows": 4940,
+  "test_weeks": 95,
+  "test_from": "2025-01-01",
+  "test_to": "2026-10-27",
+  "wape": {
+   "last_week": 0.2151,
+   "mean_28_days": 0.1874,
+   "poisson_regression": 0.1681,
+   "lightgbm": 0.1566
+  },
+  "gain_over_mean28_ci95": [
+   0.0071,
+   0.0313
+  ],
+  "upper90_coverage": 0.9045,
+  "wape_ramadan_weeks": {
+   "last_week": 0.374,
+   "mean_28_days": 0.3503,
+   "poisson_regression": 0.2979,
+   "lightgbm": 0.2102
+  }
+ },
+ "forecast_egypt_synthetic_demand": {
+  "train_rows": 97200,
+  "test_rows": 5616,
+  "test_weeks": 26,
+  "test_from": "2026-06-01",
+  "test_to": "2026-11-29",
+  "wape": {
+   "last_week": 0.2738,
+   "mean_28_days": 0.2213,
+   "poisson_regression": 0.2054,
+   "lightgbm": 0.2015
+  },
+  "gain_over_mean28_ci95": [
+   0.0127,
+   0.0192
+  ],
+  "upper90_coverage": 0.8967
+ },
+ "matching_egypt_synthetic": {
+  "train_contacts": 51789,
+  "test_contacts": 16689,
+  "test_from": "2026-06-01",
+  "test_acceptance": 0.1922,
+  "auc": {
+   "nearest_first": 0.5585,
+   "logistic_regression": 0.7626,
+   "lightgbm": 0.761
+  },
+  "brier": {
+   "constant": 0.1559,
+   "logistic_regression": 0.1314
+  },
+  "mean_predicted": 0.2005,
+  "acceptance_top_half": {
+   "nearest_first": 0.2201,
+   "logistic_regression": 0.2928,
+   "lightgbm": 0.2923
+  },
+  "top_half_gain_ci95": [
+   0.0649,
+   0.0805
+  ]
+ },
+ "donor_return_taiwan_real": {
+  "donors": 748,
+  "duplicate_rows": 215,
+  "donated_share": 0.238,
+  "auc_logistic_mean": 0.7447,
+  "auc_logistic_sd": 0.035,
+  "auc_logistic_mean_without_duplicates": 0.7334,
+  "auc_recency_only": 0.6985,
+  "donated_share_top_quarter": 0.4706
+ }
+}

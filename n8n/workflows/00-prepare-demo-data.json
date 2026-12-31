@@ -1,0 +1,1008 @@
+{
+  "name": "نداء 00 - تجهيز الداتا التجريبية",
+  "nodes": [
+    {
+      "id": "f0587da4-fbbc-4301-9548-d726d68e9073",
+      "name": "Sticky Note 23ffcc43",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -280
+      ],
+      "parameters": {
+        "content": "## نداء 00: تجهيز الداتا التجريبية\nيعمل الجداول، ويملاها بداتا **اصطناعية بالكامل**: 1,500 متبرع و119 يوم رصيد، ومنظمين وحملة ومستخدمين وكوميونيتيز تجريبيين على Supabase.\n\nتشغيله تاني بيرجّع الداتا التجريبية للبداية. الحملات والمستخدمين والسفراء والكوميونيتيز الحقيقيين ما بيتمسحوش.",
+        "color": 5,
+        "width": 820,
+        "height": 230
+      }
+    },
+    {
+      "id": "dcda2663-f676-490f-b9cc-bfa0fef5ef64",
+      "name": "تشغيل التجهيز",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f6c50ebb-9495-4da6-870a-a58fffbfb448",
+      "name": "جدول المتبرعين",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_donors",
+        "columns": {
+          "column": [
+            {
+              "name": "donor_id",
+              "type": "string"
+            },
+            {
+              "name": "sex",
+              "type": "string"
+            },
+            {
+              "name": "age",
+              "type": "number"
+            },
+            {
+              "name": "blood_group",
+              "type": "string"
+            },
+            {
+              "name": "governorate",
+              "type": "string"
+            },
+            {
+              "name": "lat",
+              "type": "number"
+            },
+            {
+              "name": "lon",
+              "type": "number"
+            },
+            {
+              "name": "consent",
+              "type": "boolean"
+            },
+            {
+              "name": "previous_donations",
+              "type": "number"
+            },
+            {
+              "name": "last_donation_date",
+              "type": "string"
+            },
+            {
+              "name": "last_contact_date",
+              "type": "string"
+            },
+            {
+              "name": "contacts_count",
+              "type": "number"
+            },
+            {
+              "name": "accepts_count",
+              "type": "number"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "65c6b23f-c073-4199-a2bd-17ded562eb45",
+      "name": "جدول الرصيد اليومي",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_stock",
+        "columns": {
+          "column": [
+            {
+              "name": "date",
+              "type": "string"
+            },
+            {
+              "name": "bank",
+              "type": "string"
+            },
+            {
+              "name": "blood_group",
+              "type": "string"
+            },
+            {
+              "name": "units_requested",
+              "type": "number"
+            },
+            {
+              "name": "stock_end",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "4976721d-0b8d-43dd-badd-a596e5a4e4be",
+      "name": "جدول الطلبات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_requests",
+        "columns": {
+          "column": [
+            {
+              "name": "request_id",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "string"
+            },
+            {
+              "name": "bank",
+              "type": "string"
+            },
+            {
+              "name": "governorate",
+              "type": "string"
+            },
+            {
+              "name": "blood_group",
+              "type": "string"
+            },
+            {
+              "name": "units_needed",
+              "type": "number"
+            },
+            {
+              "name": "urgency_hours",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "contacted",
+              "type": "number"
+            },
+            {
+              "name": "accepted",
+              "type": "number"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "5e696fd3-2de9-4c75-8028-4a6f586a50ac",
+      "name": "جدول الرسائل",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_messages",
+        "columns": {
+          "column": [
+            {
+              "name": "request_id",
+              "type": "string"
+            },
+            {
+              "name": "donor_id",
+              "type": "string"
+            },
+            {
+              "name": "direction",
+              "type": "string"
+            },
+            {
+              "name": "intent",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "type": "string"
+            },
+            {
+              "name": "payload",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "probability",
+              "type": "number"
+            },
+            {
+              "name": "distance_km",
+              "type": "number"
+            },
+            {
+              "name": "at",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "19c85884-423f-4ad1-8545-9bd1fe85ef01",
+      "name": "جدول التوقعات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_forecast",
+        "columns": {
+          "column": [
+            {
+              "name": "run_date",
+              "type": "string"
+            },
+            {
+              "name": "bank",
+              "type": "string"
+            },
+            {
+              "name": "blood_group",
+              "type": "string"
+            },
+            {
+              "name": "expected_units",
+              "type": "number"
+            },
+            {
+              "name": "upper_90",
+              "type": "number"
+            },
+            {
+              "name": "stock",
+              "type": "number"
+            },
+            {
+              "name": "risk",
+              "type": "string"
+            },
+            {
+              "name": "method",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "78fe5606-15ca-4194-a49b-f8aed4a5a2a6",
+      "name": "جدول الإشعارات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_notifications",
+        "columns": {
+          "column": [
+            {
+              "name": "campaign_id",
+              "type": "string"
+            },
+            {
+              "name": "donor_id",
+              "type": "string"
+            },
+            {
+              "name": "distance_km",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "at",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "7daca6b4-7ca9-418b-986c-ae4c938f1c95",
+      "name": "جدول إعدادات القاعدة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_settings",
+        "columns": {
+          "column": [
+            {
+              "name": "url",
+              "type": "string"
+            },
+            {
+              "name": "publishable_key",
+              "type": "string"
+            },
+            {
+              "name": "server_key",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "cff9a1b1-8c0d-448b-b67b-9e799a50d51d",
+      "name": "جدول المراجعة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "nidaa_review",
+        "columns": {
+          "column": [
+            {
+              "name": "kind",
+              "type": "string"
+            },
+            {
+              "name": "ref",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "university",
+              "type": "string"
+            },
+            {
+              "name": "details",
+              "type": "string"
+            },
+            {
+              "name": "decision",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "0cdbae6d-8905-40b0-9f6e-811b602c8b7f",
+      "name": "تفريغ المتبرعين",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "31c163b4-e1ac-4c1e-992a-8335c661f964",
+      "name": "تفريغ الرصيد",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_stock"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "4cd00002-c189-45e4-8821-9b279db853be",
+      "name": "تفريغ الطلبات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_requests"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "1850ed1a-a8c5-48fe-9e22-2de2751fadc7",
+      "name": "تفريغ الرسائل",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_messages"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "7feb62fa-cb22-4630-a1a7-8a4ae38f9dad",
+      "name": "تفريغ التوقعات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_forecast"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "9ffaf601-549d-43da-827b-5f2993dcb5bc",
+      "name": "تفريغ الإشعارات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_notifications"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "gt",
+              "keyValue": "0"
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "3d2286ba-efb6-40ad-8fc6-9d1187ea714a",
+      "name": "توليد متبرعين (اصطناعي)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        440
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// داتا اصطناعية بالكامل: لا يوجد متبرع حقيقي، ولا أسماء ولا أرقام موبايل.\n// نسب الفصائل: Eid et al. (2022)، بنك دم مستشفى الفيوم الجامعي. الباقي افتراضات للعرض.\nlet x = 2026;\nconst rnd = () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; };\nconst pick = (list, w) => { let r = rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < list.length; i++) { r -= w[i]; if (r < 0) return list[i]; } return list[list.length - 1]; };\nconst GROUPS = ['A+', 'A-', 'O+', 'O-', 'B+', 'B-', 'AB+', 'AB-'];\nconst W = [3233, 267, 2223, 237, 2011, 175, 746, 46];\nconst GOVS = [['القاهرة', 30.04, 31.24], ['الجيزة', 30.01, 31.21], ['القليوبية', 30.46, 31.18], ['الدقهلية', 31.04, 31.38], ['الإسكندرية', 31.2, 29.92]];\nconst ago = (d) => $now.minus({ days: d }).toFormat('yyyy-MM-dd');\nconst near = () => Math.round((rnd() + rnd() - 1) * 20) / 100;\nconst out = [];\nfor (let i = 0; i < 1500; i++) {\n  const g = pick(GOVS, [10.2, 9.5, 6.1, 7, 5.5]);\n  const prev = pick([0, 1, 2, 3, 4, 5], [30, 34, 16, 10, 6, 4]);\n  const contacts = Math.floor(rnd() * 9);\n  const willing = rnd() * 0.45;\n  let accepts = 0;\n  for (let k = 0; k < contacts; k++) if (rnd() < willing) accepts++;\n  out.push({ json: {\n    donor_id: 'SYN-D' + String(i).padStart(4, '0'), sex: rnd() < 0.7 ? 'm' : 'f', age: 18 + Math.floor(rnd() * 42),\n    blood_group: pick(GROUPS, W), governorate: g[0], lat: Math.round((g[1] + near()) * 100) / 100, lon: Math.round((g[2] + near()) * 100) / 100,\n    consent: rnd() < 0.95, previous_donations: prev, last_donation_date: prev ? ago(10 + Math.floor(rnd() * 600)) : '',\n    last_contact_date: contacts ? ago(1 + Math.floor(rnd() * 90)) : '', contacts_count: contacts, accepts_count: accepts, source: 'SYNTHETIC' } });\n}\nreturn out;"
+      }
+    },
+    {
+      "id": "fe21cf60-2a47-4a6f-9a4b-2ac8df699f7f",
+      "name": "حفظ المتبرعين",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        440
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {
+          "optimizeBulk": true
+        }
+      }
+    },
+    {
+      "id": "70f63957-808d-48ba-a107-5a13bcab1794",
+      "name": "توليد رصيد وطلب (اصطناعي)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        440
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// 119 يوم × 3 بنوك × 8 فصائل. أرقام اصطناعية للعرض، لا تصف أي بنك دم حقيقي.\nlet x = 77;\nconst rnd = () => { x = (x * 1664525 + 1013904223) % 4294967296; return x / 4294967296; };\nconst poisson = (m) => { const l = Math.exp(-m); let k = 0, p = rnd(); while (p > l) { k++; p *= rnd(); } return k; };\nconst GROUPS = ['A+', 'A-', 'O+', 'O-', 'B+', 'B-', 'AB+', 'AB-'];\nconst SHARE = [2634, 300, 1962, 234, 1746, 162, 960, 36].map((v) => v / 8034);\nconst WEEK = [1.1, 1.05, 1.1, 1, 0.75, 0.85, 1.1]; // الاثنين إلى الأحد\nconst BANKS = [['بنك دم تجريبي - القاهرة', 36], ['بنك دم تجريبي - الجيزة', 34], ['بنك دم تجريبي - الدقهلية', 27]];\nconst out = [];\nfor (const [bank, total] of BANKS) GROUPS.forEach((blood_group, g) => {\n  const mean = total * SHARE[g];\n  const cover = 5 + rnd() * 10; // الرصيد يكفي كام يوم\n  for (let d = 119; d >= 1; d--) {\n    const day = $now.minus({ days: d });\n    out.push({ json: { date: day.toFormat('yyyy-MM-dd'), bank, blood_group, units_requested: poisson(mean * WEEK[day.weekday - 1]), stock_end: Math.round(mean * cover * (0.85 + rnd() * 0.3)) } });\n  }\n});\nreturn out;"
+      }
+    },
+    {
+      "id": "fc094ba1-eab6-4897-a8e1-01970c116e0f",
+      "name": "حفظ الرصيد",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        440
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_stock"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {
+          "optimizeBulk": true
+        }
+      }
+    },
+    {
+      "id": "63480015-237d-4eea-870c-0071cfc276e6",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        440
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "da25af31-5ffe-4ab2-b2d3-6a963976c73c",
+      "name": "داتا تجريبية على Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1320,
+        440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: \"demo_reset\", p_input: {}, p_demo: true }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "تشغيل التجهيز": {
+      "main": [
+        [
+          {
+            "node": "جدول المتبرعين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول المتبرعين": {
+      "main": [
+        [
+          {
+            "node": "جدول الرصيد اليومي",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول الرصيد اليومي": {
+      "main": [
+        [
+          {
+            "node": "جدول الطلبات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول الطلبات": {
+      "main": [
+        [
+          {
+            "node": "جدول الرسائل",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول الرسائل": {
+      "main": [
+        [
+          {
+            "node": "جدول التوقعات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول التوقعات": {
+      "main": [
+        [
+          {
+            "node": "جدول الإشعارات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول الإشعارات": {
+      "main": [
+        [
+          {
+            "node": "جدول إعدادات القاعدة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول إعدادات القاعدة": {
+      "main": [
+        [
+          {
+            "node": "جدول المراجعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "جدول المراجعة": {
+      "main": [
+        [
+          {
+            "node": "تفريغ المتبرعين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تفريغ المتبرعين": {
+      "main": [
+        [
+          {
+            "node": "تفريغ الرصيد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تفريغ الرصيد": {
+      "main": [
+        [
+          {
+            "node": "تفريغ الطلبات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تفريغ الطلبات": {
+      "main": [
+        [
+          {
+            "node": "تفريغ الرسائل",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تفريغ الرسائل": {
+      "main": [
+        [
+          {
+            "node": "تفريغ التوقعات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تفريغ التوقعات": {
+      "main": [
+        [
+          {
+            "node": "تفريغ الإشعارات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تفريغ الإشعارات": {
+      "main": [
+        [
+          {
+            "node": "توليد متبرعين (اصطناعي)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "توليد متبرعين (اصطناعي)": {
+      "main": [
+        [
+          {
+            "node": "حفظ المتبرعين",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حفظ المتبرعين": {
+      "main": [
+        [
+          {
+            "node": "توليد رصيد وطلب (اصطناعي)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "توليد رصيد وطلب (اصطناعي)": {
+      "main": [
+        [
+          {
+            "node": "حفظ الرصيد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حفظ الرصيد": {
+      "main": [
+        [
+          {
+            "node": "عنوان القاعدة ومفتاحها",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عنوان القاعدة ومفتاحها": {
+      "main": [
+        [
+          {
+            "node": "داتا تجريبية على Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "active": false
+}

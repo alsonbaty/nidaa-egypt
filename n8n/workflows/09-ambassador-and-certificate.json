@@ -1,0 +1,413 @@
+{
+  "name": "نداء 09 - طلب سفير وشهادته",
+  "nodes": [
+    {
+      "id": "4f78a532-85e4-4ed2-8033-65be0bfe4dcf",
+      "name": "Sticky Note 2545e7e7",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ],
+      "parameters": {
+        "content": "## نداء 09: طلب سفير وشهادته\nالطالب يقدّم، والطلب يستنى مراجعة بني آدم في ورك فلو 10. لو اتوافق عليه بياخد كود منظم خاص بيه.\n\nالشهادة أرقامها من سجلات السيرفر، وأي حد معاه رقمها يقدر يتأكد منها. **صورة الكارنيه ما بتتبعتش هنا.**",
+        "color": 5,
+        "width": 820,
+        "height": 230
+      }
+    },
+    {
+      "id": "35ba8e4f-3099-47d4-8417-ddd69d0358f3",
+      "name": "قدّم كسفير (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-ambassador-apply",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "6aa08ac5-7d71-4f17-89de-27832bf00272"
+    },
+    {
+      "id": "9b0b9707-180b-4fa4-a6ee-5c8510b58df0",
+      "name": "نوع الطلب: تقديم",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"apply\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "9302c5b2-d1a3-4548-b36c-421cfe3943e7",
+      "name": "الطلب",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        360
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json }}"
+      }
+    },
+    {
+      "id": "659207bc-08c5-48dd-83ab-d6587381ae56",
+      "name": "طلبي وصل لفين؟ (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-ambassador-status",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "f3ebe7e4-b28e-4a86-ad7c-99423ab6890f"
+    },
+    {
+      "id": "ac144b58-023f-47fb-9c08-fe4eb5430b43",
+      "name": "نوع الطلب: الحالة",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"status\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "a9b8f087-2119-4318-baeb-95f5eba10827",
+      "name": "طلّع شهادتي (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        360
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-certificate-issue",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "5c170042-f56a-4b3b-9867-a94f512eb5fe"
+    },
+    {
+      "id": "e4740c7d-96cd-49c7-b64d-48a13b4d42a4",
+      "name": "نوع الطلب: إصدار شهادة",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        360
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"certificate_issue\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "afddc4e9-9729-46e3-9a6f-3f576f2e76dd",
+      "name": "الشهادة دي سليمة؟ (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        540
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-certificate",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "8e1a7f93-3aac-4334-ae60-30fa29fb80a7"
+    },
+    {
+      "id": "1e7977d2-a509-4b09-b124-b9a6f16cfffb",
+      "name": "نوع الطلب: تحقق من شهادة",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        540
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"certificate\", input: $json.body } }}"
+      }
+    },
+    {
+      "id": "da5052a1-3911-450d-8e36-7231d8138194",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        720
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "703ca11a-9fb7-436e-a812-c77b41783300",
+      "name": "طلب تجريبي",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        720
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"apply\", demo: true, input: { id: \"DEM0TESTER000001\", secret: \"demo-device-secret-not-real-000000001\", nickname: \"محمد (تجريبي)\", university: \"جامعة المنصورة الجديدة\", faculty: \"صيدلة\", role: \"سفير\", why: \"عاوز أنظم حملات في الكلية\", consent: true } } }}"
+      }
+    },
+    {
+      "id": "de7460bb-5d52-43df-bf60-0b0413da88ce",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        360
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "71d0e949-193a-40c6-b3cd-16ec3b57e13a",
+      "name": "نداء على Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        900,
+        360
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: $(\"الطلب\").first().json.action, p_input: $(\"الطلب\").first().json.input ?? {}, p_demo: $(\"الطلب\").first().json.demo === true }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "17996bf9-d9c9-4905-80fc-8aeb526f5b25",
+      "name": "الرد",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        360
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ typeof $json.ok === \"boolean\" ? $json : { ok: false, error: \"السيرفر مش متاح دلوقتي\" } }}"
+      }
+    }
+  ],
+  "connections": {
+    "قدّم كسفير (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: تقديم",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: تقديم": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الطلب": {
+      "main": [
+        [
+          {
+            "node": "عنوان القاعدة ومفتاحها",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلبي وصل لفين؟ (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: الحالة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: الحالة": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلّع شهادتي (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: إصدار شهادة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: إصدار شهادة": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الشهادة دي سليمة؟ (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: تحقق من شهادة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: تحقق من شهادة": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "طلب تجريبي",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "طلب تجريبي": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عنوان القاعدة ومفتاحها": {
+      "main": [
+        [
+          {
+            "node": "نداء على Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نداء على Supabase": {
+      "main": [
+        [
+          {
+            "node": "الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "active": false
+}

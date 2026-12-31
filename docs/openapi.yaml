@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: واجهة نداء للجهات
+  version: 0.1.0-proposal
+  description: مواصفات مقترحة لم تُنفذ بعد. لا تعيد أي بيانات شخصية أو صحية عن المتبرعين.
+servers:
+  - url: https://api.example.com/v1
+    description: عنوان توضيحي
+security:
+  - institutionKey: []
+paths:
+  /campaigns:
+    get:
+      summary: حملات الجهة
+      operationId: listCampaigns
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/Status' } }
+      responses:
+        '200':
+          description: قائمة الحملات
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Campaign' } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+    post:
+      summary: إضافة حملة قادمة
+      operationId: createCampaign
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string, maxLength: 80 } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewCampaign' }
+      responses:
+        '201':
+          description: في انتظار بنك الدم
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Campaign' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /campaigns/{id}/stats:
+    get:
+      summary: أعداد الحضور فقط
+      operationId: campaignStats
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: إجماليات، والعدد الأقل من 5 يعود كقيمة null
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [campaign_id, arrivals, fewer_than_5]
+                properties:
+                  campaign_id: { type: string }
+                  arrivals: { type: integer, nullable: true }
+                  fewer_than_5: { type: boolean }
+        '404': { $ref: '#/components/responses/Error' }
+  /ambassadors/{id}/decision:
+    post:
+      summary: قبول سفير أو رفضه
+      operationId: decideAmbassador
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [approved, rejected] }
+                reason: { type: string, maxLength: 200 }
+      responses:
+        '204': { description: سُجل القرار }
+        '404': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    institutionKey: { type: http, scheme: bearer }
+  responses:
+    Error:
+      description: خطأ
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: { type: string }
+              message_ar: { type: string }
+  schemas:
+    Status: { type: string, enum: [pending_blood_bank, approved, live, ended, rejected] }
+    NewCampaign:
+      type: object
+      required: [name, starts_at, ends_at, lat, lon, blood_bank_id]
+      properties:
+        name: { type: string, maxLength: 80 }
+        starts_at: { type: string, format: date-time }
+        ends_at: { type: string, format: date-time }
+        lat: { type: number, minimum: 22, maximum: 32 }
+        lon: { type: number, minimum: 24, maximum: 37 }
+        blood_bank_id: { type: string }
+    Campaign:
+      allOf:
+        - $ref: '#/components/schemas/NewCampaign'
+        - type: object
+          required: [id, status]
+          properties:
+            id: { type: string }
+            status: { $ref: '#/components/schemas/Status' }
+            public_url: { type: string, format: uri }

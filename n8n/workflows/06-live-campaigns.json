@@ -1,0 +1,248 @@
+{
+  "name": "نداء 06 - لوحة الحملات الشغالة",
+  "nodes": [
+    {
+      "id": "e6259d3d-fa50-4207-9a25-64bac0aa9442",
+      "name": "Sticky Note 4849abc0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ],
+      "parameters": {
+        "content": "## نداء 06: لوحة الحملات الشغالة\nكل مستخدم فاتح نداء بيشوف نفس اللوحة. الحملة اللي وقتها خلص بتختفي لوحدها. الموبايل هو اللي يحسب المسافة، فمكان المستخدم ما بيخرجش من جهازه.",
+        "color": 5,
+        "width": 820,
+        "height": 230
+      }
+    },
+    {
+      "id": "4e3c9258-7640-4429-a714-d8dd36802edf",
+      "name": "التطبيق بيسأل (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "nidaa-campaigns-live",
+        "responseMode": "lastNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "webhookId": "0ef7e71c-d91e-416b-82fe-3f454078a284"
+    },
+    {
+      "id": "fefa2217-4fb1-4749-bee0-4e9d9b3edd62",
+      "name": "نوع الطلب: اللوحة",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"live\", input: {} } }}"
+      }
+    },
+    {
+      "id": "4565d98f-b3e4-4705-be6c-09d2d97ed033",
+      "name": "الطلب",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        90
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $json }}"
+      }
+    },
+    {
+      "id": "68d667fc-8dee-4ed1-95dc-74b95fe1517f",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f4045147-e0fb-43b5-9c6f-ec26dd9feae5",
+      "name": "اللوحة من جوه",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        180
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ { action: \"live\", demo: true, input: {} } }}"
+      }
+    },
+    {
+      "id": "99f39c97-bcab-40c8-8731-05cb6e3529f2",
+      "name": "عنوان القاعدة ومفتاحها",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_settings"
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "6dafec40-1758-483d-ae9d-767ffa0fb1a4",
+      "name": "نداء على Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        900,
+        90
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.url }}/rest/v1/rpc/nidaa_api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.publishable_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ p_key: $json.server_key, p_action: $(\"الطلب\").first().json.action, p_input: $(\"الطلب\").first().json.input ?? {}, p_demo: $(\"الطلب\").first().json.demo === true }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d2d56b50-8993-4bc0-b960-4bc9f6074eb7",
+      "name": "الرد",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        90
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ typeof $json.ok === \"boolean\" ? $json : { ok: false, error: \"السيرفر مش متاح دلوقتي\" } }}"
+      }
+    }
+  ],
+  "connections": {
+    "التطبيق بيسأل (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "نوع الطلب: اللوحة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الطلب: اللوحة": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الطلب": {
+      "main": [
+        [
+          {
+            "node": "عنوان القاعدة ومفتاحها",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "اللوحة من جوه",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اللوحة من جوه": {
+      "main": [
+        [
+          {
+            "node": "الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "عنوان القاعدة ومفتاحها": {
+      "main": [
+        [
+          {
+            "node": "نداء على Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نداء على Supabase": {
+      "main": [
+        [
+          {
+            "node": "الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "active": false
+}

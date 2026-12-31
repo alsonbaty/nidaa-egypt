@@ -1,0 +1,19 @@
+location,group,count,sample_size,percent,source,note
+Fayoum,A+,3233,8938,36.17,Eid et al. (2022),"Fayoum University Hospital blood bank, donors only, Dec 2018-Dec 2019"
+Fayoum,A-,267,8938,2.99,Eid et al. (2022),"Fayoum University Hospital blood bank, donors only, Dec 2018-Dec 2019"
+Fayoum,O+,2223,8938,24.87,Eid et al. (2022),"Fayoum University Hospital blood bank, donors only, Dec 2018-Dec 2019"
+Fayoum,O-,237,8938,2.65,Eid et al. (2022),"Fayoum University Hospital blood bank, donors only, Dec 2018-Dec 2019"
+Fayoum,B+,2011,8938,22.5,Eid et al. (2022),"Fayoum University Hospital blood bank, donors only, Dec 2018-Dec 2019"
+Fayoum,B-,175,8938,1.96,Eid et al. (2022),"Fayoum University Hospital blood bank, donors only, Dec 2018-Dec 2019"
+Fayoum,AB+,746,8938,8.35,Eid et al. (2022),"Fayoum University Hospital blood bank, donors only, Dec 2018-Dec 2019"
+Fayoum,AB-,46,8938,0.51,Eid et al. (2022),"Fayoum University Hospital blood bank, donors only, Dec 2018-Dec 2019"
+Greater Cairo/Giza,A,111,300,37.0,Essawy et al. (2026),"A = A1 + A2, AB = A1B + A2B; no Rh results reported"
+Greater Cairo/Giza,O,90,300,30.0,Essawy et al. (2026),"A = A1 + A2, AB = A1B + A2B; no Rh results reported"
+Greater Cairo/Giza,B,66,300,22.0,Essawy et al. (2026),"A = A1 + A2, AB = A1B + A2B; no Rh results reported"
+Greater Cairo/Giza,AB,33,300,11.0,Essawy et al. (2026),"A = A1 + A2, AB = A1B + A2B; no Rh results reported"
+Ismailia,A,85,216,39.35,Goubran et al. (2018),174 recipients + 42 donors; ABO not cross-tabulated with Rh
+Ismailia,O,56,216,25.93,Goubran et al. (2018),174 recipients + 42 donors; ABO not cross-tabulated with Rh
+Ismailia,B,52,216,24.07,Goubran et al. (2018),174 recipients + 42 donors; ABO not cross-tabulated with Rh
+Ismailia,AB,23,216,10.65,Goubran et al. (2018),174 recipients + 42 donors; ABO not cross-tabulated with Rh
+Ismailia,RhD+,185,216,85.65,Goubran et al. (2018),174 recipients + 42 donors
+Cairo,RhD+,2726,3219,84.68,Abou El-Fetouh et al. (2018),"Regular donors, NBTC and NCI, Apr 2015-Dec 2016; no ABO"

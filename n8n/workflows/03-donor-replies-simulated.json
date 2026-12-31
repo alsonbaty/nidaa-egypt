@@ -1,0 +1,743 @@
+{
+  "name": "نداء 03 - ردود المتبرعين (واتساب محاكاة)",
+  "nodes": [
+    {
+      "id": "2a7d47ee-e54f-47a2-ace8-0655393ce508",
+      "name": "Sticky Note 4b9cfdf1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -330
+      ],
+      "parameters": {
+        "content": "## نداء 03: ردود المتبرعين\nالرد يدخل بنفس شكل WhatsApp Cloud API، ويتسجل، وبعدها نداء يقرر: تأكيد، أو العدد اكتمل، أو اعتذار، أو إلغاء الاشتراك.\n\nزرار المحاكاة بيولّد ردود لآخر طلب مفتوح. **الردود مولّدة عشوائياً ومفيش رسالة بتخرج.**",
+        "color": 5,
+        "width": 760,
+        "height": 200
+      }
+    },
+    {
+      "id": "d9fb2d09-f826-4cee-bbb1-039166a2847a",
+      "name": "رسالة واتساب واردة (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nidaa-whatsapp",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "19d50406-7521-4646-b141-23a3898d172c"
+    },
+    {
+      "id": "fb1a90b4-372f-4423-be23-1c49ae940397",
+      "name": "قراءة الرد",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        820,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const out = [];\nfor (const { json } of $input.all())\n  for (const e of json.body?.entry || []) for (const c of e.changes || []) for (const m of c.value?.messages || []) {\n    const donor = m.from || m.from_user_id; // Meta ممكن تبعت من غير رقم\n    if (!donor) continue;\n    const id = m.button?.payload || m.interactive?.button_reply?.id || '';\n    const text = m.button?.text || m.interactive?.button_reply?.title || m.text?.body || '';\n    const parts = id.split(':'), isCall = parts[0] === 'call' && (parts[1] === 'yes' || parts[1] === 'no');\n    const stop = ['إلغاء', 'الغاء', 'stop', 'امسح بياناتي'].includes(text.trim().toLowerCase());\n    out.push({ json: { request_id: isCall ? parts.slice(2).join(':') : '', donor_id: String(donor), direction: 'in', intent: isCall ? parts[1] : stop ? 'stop' : 'other', body: text, payload: JSON.stringify(m), status: 'RECEIVED', at: $now.toISO() } });\n  }\nreturn out;"
+      }
+    },
+    {
+      "id": "b34348a0-d85a-474d-9aca-046606b0deb4",
+      "name": "محاكاة ردود المتبرعين",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b3a635b9-717d-4351-9280-7d894bc7c025",
+      "name": "آخر طلب مفتوح",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_requests"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "open"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1,
+        "orderBy": true,
+        "orderByColumn": "createdAt",
+        "orderByDirection": "DESC"
+      }
+    },
+    {
+      "id": "8959771b-0e49-456c-9929-b0012b1c0c49",
+      "name": "المتبرعين اللي اتكلموا",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        400,
+        220
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_messages"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "request_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.request_id }}"
+            },
+            {
+              "keyName": "intent",
+              "condition": "eq",
+              "keyValue": "call"
+            }
+          ]
+        },
+        "returnAll": true
+      }
+    },
+    {
+      "id": "0a11cd07-343a-48e5-b269-9db24b9b2905",
+      "name": "توليد ردود (محاكاة)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// محاكاة: كل متبرع اصطناعي يوافق بنفس الاحتمال اللي حسبه الموديل. دي مش نتيجة حقيقية ولا قياس لدقة الموديل.\nconst out = [];\n$input.all().forEach(({ json: c }, i) => {\n  const dice = Math.random();\n  let reply = null;\n  if (dice < c.probability) reply = { type: 'button', button: { payload: 'call:yes:' + c.request_id, text: 'أقدر أتبرع' } };\n  else if (dice > 0.97) reply = { type: 'text', text: { body: 'إلغاء' } };\n  else if (dice > 0.6) reply = { type: 'button', button: { payload: 'call:no:' + c.request_id, text: 'مش دلوقتي' } };\n  if (!reply) return; // ما ردّش\n  // نفس شكل الـ webhook بتاع WhatsApp Cloud API\n  out.push({ json: { body: { object: 'whatsapp_business_account', entry: [{ changes: [{ field: 'messages', value: { messaging_product: 'whatsapp', messages: [{ from: c.donor_id, id: 'SIM-' + $now.toMillis() + '-' + i, timestamp: String(Math.floor($now.toSeconds())), ...reply }] } }] }] } } });\n});\nreturn out;"
+      }
+    },
+    {
+      "id": "7dfba688-0ca0-4aa1-8dfa-0ee6d59f3f49",
+      "name": "تسجيل الرد",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1020,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_messages"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ba04b40a-be93-487a-9610-fb0304019e21",
+      "name": "قراءة الطلبات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1220,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_requests"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "1e0ccf7f-a2a3-4b66-ab35-a7a8ea01b7b8",
+      "name": "قراءة كل الرسائل",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1420,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_messages"
+        },
+        "returnAll": true
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "3b7ec0ed-e6c6-40d2-9405-fdf3269dd024",
+      "name": "قرار نداء",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// بيرتب الموافقات بالأسبقية. بنأكد على عدد أكبر شوية من المطلوب لأننا مفترضين إن 75% بس بيحضروا.\nconst SHOW_UP = 0.75;\nconst all = $input.all().map((i) => i.json).sort((a, b) => a.id - b.id);\nconst reqs = new Map($('قراءة الطلبات').all().map((i) => [i.json.request_id, i.json]));\nconst incoming = $('تسجيل الرد').all().map((i) => i.json);\nconst TEXT = {\n  confirm: (r) => 'شكراً ليك! مستنيينك في ' + r.bank + '. خد معاك البطاقة، والدكتور هيكشف عليك الأول.',\n  standby: () => 'شكراً ليك! العدد اكتمل دلوقتي، وهنكلمك لو احتجنا.',\n  decline: () => 'ولا يهمك، هنكلمك وقت تاني.',\n  stop: () => 'تمام، وقفنا الرسائل. لو حبيت ترجع سجّل تاني في أي وقت.',\n  help: () => 'أهلاً بيك في نداء. لو عايز حد من فريقنا يكلمك ابعت: موظف. ولو عايز توقف الرسائل ابعت: إلغاء.' };\nconst yesList = (rid) => { // اللي آخر رد ليهم \"موافق\"، بترتيب أول موافقة\n  const last = new Map(), order = [];\n  for (const m of all) if (m.request_id === rid && m.direction === 'in' && (m.intent === 'yes' || m.intent === 'no')) {\n    if (m.intent === 'yes' && !order.includes(m.donor_id)) order.push(m.donor_id);\n    last.set(m.donor_id, m.intent);\n  }\n  return order.filter((d) => last.get(d) === 'yes' && all.some((m) => m.request_id === rid && m.donor_id === d && m.intent === 'call'));\n};\nreturn incoming.map((m) => {\n  const r = reqs.get(m.request_id), called = all.some((x) => x.request_id === m.request_id && x.donor_id === m.donor_id && x.intent === 'call');\n  let action = 'help', first_yes = false, accepted = 0, target = 0;\n  if (m.intent === 'stop') action = 'stop';\n  else if (r && called) {\n    const list = yesList(m.request_id);\n    target = Math.ceil(r.units_needed / SHOW_UP);\n    accepted = list.length;\n    action = m.intent === 'no' ? 'decline' : list.indexOf(m.donor_id) >= 0 && list.indexOf(m.donor_id) < target ? 'confirm' : 'standby';\n    first_yes = m.intent === 'yes' && !all.some((x) => x.id < m.id && x.request_id === m.request_id && x.donor_id === m.donor_id && x.intent === 'yes');\n  }\n  return { json: { action, donor_id: m.donor_id, request_id: r && called ? m.request_id : '', first_yes, accepted, target, reply: TEXT[action](r) } };\n});"
+      }
+    },
+    {
+      "id": "5a30811e-4ff3-4a3e-907b-ce3061b8715f",
+      "name": "نوع الرد",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1840,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "وافق",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.first_yes }}",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "rightValue": ""
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "إلغاء",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.action }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "stop"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d2aae138-797f-4090-b914-ce153916df3d",
+      "name": "بيانات المتبرع",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2060,
+        -90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "donor_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.donor_id }}"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1
+      }
+    },
+    {
+      "id": "280a2e8b-0ee4-41b6-9a75-01f8396d69d2",
+      "name": "زوّد عدد موافقاته (مدخل للموديل)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2280,
+        -90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "donor_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.donor_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "accepts_count": "={{ $json.accepts_count + 1 }}"
+          },
+          "schema": [
+            {
+              "id": "accepts_count",
+              "displayName": "accepts_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1e02adb9-4f06-4b4f-8e80-ffc51b6b460a",
+      "name": "سحب الموافقة",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2060,
+        110
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_donors"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "donor_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.donor_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "consent": false
+          },
+          "schema": [
+            {
+              "id": "consent",
+              "displayName": "consent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "55db68cd-557c-408e-a9b1-23b38fca9808",
+      "name": "تجهيز رد واتساب",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1220,
+        440
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return $input.all().map(({ json: a }) => ({ json: {\n  request_id: a.request_id, donor_id: a.donor_id, direction: 'out', intent: a.action, body: a.reply,\n  payload: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: a.donor_id, type: 'text', text: { body: a.reply } }),\n  status: 'SIMULATED', at: $now.toISO() } }));"
+      }
+    },
+    {
+      "id": "a6156552-9398-4822-9066-245ac885c152",
+      "name": "WhatsApp Cloud API (متوقف)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1420,
+        440
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v26.0/PHONE_NUMBER_ID/messages",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.payload }}",
+        "options": {}
+      },
+      "disabled": true
+    },
+    {
+      "id": "2a500e86-c894-4c98-a2b8-f7fb54943cc0",
+      "name": "تسجيل الردود (محاكاة)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1620,
+        440
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_messages"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ce043964-2715-4d58-9eee-022b3606de97",
+      "name": "العدد اكتمل؟",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1840,
+        440
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const byReq = new Map();\nfor (const { json: a } of $('قرار نداء').all()) if (a.request_id) byReq.set(a.request_id, a);\nreturn [...byReq.values()].map((a) => ({ json: { request_id: a.request_id, accepted: a.accepted, target: a.target, status: a.accepted >= a.target ? 'filled' : 'open' } }));"
+      }
+    },
+    {
+      "id": "4e329287-c01e-44ca-83f8-c410eb131bf8",
+      "name": "تحديث حالة الطلب",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2060,
+        440
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_requests"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "request_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.request_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "accepted": "={{ $json.accepted }}",
+            "status": "={{ $json.status }}"
+          },
+          "schema": [
+            {
+              "id": "accepted",
+              "displayName": "accepted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "رسالة واتساب واردة (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "قراءة الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قراءة الرد": {
+      "main": [
+        [
+          {
+            "node": "تسجيل الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "محاكاة ردود المتبرعين": {
+      "main": [
+        [
+          {
+            "node": "آخر طلب مفتوح",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "آخر طلب مفتوح": {
+      "main": [
+        [
+          {
+            "node": "المتبرعين اللي اتكلموا",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "المتبرعين اللي اتكلموا": {
+      "main": [
+        [
+          {
+            "node": "توليد ردود (محاكاة)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "توليد ردود (محاكاة)": {
+      "main": [
+        [
+          {
+            "node": "قراءة الرد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تسجيل الرد": {
+      "main": [
+        [
+          {
+            "node": "قراءة الطلبات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قراءة الطلبات": {
+      "main": [
+        [
+          {
+            "node": "قراءة كل الرسائل",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قراءة كل الرسائل": {
+      "main": [
+        [
+          {
+            "node": "قرار نداء",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قرار نداء": {
+      "main": [
+        [
+          {
+            "node": "نوع الرد",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "تجهيز رد واتساب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نوع الرد": {
+      "main": [
+        [
+          {
+            "node": "بيانات المتبرع",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "سحب الموافقة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "بيانات المتبرع": {
+      "main": [
+        [
+          {
+            "node": "زوّد عدد موافقاته (مدخل للموديل)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز رد واتساب": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Cloud API (متوقف)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Cloud API (متوقف)": {
+      "main": [
+        [
+          {
+            "node": "تسجيل الردود (محاكاة)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تسجيل الردود (محاكاة)": {
+      "main": [
+        [
+          {
+            "node": "العدد اكتمل؟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "العدد اكتمل؟": {
+      "main": [
+        [
+          {
+            "node": "تحديث حالة الطلب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "active": false
+}

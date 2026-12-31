@@ -1,0 +1,355 @@
+{
+  "name": "نداء 04 - توقع نقص الدم يوميًا",
+  "nodes": [
+    {
+      "id": "d45d1b49-1e67-4935-9c57-d7cc338d420f",
+      "name": "Sticky Note 82204fb9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -330
+      ],
+      "parameters": {
+        "content": "## نداء 04: توقع النقص قبل ما يحصل\nكل يوم الموديل يتوقع المطلوب في 7 أيام لكل بنك وفصيلة، ويقارنه بالرصيد. لو الرصيد أقل من المتوقع يطلع تنبيه.\n\nالقرار في إيد بنك الدم: نداء **مش بيكلم متبرعين لوحده** بناءً على توقع. الداتا **اصطناعية**.",
+        "color": 5,
+        "width": 760,
+        "height": 200
+      }
+    },
+    {
+      "id": "257bab41-1f14-441f-8bfc-4fa5a780f331",
+      "name": "كل يوم 8 الصبح",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cc95613a-3d87-4297-ae34-6fb8cca16b3c",
+      "name": "قراءة سجل بنوك الدم",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_stock"
+        },
+        "returnAll": true
+      }
+    },
+    {
+      "id": "591ae49a-68d8-4bb1-a62b-37061e0d9a8f",
+      "name": "تجربة بضغطة",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "506ec98e-5d33-4596-b32e-d677c686c28d",
+      "name": "الموديل: توقع 7 أيام",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        90
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Poisson regression: المطلوب المتوقع في 7 أيام لكل بنك وفصيلة، مقارنة بالرصيد.\n// الأوزان متدربة على داتا اصطناعية (nidaa-models/weights.json)، فهي للعرض فقط.\nconst F = { intercept: 1.8034236778698018, m7: 0.002656155914813662, m28: 0.02475770184088767, m91: 1.0418590574085376, ramNext: -0.0015175411854107094, ramLast: 0.025143260106399046, sin: 0.058376727774041896, cos: -0.012346466073516282, dispersion: 0.01673426158783149 };\nconst RAMADAN = [['2026-02-18', '2026-03-20'], ['2027-02-08', '2027-03-09'], ['2028-01-28', '2028-02-26']];\nconst H = 7, day = (s) => Date.parse(s) / 864e5;\nconst ramadanDays = (from, to) => RAMADAN.reduce((n, [a, b]) => n + Math.max(0, Math.min(to + 1, day(b)) - Math.max(from, day(a))), 0);\nconst series = new Map();\nfor (const { json: r } of $input.all()) {\n  const k = r.bank + '|' + r.blood_group;\n  if (!series.has(k)) series.set(k, []);\n  series.get(k).push(r);\n}\nconst out = [];\nfor (const [k, rows] of series) {\n  rows.sort((a, b) => a.date < b.date ? -1 : 1);\n  const last = rows[rows.length - 1], h = rows.map((r) => r.units_requested), t = day(last.date);\n  const mean = (n) => h.slice(-n).reduce((a, b) => a + b, 0) / Math.min(n, h.length);\n  let expected, method = 'poisson_regression';\n  if (h.length < 14) continue; // سجل أقصر من أسبوعين: مفيش توقع\n  if (h.length < 91) { expected = mean(28) * H; method = 'mean_28_days'; }\n  else {\n    const angle = 2 * Math.PI * (t - day(last.date.slice(0, 4) + '-01-01') + 1 + H / 2) / 365.25;\n    expected = Math.exp(F.intercept + F.m7 * Math.log(mean(7) + 0.1) + F.m28 * Math.log(mean(28) + 0.1) + F.m91 * Math.log(mean(91) + 0.1)\n      + F.ramNext * ramadanDays(t + 1, t + H) / H + F.ramLast * ramadanDays(t - 27, t) / 28 + F.sin * Math.sin(angle) + F.cos * Math.cos(angle));\n  }\n  const upper = expected + 1.2816 * Math.sqrt(expected + F.dispersion * expected ** 2), stock = last.stock_end;\n  out.push({ json: { run_date: last.date, bank: last.bank, blood_group: last.blood_group, expected_units: Math.round(expected * 10) / 10, upper_90: Math.round(upper * 10) / 10, stock, risk: stock < expected ? 'high' : stock < upper ? 'medium' : 'low', method } });\n}\nconst level = { high: 0, medium: 1, low: 2 };\nreturn out.sort((a, b) => level[a.json.risk] - level[b.json.risk]);"
+      }
+    },
+    {
+      "id": "2c0ac1d3-d10c-4fc1-8000-640877db1cc3",
+      "name": "حفظ التوقعات",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_forecast"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8b2d01e4-51d8-4e37-b296-3af33edecbb6",
+      "name": "مستوى الخطر",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        900,
+        90
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "خطر عالي",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.risk }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "high"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "متوسط",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.risk }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "medium"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "آمن",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.risk }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "low"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "db67fa68-9da9-4fb3-8781-1b3e379eb626",
+      "name": "تنبيه لكل بنك دم",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        -90
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const banks = new Map();\nfor (const { json: r } of $input.all()) banks.set(r.bank, (banks.get(r.bank) || []).concat(r));\nreturn [...banks].map(([bank, rows]) => {\n  const lines = rows.map((r) => r.blood_group + ': الرصيد ' + r.stock + ' والمتوقع ' + Math.round(r.expected_units));\n  const body = 'تنبيه نداء إلى ' + bank + ': احتمال نقص خلال 7 أيام في ' + lines.join('، ') + '. راجع الرصيد وافتح طلب لو محتاج.';\n  return { json: { request_id: '', donor_id: '', direction: 'out', intent: 'bank_alert', body, payload: JSON.stringify({ to: bank, body }), status: 'SIMULATED', at: $now.toISO() } };\n});"
+      }
+    },
+    {
+      "id": "52b035e3-fc5d-4ee9-832b-548cce11cfaa",
+      "name": "تسجيل التنبيه (محاكاة)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        -90
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "nidaa_messages"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dbac0fee-a693-49a5-9e61-127e891544b4",
+      "name": "متابعة بكرة",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7b987b06-9aa2-468f-8d5a-d8cc2993c5a6",
+      "name": "مفيش إجراء",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        280
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "كل يوم 8 الصبح": {
+      "main": [
+        [
+          {
+            "node": "قراءة سجل بنوك الدم",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قراءة سجل بنوك الدم": {
+      "main": [
+        [
+          {
+            "node": "الموديل: توقع 7 أيام",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجربة بضغطة": {
+      "main": [
+        [
+          {
+            "node": "قراءة سجل بنوك الدم",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الموديل: توقع 7 أيام": {
+      "main": [
+        [
+          {
+            "node": "حفظ التوقعات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "حفظ التوقعات": {
+      "main": [
+        [
+          {
+            "node": "مستوى الخطر",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "مستوى الخطر": {
+      "main": [
+        [
+          {
+            "node": "تنبيه لكل بنك دم",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "متابعة بكرة",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "مفيش إجراء",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تنبيه لكل بنك دم": {
+      "main": [
+        [
+          {
+            "node": "تسجيل التنبيه (محاكاة)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo"
+  },
+  "active": false
+}
