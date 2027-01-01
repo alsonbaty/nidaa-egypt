@@ -1,0 +1,29 @@
+{
+ "data": "SYNTHETIC",
+ "regions": 27,
+ "test_weeks": 26,
+ "min_units": 5,
+ "missing_units": {
+  "actual": 6466,
+  "model": 6072
+ },
+ "wape": {
+  "mean_28_days": 0.6985,
+  "model": 0.5647
+ },
+ "gain_ci95": [
+  0.1063,
+  0.1655
+ ],
+ "top5_regions_share_of_best": {
+  "mean_28_days": 0.6831,
+  "model": 0.8012
+ },
+ "warning": {
+  "region_weeks": 702,
+  "short": 409,
+  "warned": 442,
+  "warned_and_short": 324
+ },
+ "day_mean_abs_error": 1.6638
+}
